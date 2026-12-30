@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>سهرة — أفلام ومسلسلات قصيرة بدون حرق</title>
+  <meta name="description" content="تطبيق سهرة (Sahra) لاكتشاف وتقييم الأفلام والمسلسلات القصيرة (Limited Series فقط) من جواهر السينما العالمية والعربية بدون حرق النهاية." />
+  <meta name="theme-color" content="#0D0A0F" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="سهرة" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/icons/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+
+  <!-- Arabic Cinema Typography with graceful offline fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <!-- 3D Cinematic Splash Screen -->
+  <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <div class="splash-inner">
+      <img src="./assets/art/logo.webp" alt="" class="splash-logo" width="112" height="112" />
+      <div class="splash-title">سهرة</div>
+      <div class="splash-sub">جواهر السينما والمسلسلات القصيرة</div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <a href="#/tonight" class="brand-link" aria-label="سهرة — الصفحة الرئيسية">
+        <img src="./assets/art/logo.webp" alt="شعار سهرة" class="brand-icon" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">سهرة</span>
+          <span class="brand-tagline">أفلام وميني سيريز فقط</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        <a href="#/tonight" class="nav-pill" data-route="tonight">سهرة الليلة</a>
+        <a href="#/library" class="nav-pill" data-route="library">المكتبة</a>
+        <a href="#/challenge" class="nav-pill" data-route="challenge">التحدّي</a>
+        <a href="#/myspace" class="nav-pill" data-route="myspace">مساحتي</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Region -->
+  <main id="app-main" class="app-main" role="main" tabindex="-1">
+    <div class="loading-shell" role="status" aria-live="polite">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <p>جاري تجهيز سهرتك...</p>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <a href="#/tonight" class="bottom-nav-item" data-route="tonight">
+      <span class="bottom-nav-icon" aria-hidden="true">🌙</span>
+      <span class="bottom-nav-label">الليلة</span>
+    </a>
+    <a href="#/library" class="bottom-nav-item" data-route="library">
+      <span class="bottom-nav-icon" aria-hidden="true">🎞️</span>
+      <span class="bottom-nav-label">المكتبة</span>
+    </a>
+    <a href="#/challenge" class="bottom-nav-item" data-route="challenge">
+      <span class="bottom-nav-icon" aria-hidden="true">🏆</span>
+      <span class="bottom-nav-label">التحدّي</span>
+    </a>
+    <a href="#/myspace" class="bottom-nav-item" data-route="myspace">
+      <span class="bottom-nav-icon" aria-hidden="true">✨</span>
+      <span class="bottom-nav-label">مساحتي</span>
+    </a>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

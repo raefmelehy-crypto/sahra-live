@@ -1,0 +1,288 @@
+/**
+ * Sahra (سهرة) — Shared utilities (Arabic-Indic numerals, RTL BDI isolation, routing, WhatsApp formatting)
+ */
+
+const ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+
+/**
+ * Convert ASCII digits to Eastern Arabic-Indic digits for Arabic prose.
+ */
+export function toArabicDigits(value) {
+  return String(value ?? "").replace(/[0-9]/g, (d) => ARABIC_DIGITS[Number(d)]);
+}
+
+/**
+ * Format decimal score (e.g. 8.4 -> ٨.٤).
+ */
+export function formatScoreAr(num) {
+  const n = Number(num);
+  if (!Number.isFinite(n)) return "";
+  return toArabicDigits(n.toFixed(1));
+}
+
+/**
+ * Clamp and round rating to 1 decimal between 1.0 and 10.0.
+ */
+export function clampRating(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return 7.5;
+  return Math.round(Math.min(10, Math.max(1, n)) * 10) / 10;
+}
+
+/**
+ * Safe HTML escaping.
+ */
+export function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
+ * Isolate LTR English strings inside RTL Arabic text.
+ */
+export function bdi(text) {
+  return `<bdi dir="ltr">${escapeHtml(text)}</bdi>`;
+}
+
+/**
+ * Format movie runtime or limited series episode count in Arabic.
+ */
+export function formatDurationAr(item) {
+  if (item.type === "limited_series") {
+    return `${toArabicDigits(item.episodes)} حلقات · ${toArabicDigits(item.runtime_mins)} د/حلقة`;
+  }
+  const h = Math.floor(item.runtime_mins / 60);
+  const m = item.runtime_mins % 60;
+  if (h > 0 && m > 0) {
+    return `${toArabicDigits(h)} س ${toArabicDigits(m)} د`;
+  }
+  return `${toArabicDigits(item.runtime_mins)} دقيقة`;
+}
+
+export function formatTypeBadgeAr(item) {
+  return item.type === "limited_series" ? "ميني سيريز (موسم واحد)" : "فيلم";
+}
+
+export function moodLabelAr(mood) {
+  const map = {
+    espionage: "مخابرات وجاسوسية",
+    mystery: "غموض وتويستات",
+    comedy: "كوميديا ذكية",
+    drama: "دراما إنسانية",
+  };
+  return map[mood] || mood;
+}
+
+/**
+ * Parse location.hash like #/challenge?to=اسم&focus=series
+ */
+export function parseHashRoute(hashStr = "") {
+  const cleaned = (hashStr || "#/tonight").replace(/^#/, "");
+  const [rawPath, rawQuery] = cleaned.split("?");
+  const path = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
+  const segments = path.split("/").filter(Boolean);
+  const params = new URLSearchParams(rawQuery || "");
+  return {
+    route: segments[0] || "tonight",
+    param: segments[1] ? decodeURIComponent(segments[1]) : null,
+    params,
+  };
+}
+
+/**
+ * Build personalized challenge URL without hardcoding any real names in app code.
+ */
+export function buildChallengeUrl(baseHref, recipientName = "", focus = "all") {
+  const base = baseHref.split("#")[0];
+  const params = new URLSearchParams();
+  const trimmed = String(recipientName || "").trim();
+  if (trimmed) params.set("to", trimmed);
+  if (focus && focus !== "all") params.set("focus", focus);
+  const qs = params.toString();
+  return `${base}#/challenge${qs ? `?${qs}` : ""}`;
+}
+
+/**
+ * Build structured Arabic WhatsApp summary of challenge results & decimal ratings.
+ */
+export function buildChallengeWhatsAppText({
+  recipientName = "",
+  focus = "all",
+  titles = [],
+  userEntries = {},
+  nominations = [],
+}) {
+  const scopeTitles = titles.filter((t) => {
+    if (focus === "series") return t.type === "limited_series";
+    if (focus === "movies") return t.type === "movie";
+    return true;
+  });
+
+  const seen = [];
+  const interested = [];
+  for (const t of scopeTitles) {
+    const entry = userEntries[t.slug];
+    if (!entry) continue;
+    if (entry.status === "seen") {
+      seen.push({
+        title_ar: t.title_ar,
+        title_en: t.title_en,
+        type: t.type,
+        rating: clampRating(entry.rating ?? 7.5),
+      });
+    } else if (entry.status === "interested") {
+      interested.push(t);
+    }
+  }
+
+  seen.sort((a, b) => b.rating - a.rating);
+  const strongPicks = seen.filter((s) => s.rating >= 7.0);
+  const otherSeen = seen.filter((s) => s.rating < 7.0);
+
+  const scopeLabel =
+    focus === "series"
+      ? "مسلسلات قصيرة فقط"
+      : focus === "movies"
+        ? "أفلام فقط"
+        : "المكتبة كلها";
+
+  const pct = scopeTitles.length ? Math.round((seen.length / scopeTitles.length) * 100) : 0;
+  const lines = [];
+  lines.push(
+    recipientName
+      ? `🎬 نتيجة تحدّي «سهرة» — ${recipientName}`
+      : `🎬 نتيجة تحدّي «سهرة» (دودة الأفلام والمسلسلات)`
+  );
+  lines.push(
+    `📊 النطاق: ${scopeLabel} | شفت ${toArabicDigits(seen.length)} من ${toArabicDigits(scopeTitles.length)} (${toArabicDigits(pct)}٪)`
+  );
+
+  if (strongPicks.length > 0) {
+    lines.push("");
+    lines.push(`⭐ ترشيحات قوية للسهرة (٧.٠ فأكثر):`);
+    for (const item of strongPicks) {
+      lines.push(`• ${item.title_ar} (${item.title_en}) — ${formatScoreAr(item.rating)} / ١٠`);
+    }
+  }
+
+  if (otherSeen.length > 0) {
+    lines.push("");
+    lines.push(`✓ أعمال تانية شفتها (أقل من ٧.٠):`);
+    for (const item of otherSeen) {
+      lines.push(`• ${item.title_ar} (${item.title_en}) — ${formatScoreAr(item.rating)} / ١٠`);
+    }
+  }
+
+  if (nominations.length > 0) {
+    lines.push("");
+    lines.push(`➕ ترشيحات جديدة مش في القائمة:`);
+    for (const nom of nominations) {
+      const kind = nom.type === "limited_series" ? "ميني سيريز" : "فيلم";
+      const r = formatScoreAr(clampRating(nom.rating));
+      const note = nom.note ? ` — ${nom.note}` : "";
+      lines.push(`• ${nom.title} (${kind}) — ${r} / ١٠${note}`);
+    }
+  }
+
+  if (interested.length > 0) {
+    lines.push("");
+    lines.push(`🎯 أعمال جديدة شدّتني وهتفرج عليها:`);
+    for (const t of interested.slice(0, 12)) {
+      lines.push(`• ${t.title_ar} (${t.title_en})`);
+    }
+    if (interested.length > 12) {
+      lines.push(`• و${toArabicDigits(interested.length - 12)} أعمال تانية...`);
+    }
+  }
+
+  if (seen.length === 0 && interested.length === 0 && nominations.length === 0) {
+    lines.push("");
+    lines.push("لسه ما سجلتش اختياراتي في التحدّي — هبدأ حالاً!");
+  }
+
+  return lines.join("\n");
+}
+
+export function buildWhatsAppUrl(text) {
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+export async function copyToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below
+    }
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand("copy");
+  ta.remove();
+  return ok;
+}
+
+export function showToast(message) {
+  const region = document.getElementById("toast-region");
+  if (!region) return;
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = message;
+  region.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity 0.25s ease";
+    setTimeout(() => el.remove(), 260);
+  }, 2600);
+}
+
+/**
+ * Validate a Sahra title JSON object (used for both catalog integrity and Gemini AI output).
+ */
+export function validateTitleSchema(item) {
+  const errors = [];
+  if (!item || typeof item !== "object") return ["Title must be an object"];
+  const requiredStrings = [
+    "slug",
+    "title_en",
+    "title_ar",
+    "country_ar",
+    "language_ar",
+    "why_worth_your_night",
+    "vibe_and_pace",
+  ];
+  for (const field of requiredStrings) {
+    if (!item[field] || typeof item[field] !== "string") {
+      errors.push(`Missing string field: ${field}`);
+    }
+  }
+  if (!["limited_series", "movie"].includes(item.type)) {
+    errors.push("type must be limited_series or movie");
+  }
+  if (item.type === "limited_series") {
+    if (item.seasons !== 1) errors.push("Limited series must be 1 season");
+    if (!Number.isInteger(item.episodes) || item.episodes < 4 || item.episodes > 10) {
+      errors.push("Limited series episodes must be between 4 and 10");
+    }
+  }
+  if (item.spoiler_free_shield !== true) {
+    errors.push("spoiler_free_shield must be true");
+  }
+  if (!Array.isArray(item.discussion_questions) || item.discussion_questions.length !== 3) {
+    errors.push("discussion_questions must contain exactly 3 items");
+  }
+  if (!item.watch_context || !item.watch_context.tonight_verdict_ar) {
+    errors.push("watch_context.tonight_verdict_ar is required");
+  }
+  return errors;
+}
