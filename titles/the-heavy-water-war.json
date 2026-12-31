@@ -21,9 +21,9 @@
   ],
   "mood": "espionage",
   "artwork": "assets/art/espionage.webp",
-  "imdb_rating": 8.2,
+  "imdb_rating": 7.9,
   "awards_badge": "أعلى دراما إسكندنافية مشاهدةً وتقييماً",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "عملية مخابرات حقيقية أسطورية خلال الحرب العالمية التانية: سباق سري محموم لمنع ألمانيا النازية من صناعة القنبلة النووية عبر تفجير مصنع «الماء الثقيل» المحصّن في جبال النرويج المتجمدة! المسلسل بيعرض القصة من ٤ زوايا: المخابرات البريطانية، المقاومة النرويجية، العالم الألماني هايزنبرج، ومدير المصنع. ٦ حلقات فقط، كلها ٤٥ دقيقة من التوتر النقي!",
@@ -43,13 +43,35 @@
     "with_whom_ar": "مثالي مع أصحابك محبي قصص المخابرات والعمليات الخاصة الحقيقية",
     "tonight_verdict_ar": "جوهرة إسكندنافية حقيقية وتقييمها ٨.٢؛ غالباً محدش من شلّتك شافها وهتكسب بيها التحدّي!"
   },
-  "where_to_watch": [
-    "Amazon Prime Video (بعض المناطق)",
-    "Apple TV / منصات الأفلام الأوروبية"
-  ],
+  "where_to_watch": [],
   "discussion_questions": [
     "حسيت بأي تعاطف مع المعضلة الأخلاقية للعلماء اللي اشتغلوا في المشروع النووي؟",
     "ليه العمليات السرية الواقعية بتبقى أشد إثارة لما بتشوف أخطاء البشر والبرد والصدفة فيها؟",
     "لو هتعمل مقارنة بين أسلوب المخابرات هنا وبين أفلام الجاسوسية الأمريكية، إيه أكتر فرق لفت نظرك؟"
-  ]
+  ],
+  "imdb_id": "tt3280150",
+  "imdb_votes": 8526,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 61836,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/the-heavy-water-war.webp",
+  "backdrop": "assets/backdrops/the-heavy-water-war.webp",
+  "palette": {
+    "dominant": "#4e4e72",
+    "vibrant": "#48688c",
+    "muted": "#5a5a5b"
+  },
+  "trailer_youtube": "_K3Ry2K4yNE",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
 }

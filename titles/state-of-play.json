@@ -23,7 +23,7 @@
   "artwork": "assets/art/espionage.webp",
   "imdb_rating": 8.3,
   "awards_badge": "٣ جوائز بافتا",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "قبل ما هوليوود تعمل منه فيلم مختصر، الأصل البريطاني ده من ٦ حلقات يعتبر أحد أعظم مسلسلات المؤامرات الصحفية والسياسية في التاريخ! جريمتان يبدو إنهما بلا أي علاقة في لندن بتجمع فريق صحفيين شرسين (منهم بيل ناي وجون سيم وجيمس مكافوي) مع سياسي صاعد في لعبة مخابرات وشركات طاقة تخلّيك متسمّر قدام الشاشة.",
@@ -43,13 +43,35 @@
     "with_whom_ar": "لوحدك أو مع أصحابك دودة المسلسلات عشان تتنافسوا مين كشف الخيط الأول",
     "tonight_verdict_ar": "لو فاتتك النسخة البريطانية الأصلية دي، إنت على موعد مع درس في كتابة التشويق!"
   },
-  "where_to_watch": [
-    "BBC iPlayer",
-    "Apple TV / Amazon (شراء)"
-  ],
+  "where_to_watch": [],
   "discussion_questions": [
     "فين الخط الفاصل بين الصداقة الشخصية وواجب الصحفي إنه يكشف الحقيقة للناس؟",
     "تفتكر ليه المسلسلات البريطانية القصيرة بتنجح في تكثيف المؤامرة أحسن من أفلام الساعتين؟",
     "لو شفت بيل ناي في دور رئيس التحرير — هل ده أحلى دور رئيس تحرير في تاريخ التلفزيون؟"
-  ]
+  ],
+  "imdb_id": "tt0362192",
+  "imdb_votes": 11436,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 4043,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/state-of-play.webp",
+  "backdrop": "assets/backdrops/state-of-play.webp",
+  "palette": {
+    "dominant": "#0b153c",
+    "vibrant": "#1c338c",
+    "muted": "#3b425b"
+  },
+  "trailer_youtube": "F4MfGQqGPQQ",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
 }

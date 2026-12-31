@@ -23,7 +23,7 @@
   "artwork": "assets/art/mystery.webp",
   "imdb_rating": 8.4,
   "awards_badge": "٥ جوائز إيمي",
-  "rarity_tier": "خيار التحدّي",
+  "rarity_tier": "اختيار سهرة",
   "challenge_tier": "anchor",
   "spoiler_free_shield": true,
   "why_worth_your_night": "من أول دقيقة في الحلقة الأولى هتلاقي نفسك قاعد على طرف الكنبة ومش قادر ترمش! طالب جامعي هادي في نيويورك بيستلف تاكسي أبوه عشان يروح حفلة، وبتحصل ليلة واحدة بتقلب حياته كلها رأساً على عقب. العظمة هنا مش بس في لغز الجريمة، لكن في إزاي المسلسل بيشرّح منظومة العدالة والسجون والمحاماة بدقة جراحية وتمثيل عبقري من جون تورتورو وريز أحمد.",
@@ -44,13 +44,35 @@
     "tonight_verdict_ar": "يستاهل وبقوة — الحلقة الأولى لوحدها كفيلة تخليك تكمّل التانية فوراً!"
   },
   "where_to_watch": [
-    "OSN+",
-    "HBO Max",
-    "Apple TV (شراء)"
+    "OSN+"
   ],
   "discussion_questions": [
     "بعد أول حلقة بس، هل حسيت إن النظام القضائي بيدوّر على الحقيقة فعلاً ولا على أسرع قصة مقنعة؟",
     "أكتر شخصية لفتت نظرك في المسلسل كانت مين — المحامي، المحقق، ولا الشاب نفسه؟",
     "تفتكر السجن بيغيّر الإنسان عشان يعيش، ولا بيكشف اللي كان مستخبي جواه؟"
-  ]
+  ],
+  "imdb_id": "tt2401256",
+  "imdb_votes": 205319,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 66276,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/the-night-of.webp",
+  "backdrop": "assets/backdrops/the-night-of.webp",
+  "palette": {
+    "dominant": "#6f644b",
+    "vibrant": "#8c5948",
+    "muted": "#5b5a56"
+  },
+  "trailer_youtube": "Z5uv7_ysu9M",
+  "is_sahra_pick": true,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "OSN+"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

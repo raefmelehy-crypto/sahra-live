@@ -1,0 +1,77 @@
+{
+  "slug": "sentimental-value",
+  "title_en": "Sentimental Value",
+  "title_ar": "قيمة عاطفية",
+  "original_title": "Affeksjonsverdi",
+  "type": "movie",
+  "year": 2025,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 135,
+  "total_hours": 2.25,
+  "director_or_creator": "Joachim Trier",
+  "country_ar": "النرويج",
+  "school": "إسكندنافي",
+  "network": "سينما إسكندنافية",
+  "language_ar": "النرويجية والإنجليزية",
+  "genres_ar": [
+    "دراما إنسانية",
+    "عائلي ناضج",
+    "سينما أوروبية"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_rating": 7.7,
+  "awards_badge": "أوسكار أفضل فيلم دولي + الجائزة الكبرى في كان ٢٠٢٥",
+  "rarity_tier": "جديد السهرة",
+  "challenge_tier": "gem",
+  "spoiler_free_shield": true,
+  "why_worth_your_night": "الجائزة الكبرى في مهرجان كان وأول فيلم نرويجي يكسب أوسكار أفضل فيلم دولي! المخرج يواكيم تراير بيجمع ريناتي رينسفي مع ستيلان سكارسجارد وإيل فانينج في بيت خشبي قديم بأوسلو: أختين بيواجهوا عودة أبوهم المخرج السينمائي المنفصل عنهم بعد غياب طويل، وهو ناوي يصور فيلمه الجديد جوه بيت العيلة نفسه. سينما ناضجة، صادقة، ودافية بتلمس جروح العيلة برقة وذكاء.",
+  "vibe_and_pace": "أوروبي راقي، حميمي، حواراته ذكية وفيها خفة ظل إنسانية دافئة وسط التوتر العائلي.",
+  "if_you_liked": [
+    {
+      "title": "Another Round",
+      "note": "نفس الصدق الإسكندنافي الدافئ في تناول العلاقات الإنسانية بدون تجميل"
+    },
+    {
+      "title": "The Holdovers",
+      "note": "نفس الحساسية العاطفية الراقية والدفء اللي بيفضل معاك بعد المشاهدة"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "ليلة هادية بالليل لما تكون عايز سينما عالمية راقية تلمس قلبك وعقلك",
+    "with_whom_ar": "لوحدك أو مع شريكك — فيلم بيفتح حوارات عميقة عن الفن والعيلة والغفران",
+    "tonight_verdict_ar": "أحد أجمل أفلام ٢٠٢٥ عالمياً وأوسكار أفضل فيلم دولي — اختيار فخم لسهرة هادية."
+  },
+  "where_to_watch": [],
+  "discussion_questions": [
+    "إزاي البيت نفسه بقى كأنه شخصية حقيقية شايلة ذاكرة العيلة طول الفيلم؟",
+    "هل الفن ساعات بيكون الطريقة الوحيدة اللي الأب بيعرف يعتذر بيها لما الكلام بيعجز؟",
+    "وقفت متعاطف مع مين أكتر في العيلة: نورا، أجنيس، ولا الأب جوستاف؟"
+  ],
+  "imdb_id": "tt27714581",
+  "imdb_votes": 96032,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 1124566,
+  "tmdb_kind": "movie",
+  "poster": "assets/posters/sentimental-value.webp",
+  "backdrop": "assets/backdrops/sentimental-value.webp",
+  "palette": {
+    "dominant": "#704330",
+    "vibrant": "#8c593d",
+    "muted": "#5b453c"
+  },
+  "trailer_youtube": "lKbcKQN5Yrw",
+  "is_sahra_pick": false,
+  "added": "2026-12-31",
+  "is_new": true,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
+}

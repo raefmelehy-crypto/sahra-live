@@ -1,14 +1,23 @@
 /**
- * Sahra (سهرة) — Main App Controller, Router, Theme Manager, and Offline SW Registration
+ * Sahra (سهرة) v2.0 — Main App Controller, View Transitions Router, Theme Manager, & Offline SW
  */
 
-import { loadCatalog } from "./catalog.js";
-import { getTheme, setTheme } from "./storage.js";
+import { getCatalogMeta, loadCatalog } from "./catalog.js";
+import { runWithViewTransition } from "./effects.js";
+import { ICONS } from "./icons.js";
+import {
+  getTheme,
+  hasUnseenCatalogUpdate,
+  markCatalogVersionSeen,
+  setTheme,
+} from "./storage.js";
 import { parseHashRoute } from "./utils.js";
 import { renderChallengeView } from "./views/challenge.js";
+import { renderCompareView } from "./views/compare.js";
 import { renderDetailView } from "./views/detail.js";
 import { renderLibraryView } from "./views/library.js";
 import { renderMySpaceView } from "./views/myspace.js";
+import { renderSwipeView } from "./views/swipe.js";
 import { renderTonightView } from "./views/tonight.js";
 
 let catalogTitles = [];
@@ -21,53 +30,120 @@ function applyTheme(theme) {
   }
   const btn = document.getElementById("theme-toggle");
   if (btn) {
-    const icon = btn.querySelector(".theme-icon");
-    if (icon) icon.textContent = theme === "light" ? "🌙" : "☀️";
-    btn.setAttribute("aria-label", theme === "light" ? "التبديل للوضع الليلي" : "التبديل للوضع النهاري");
+    const iconSlot = btn.querySelector(".theme-icon");
+    if (iconSlot) {
+      iconSlot.innerHTML = theme === "light" ? ICONS.moon : ICONS.sun;
+    }
+    btn.setAttribute(
+      "aria-label",
+      theme === "light" ? "التبديل للوضع الليلي" : "التبديل للوضع النهاري"
+    );
   }
 }
 
+const ROUTE_TO_BOTTOM_INDEX = {
+  tonight: 0,
+  swipe: 0,
+  library: 1,
+  title: 1,
+  challenge: 2,
+  compare: 2,
+  myspace: 3,
+};
+
 function syncNavActive(route) {
-  const navRoute = route === "title" ? "library" : route;
-  document.querySelectorAll("[data-route]").forEach((el) => {
-    const isMatch = el.dataset.route === navRoute;
+  const bottomKey =
+    route === "title"
+      ? "library"
+      : route === "compare"
+        ? "challenge"
+        : route === "swipe"
+          ? "tonight"
+          : route;
+
+  document.querySelectorAll(".desktop-nav [data-route]").forEach((el) => {
+    const isMatch = el.dataset.route === route || (route === "title" && el.dataset.route === "library");
     el.classList.toggle("is-active", isMatch);
     if (isMatch) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
+
+  document.querySelectorAll(".bottom-nav [data-route]").forEach((el) => {
+    const isMatch = el.dataset.route === bottomKey;
+    el.classList.toggle("is-active", isMatch);
+    if (isMatch) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+
+  // Slide golden bottom indicator smoothly (RTL: tab 0 is rightmost)
+  const indicator = document.getElementById("bottom-nav-indicator");
+  if (indicator) {
+    const idx = ROUTE_TO_BOTTOM_INDEX[route] ?? 0;
+    indicator.style.setProperty("--tab-index", String(idx));
+  }
 }
 
-async function renderCurrentRoute() {
+function syncUpdateDot() {
+  const dot = document.getElementById("nav-update-dot");
+  if (!dot) return;
+  const meta = getCatalogMeta();
+  const unseen = hasUnseenCatalogUpdate(meta.version);
+  dot.hidden = !unseen;
+}
+
+async function renderCurrentRoute(useTransition = true) {
   const main = document.getElementById("app-main");
   if (!main) return;
+
+  // Clean up any leftover Lights-Out overlay when navigating
+  document.querySelector(".lights-out-overlay")?.remove();
+  document.body.classList.remove("no-scroll");
 
   const { route, param, params } = parseHashRoute(window.location.hash);
   syncNavActive(route);
 
-  try {
-    if (route === "library") {
-      renderLibraryView(main, catalogTitles);
-    } else if (route === "challenge") {
-      renderChallengeView(main, catalogTitles, params);
-    } else if (route === "myspace") {
-      renderMySpaceView(main, catalogTitles, async () => {
-        catalogTitles = await loadCatalog();
-      });
-    } else if (route === "title" && param) {
-      await renderDetailView(main, param);
-    } else {
-      syncNavActive("tonight");
-      renderTonightView(main, catalogTitles);
+  const performRender = async () => {
+    try {
+      if (route === "library") {
+        renderLibraryView(main, catalogTitles);
+      } else if (route === "challenge") {
+        await renderChallengeView(main, catalogTitles, params);
+      } else if (route === "compare") {
+        await renderCompareView(main, catalogTitles, params);
+      } else if (route === "swipe") {
+        renderSwipeView(main, catalogTitles, params);
+      } else if (route === "myspace") {
+        renderMySpaceView(main, catalogTitles, async () => {
+          catalogTitles = await loadCatalog();
+        });
+      } else if (route === "title" && param) {
+        await renderDetailView(main, param);
+      } else {
+        syncNavActive("tonight");
+        const meta = getCatalogMeta();
+        const isFreshUpdate = hasUnseenCatalogUpdate(meta.version);
+        renderTonightView(main, catalogTitles, { meta, isFreshUpdate });
+        if (isFreshUpdate) {
+          markCatalogVersionSeen(meta.version);
+          setTimeout(syncUpdateDot, 4000);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } catch (err) {
+      main.innerHTML = `
+        <div class="empty-state">
+          <h1>حصل خطأ بسيط</h1>
+          <p>${err?.message || "تعذّر تحميل الصفحة"}</p>
+          <a href="#/tonight" class="btn btn-primary">العودة لسهرة الليلة</a>
+        </div>
+      `;
     }
-    window.scrollTo({ top: 0, behavior: "instant" });
-  } catch (err) {
-    main.innerHTML = `
-      <div class="empty-state">
-        <h1>حصل خطأ بسيط</h1>
-        <p>${err?.message || "تعذّر تحميل الصفحة"}</p>
-        <a href="#/tonight" class="btn btn-primary">العودة لسهرة الليلة</a>
-      </div>
-    `;
+  };
+
+  if (useTransition) {
+    await runWithViewTransition(performRender);
+  } else {
+    await performRender();
   }
 }
 
@@ -101,14 +177,15 @@ async function boot() {
     catalogTitles = [];
   }
 
-  await renderCurrentRoute();
-  window.addEventListener("hashchange", renderCurrentRoute);
+  syncUpdateDot();
+  await renderCurrentRoute(false);
+  window.addEventListener("hashchange", () => renderCurrentRoute(true));
 
-  // Dismiss 3D splash smoothly
+  // Dismiss film-strip splash smoothly
   const splash = document.getElementById("splash-screen");
   if (splash) {
     requestAnimationFrame(() => {
-      setTimeout(() => splash.classList.add("is-hidden"), 220);
+      setTimeout(() => splash.classList.add("is-hidden"), 260);
     });
   }
 

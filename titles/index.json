@@ -1,14 +1,6 @@
 {
-  "version": "1.0.0",
-  "generated_at": "2026-12-30",
-  "counts": {
-    "total": 30,
-    "limited_series": 15,
-    "movies": 15,
-    "gems": 22,
-    "anchors": 8,
-    "excluded_watched_total": 533
-  },
+  "version": "2026-12-31",
+  "count": 34,
   "slugs": [
     "the-night-of",
     "sharp-objects",
@@ -25,6 +17,8 @@
     "the-trauma-code",
     "move-to-heaven",
     "every-week-has-a-friday",
+    "american-primeval",
+    "death-by-lightning",
     "the-lives-of-others",
     "incendies",
     "anatomy-of-a-fall",
@@ -39,7 +33,9 @@
     "monster-2023",
     "a-separation",
     "diamond-dust",
-    "the-insult"
+    "the-insult",
+    "sentimental-value",
+    "wild-horse-nine"
   ],
   "titles": [
     {
@@ -67,7 +63,7 @@
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 8.4,
       "awards_badge": "٥ جوائز إيمي",
-      "rarity_tier": "خيار التحدّي",
+      "rarity_tier": "اختيار سهرة",
       "challenge_tier": "anchor",
       "spoiler_free_shield": true,
       "why_worth_your_night": "من أول دقيقة في الحلقة الأولى هتلاقي نفسك قاعد على طرف الكنبة ومش قادر ترمش! طالب جامعي هادي في نيويورك بيستلف تاكسي أبوه عشان يروح حفلة، وبتحصل ليلة واحدة بتقلب حياته كلها رأساً على عقب. العظمة هنا مش بس في لغز الجريمة، لكن في إزاي المسلسل بيشرّح منظومة العدالة والسجون والمحاماة بدقة جراحية وتمثيل عبقري من جون تورتورو وريز أحمد.",
@@ -88,15 +84,37 @@
         "tonight_verdict_ar": "يستاهل وبقوة — الحلقة الأولى لوحدها كفيلة تخليك تكمّل التانية فوراً!"
       },
       "where_to_watch": [
-        "OSN+",
-        "HBO Max",
-        "Apple TV (شراء)"
+        "OSN+"
       ],
       "discussion_questions": [
         "بعد أول حلقة بس، هل حسيت إن النظام القضائي بيدوّر على الحقيقة فعلاً ولا على أسرع قصة مقنعة؟",
         "أكتر شخصية لفتت نظرك في المسلسل كانت مين — المحامي، المحقق، ولا الشاب نفسه؟",
         "تفتكر السجن بيغيّر الإنسان عشان يعيش، ولا بيكشف اللي كان مستخبي جواه؟"
-      ]
+      ],
+      "imdb_id": "tt2401256",
+      "imdb_votes": 205319,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 66276,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/the-night-of.webp",
+      "backdrop": "assets/backdrops/the-night-of.webp",
+      "palette": {
+        "dominant": "#6f644b",
+        "vibrant": "#8c5948",
+        "muted": "#5b5a56"
+      },
+      "trailer_youtube": "Z5uv7_ysu9M",
+      "is_sahra_pick": true,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "OSN+"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "sharp-objects",
@@ -123,7 +141,7 @@
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 8.0,
       "awards_badge": "جولدن جلوب + ٨ ترشيحات إيمي",
-      "rarity_tier": "خيار التحدّي",
+      "rarity_tier": "",
       "challenge_tier": "anchor",
       "spoiler_free_shield": true,
       "why_worth_your_night": "من نفس مؤلفة Gone Girl! صحفية بترجع لبلدتها الصغيرة الخانقة عشان تغطي قضية اختفاء وجريمة غامضة، فتلاقي نفسها في مواجهة مباشرة مع أسرار عيلتها وماضيها اللي كانت بتهرب منه. إيمي آدامز وباتريشيا كلاركسون عاملين مباراة تمثيل تقشعر البدن، والمونتاج والصوت بيخلّوك تحس بكل كلمة مش متقالة.",
@@ -131,11 +149,11 @@
       "if_you_liked": [
         {
           "title": "Gone Girl",
-          "note": "نفس المؤلفة جيليان فلين بنفس الذكاء النفسي الحاد والمفاجآت"
+          "note": "نفس المؤلفة جيليان فلين بنفس الحدة النفسية والكتابة الماكرة"
         },
         {
           "title": "Behind Her Eyes",
-          "note": "نفس اللعب النفسي على العقل والأسرار العائلية الثقيلة"
+          "note": "نفس الأجواء النفسية الثقيلة والأسرار العائلية المعقدة"
         }
       ],
       "watch_context": {
@@ -144,15 +162,37 @@
         "tonight_verdict_ar": "لو بتحب الغموض النفسي التقيل اللي بيشتغل على أعصابك بهدوء، ابدأه الليلة."
       },
       "where_to_watch": [
-        "OSN+",
-        "HBO Max",
-        "Apple TV (شراء)"
+        "OSN+"
       ],
       "discussion_questions": [
         "إيه أكتر تفصيلة صغيرة في المونتاج أو الديكور حسّيت إنها كانت بتلمّح لسر كبير؟",
         "ليه المجتمعات الصغيرة المقفولة بتطلع دايماً أكتر قصص الغموض رعباً وإقناعاً؟",
         "أداء مين خطف الكاميرا بالنسبة لك أكتر: إيمي آدامز ولا باتريشيا كلاركسون؟"
-      ]
+      ],
+      "imdb_id": "tt2649356",
+      "imdb_votes": 144480,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 70453,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/sharp-objects.webp",
+      "backdrop": "assets/backdrops/sharp-objects.webp",
+      "palette": {
+        "dominant": "#225d35",
+        "vibrant": "#348c51",
+        "muted": "#3b5b46"
+      },
+      "trailer_youtube": "0wMUzmaM6X8",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "OSN+"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "black-bird",
@@ -179,7 +219,7 @@
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 8.1,
       "awards_badge": "جائزتا إيمي + جولدن جلوب",
-      "rarity_tier": "خيار التحدّي",
+      "rarity_tier": "",
       "challenge_tier": "anchor",
       "spoiler_free_shield": true,
       "why_worth_your_night": "مستوحى من قصة حقيقية ومكتوب بقلم دينيس ليهان (مؤلف Shutter Island وMystic River)! سجين كاريزمي بيتعرض عليه صفقة العمر: يدخل سجن شديد الحراسة للمجرمين المضطربين ويصاحب مشتبه فيه غامض عشان يطلع منه باعتراف قبل ما يستأنف ويخرج. ٦ حلقات بس، كل حوار بينهم عامل زي ماتش شطرنج على حافة الهاوية.",
@@ -206,7 +246,31 @@
         "لو كنت مكان البطل، كنت هتوافق على الصفقة المرعبة دي ولا تكمّل مدّتك في أمان؟",
         "إزاي المسلسل قدر يخليك متوتر من شخصية بتتكلم بصوت هادي ومنخفض طول الوقت؟",
         "هل الصداقة اللي بتتولد جوه لعبة نفسية ممكن تسيب أثر حقيقي على الطرفين؟"
-      ]
+      ],
+      "imdb_id": "tt4301160",
+      "imdb_votes": 152316,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 155537,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/black-bird.webp",
+      "backdrop": "assets/backdrops/black-bird.webp",
+      "palette": {
+        "dominant": "#333122",
+        "vibrant": "#8c6c48",
+        "muted": "#5b5a4f"
+      },
+      "trailer_youtube": "aH1FOkJys3Y",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "Apple TV+"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "dopesick",
@@ -231,9 +295,9 @@
       ],
       "mood": "drama",
       "artwork": "assets/art/drama.webp",
-      "imdb_rating": 8.6,
+      "imdb_rating": 8.5,
       "awards_badge": "جائزتا إيمي + جولدن جلوب",
-      "rarity_tier": "خيار التحدّي",
+      "rarity_tier": "اختيار سهرة",
       "challenge_tier": "anchor",
       "spoiler_free_shield": true,
       "why_worth_your_night": "لو عجبتك طريقة تشيرنوبل في كشف كوارث حقيقية ورا كواليس السلطة والشركات، دوبسيك هيصدمك ويشدّك بنفس القوة! بيحكي القصة الحقيقية لإزاي شركة أدوية واحدة صنعت أخطر أزمة مسكّنات في تاريخ أمريكا، عبر ٣ خطوط متوازية: دكتور بلدة صغيرة (مايكل كيتون في أعظم أدواره)، محققين عنيدين، ومكاتب المليارديرات.",
@@ -245,7 +309,7 @@
         },
         {
           "title": "The Big Short",
-          "note": "نفس الصدمة من جشع الشركات وإزاي العاديين بيدفعوا التمن"
+          "note": "نفس القسوة في كشف جشع الشركات وإزاي العاديين بيدفعوا التمن"
         }
       ],
       "watch_context": {
@@ -260,7 +324,31 @@
         "أكتر حاجة استفزتك في القصة: خداع الشركة، ولا ضعف الرقابة، ولا سهولة استسلام التسويق؟",
         "إيه المشهد اللي حسّيت فيه إن خط الدكتور الصغير كسر قلبك فعلاً؟",
         "ليه المسلسلات اللي بتكشف الفساد المؤسسي الحقيقي بتبقى مشوقة أكتر من أفلام الجريمة الخيالية؟"
-      ]
+      ],
+      "imdb_id": "tt9174558",
+      "imdb_votes": 96645,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 110695,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/dopesick.webp",
+      "backdrop": "assets/backdrops/dopesick.webp",
+      "palette": {
+        "dominant": "#122b33",
+        "vibrant": "#256f8c",
+        "muted": "#3b545b"
+      },
+      "trailer_youtube": "d6c-YlETtl4",
+      "is_sahra_pick": true,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "Disney+"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "the-honourable-woman",
@@ -287,7 +375,7 @@
       "artwork": "assets/art/espionage.webp",
       "imdb_rating": 7.9,
       "awards_badge": "جولدن جلوب + بافتا + بيبودي",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "تحفة جاسوسية بريطانية تقيلة جداً وعدّت على ناس كتير! ماجي جيلينهال في دور سيدة أعمال بريطانية بتورث إمبراطورية والدها وبتحاول تغيّر مسارها نحو مشاريع سلام في الشرق الأوسط، لكن في اللحظة اللي بتدخل فيها مجلس اللوردات بتتفجر شبكة أسرار بين المخابرات البريطانية والأمريكية والمنطقة. كل حلقة بتفك طبقة جديدة من لغز مستحيل تتوقعه.",
@@ -307,15 +395,37 @@
         "with_whom_ar": "لوحدك أو مع عشاق قصص المخابرات الثقيلة",
         "tonight_verdict_ar": "جوهرة BBC حقيقية؛ لو بتعشق الجاسوسية الذكية بلا أكشن مبتذل، دي كنزك!"
       },
-      "where_to_watch": [
-        "Amazon Prime Video (بعض المناطق)",
-        "BBC iPlayer / Apple TV"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "هل فعلاً ممكن حد يشتغل في السياسة والمخابرات ويفضل نضيف تماماً؟",
         "إيه رأيك في شخصية ضابط المخابرات المتقاعد هيو هايدن-هويل (ستيفن ريا) — هل كان أذكى واحد في الغرفة؟",
         "العمل بيميل لعرض الصراعات بدون أبيض وأسود ساذج — حسيت إن ده زوّد التوتر ولا عقّده؟"
-      ]
+      ],
+      "imdb_id": "tt3021686",
+      "imdb_votes": 12325,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 61123,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/the-honourable-woman.webp",
+      "backdrop": "assets/backdrops/the-honourable-woman.webp",
+      "palette": {
+        "dominant": "#725e4e",
+        "vibrant": "#b71521",
+        "muted": "#5b534b"
+      },
+      "trailer_youtube": "xD1mnSJz3YQ",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "state-of-play",
@@ -342,7 +452,7 @@
       "artwork": "assets/art/espionage.webp",
       "imdb_rating": 8.3,
       "awards_badge": "٣ جوائز بافتا",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "قبل ما هوليوود تعمل منه فيلم مختصر، الأصل البريطاني ده من ٦ حلقات يعتبر أحد أعظم مسلسلات المؤامرات الصحفية والسياسية في التاريخ! جريمتان يبدو إنهما بلا أي علاقة في لندن بتجمع فريق صحفيين شرسين (منهم بيل ناي وجون سيم وجيمس مكافوي) مع سياسي صاعد في لعبة مخابرات وشركات طاقة تخلّيك متسمّر قدام الشاشة.",
@@ -362,15 +472,37 @@
         "with_whom_ar": "لوحدك أو مع أصحابك دودة المسلسلات عشان تتنافسوا مين كشف الخيط الأول",
         "tonight_verdict_ar": "لو فاتتك النسخة البريطانية الأصلية دي، إنت على موعد مع درس في كتابة التشويق!"
       },
-      "where_to_watch": [
-        "BBC iPlayer",
-        "Apple TV / Amazon (شراء)"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "فين الخط الفاصل بين الصداقة الشخصية وواجب الصحفي إنه يكشف الحقيقة للناس؟",
         "تفتكر ليه المسلسلات البريطانية القصيرة بتنجح في تكثيف المؤامرة أحسن من أفلام الساعتين؟",
         "لو شفت بيل ناي في دور رئيس التحرير — هل ده أحلى دور رئيس تحرير في تاريخ التلفزيون؟"
-      ]
+      ],
+      "imdb_id": "tt0362192",
+      "imdb_votes": 11436,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 4043,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/state-of-play.webp",
+      "backdrop": "assets/backdrops/state-of-play.webp",
+      "palette": {
+        "dominant": "#0b153c",
+        "vibrant": "#1c338c",
+        "muted": "#3b425b"
+      },
+      "trailer_youtube": "F4MfGQqGPQQ",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "years-and-years",
@@ -397,7 +529,7 @@
       "artwork": "assets/art/comedy.webp",
       "imdb_rating": 8.2,
       "awards_badge": "إشادة نقدية عالمية + ترشيحات بافتا",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "تخيل Black Mirror لكن بقلب إنساني دافي وعيلة بريطانية دمها خفيف وبتحبها من أول مشهد! المسلسل بيمشي مع العيلة دي عبر ١٥ سنة من المستقبل القريب، مع صعود سياسية شعبوية بتلعبها إيما تومسون ببراعة مرعبة. في لحظة بتضحك من قلبك، وفي اللحظة اللي بعدها قلبك بيدق من التوتر وكأنك بتتفرج على نشرة أخبار بكره!",
@@ -418,15 +550,37 @@
         "tonight_verdict_ar": "واحد من أجرأ وأذكى ٦ حلقات عملتها الـ BBC — هتخلصه وهتفضل تتكلم عنه أسبوع."
       },
       "where_to_watch": [
-        "OSN+",
-        "HBO Max",
-        "Amazon Prime Video"
+        "OSN+"
       ],
       "discussion_questions": [
         "إيه أكتر نبوءة في المسلسل حسيت إنها حصلت فعلاً أو على وشك تحصل في عالمنا؟",
-        "تفتكر الكوميديا العائلية خففت ثقل الأحداث السياسية ولا خلّت الصدمة أقوى؟",
+        "تفتكر الكوميديا العائلية خففت ثقل الأحداث السياسية ولا خلّت أثرها أعمق؟",
         "لو عندك فرصة تختار ميزة تكنولوجية واحدة ظهرت في المسلسل، تختار إيه وترفض إيه؟"
-      ]
+      ],
+      "imdb_id": "tt8694364",
+      "imdb_votes": 38999,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 87104,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/years-and-years.webp",
+      "backdrop": "assets/backdrops/years-and-years.webp",
+      "palette": {
+        "dominant": "#282233",
+        "vibrant": "#902728",
+        "muted": "#504a5b"
+      },
+      "trailer_youtube": "SY41jhIP_xI",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "OSN+"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "mr-bates-vs-the-post-office",
@@ -453,7 +607,7 @@
       "artwork": "assets/art/drama.webp",
       "imdb_rating": 8.4,
       "awards_badge": "بافتا + غيّر قانوناً حقيقياً في بريطانيا",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "اختيار سهرة",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "مسلسل من ٤ حلقات بس (٣ ساعات إجمالاً) لكنه عمل زلزال حقيقي أجبر البرلمان البريطاني يغيّر القانون بعد عرضه بأيام! بيحكي القصة الحقيقية لمئات مديري مكاتب البريد البسطاء اللي اتهمهم نظام كمبيوتر فاسد بالسرقة، وواحد بس عنيد اسمه آلان بيتس (توبي جونز الرائع) قرر يحارب مؤسسة عملاقة لسنين. دراما دافئة ومثيرة للغضب والأمل معاً.",
@@ -473,16 +627,37 @@
         "with_whom_ar": "ينفع جداً مع العيلة أو الشريك — راقي وإنساني ومفيش فيه مشاهد مزعجة",
         "tonight_verdict_ar": "٤ حلقات بس، تقييم ٨.٤، وقصة حقيقية هتخليك تسقف في الآخر!"
       },
-      "where_to_watch": [
-        "ITVX",
-        "PBS Masterpiece",
-        "OSN+ / Apple TV"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "إزاي نظام إلكتروني قدر يقنع مؤسسة كاملة إن مئات البشر الأمناء بقوا فجأة لصوص؟",
         "تفتكر الفن والدراما لسه عندهم قوة يغيّروا واقع وقوانين حقيقية زي ما حصل هنا؟",
         "إيه سر الكاريزما الهادية في شخصية آلان بيتس اللي خلت الناس تثق فيه سنين طويلة؟"
-      ]
+      ],
+      "imdb_id": "tt27867155",
+      "imdb_votes": 16632,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 241100,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/mr-bates-vs-the-post-office.webp",
+      "backdrop": "assets/backdrops/mr-bates-vs-the-post-office.webp",
+      "palette": {
+        "dominant": "#1c2133",
+        "vibrant": "#38418c",
+        "muted": "#43485b"
+      },
+      "trailer_youtube": "zPkvYXufpAY",
+      "is_sahra_pick": true,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "say-nothing",
@@ -509,7 +684,7 @@
       "artwork": "assets/art/espionage.webp",
       "imdb_rating": 8.1,
       "awards_badge": "أفضل مسلسلات ٢٠٢٤ في قوائم النقاد",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "واحد من أثقل مسلسلات ٢٠٢٤ اللي عدّت تحت الرادار عند ناس كتير! مبني على كتاب تحقيقي مذهل عن أيرلندا الشمالية في السبعينات: عالم سري من العمليات الخاطفة، العملاء المزدوجين، والأسرار المدفونة لعقود. بيجمع بين إثارة المخابرات والتنظيمات السرية وبين مأساة إنسانية حقيقية مكتوبة بحرفية FX الذهبية.",
@@ -530,14 +705,37 @@
         "tonight_verdict_ar": "لو عايز أحدث تحفة جاسوسية تاريخية محدش في شلّتك لسه اتكلم عنها — ابدأ بده."
       },
       "where_to_watch": [
-        "Disney+",
-        "Hulu"
+        "Disney+"
       ],
       "discussion_questions": [
         "هل شايف إن المسلسل أنصف الشخصيات كإنسان قبل ما يحكم على اختياراتهم؟",
         "إيه أصعب ثمن بيدفعه أي شخص بيدخل عالم العمل السري والولاء المطلق؟",
         "أكتر تفصيلة في أسلوب التحقيق والشهادات المسجّلة شدّتك في السرد كانت إيه؟"
-      ]
+      ],
+      "imdb_id": "tt31122777",
+      "imdb_votes": 18836,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 245256,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/say-nothing.webp",
+      "backdrop": "assets/backdrops/say-nothing.webp",
+      "palette": {
+        "dominant": "#16332e",
+        "vibrant": "#8c4423",
+        "muted": "#3c5b57"
+      },
+      "trailer_youtube": "uOPor9hFi-4",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "Disney+"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "the-innocent",
@@ -556,19 +754,19 @@
       "network": "Netflix",
       "language_ar": "الإسبانية",
       "genres_ar": [
-        "غموض وتويستات",
+        "غموض وتشويق",
         "جريمة",
-        "تشويق"
+        "دراما إسبانية"
       ],
       "mood": "mystery",
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 7.8,
       "awards_badge": "١٠٠٪ على روتن توميتوز — أوريول باولو",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
-      "why_worth_your_night": "إنت شفت The Invisible Guest وعارف يعني إيه تويستات المخرج الإسباني أوريول باولو! هنا باولو معاه ٨ حلقات كاملة بيبني فيهم متاهة عبقرية: شاب بيحاول يبدأ حياة جديدة بعد حادثة قديمة، لكن مكالمة وصورة واحدة على موبايله بتفتح أبواب جحيم من الأسرار، وكل حلقة بتبدأ بوجهة نظر شخصية تانية تقلب كل اللي كنت فاكره صح!",
-      "vibe_and_pace": "قطار تشويق إسباني مبيفرملش — كل نهاية حلقة فيها ضربة تخليك تقول «مستحيل!» وتشغّل اللي بعدها.",
+      "why_worth_your_night": "من إخراج الإسباني أوريول باولو (مخرج The Invisible Guest) في ٨ حلقات محكمة! شاب بيحاول يبدأ حياة جديدة هادية بعد حادثة قديمة، لكن مكالمة وصورة واحدة على موبايله بتفتح أبواب شبكة معقدة من الأسرار، وكل حلقة بتتبع وجهة نظر شخصية مختلفة جوه نفس القضية.",
+      "vibe_and_pace": "قطار تشويق إسباني سريع ومشدود — إيقاع متواصل بيخليك تكمّل الحلقة اللي بعدها تلقائياً.",
       "if_you_liked": [
         {
           "title": "The Invisible Guest",
@@ -581,17 +779,41 @@
       ],
       "watch_context": {
         "when_ar": "الخميس بالليل — بس احذر، صعب جداً توقف بعد الحلقة التانية!",
-        "with_whom_ar": "ممتاز للسهرة مع شريكك أو أصحابك وتقعدوا تراهنوا على مين ورا اللي بيحصل",
-        "tonight_verdict_ar": "أمتع «بينج ووتش» إسباني مضمون للسهرة — تويستات على نار هادية وساخنة!"
+        "with_whom_ar": "ممتاز للسهرة مع شريكك أو أصحابك اللي بيحبوا ألغاز الجريمة المتشابكة",
+        "tonight_verdict_ar": "أمتع «بينج ووتش» إسباني مضمون للسهرة — ٨ حلقات محكمة من غير ملل!"
       },
       "where_to_watch": [
         "Netflix"
       ],
       "discussion_questions": [
-        "أنهي حلقة كانت نقطة التحول اللي حسّيت فيها إن كل توقعاتك اتكسرت؟",
+        "أنهي شخصية حسّيت إن قصتها الفرعية أضافت أعمق بُعد للغز الأساسي؟",
         "أسلوب إن كل حلقة تبدأ بحكاية شخصية جديدة زود متعة اللغز ولا لخبطك في الأول؟",
         "بالمقارنة مع The Invisible Guest، أوريول باولو أبدع أكتر في الفيلم ولا في الميني سيريز؟"
-      ]
+      ],
+      "imdb_id": "tt10147644",
+      "imdb_votes": 45948,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 119988,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/the-innocent.webp",
+      "backdrop": "assets/backdrops/the-innocent.webp",
+      "palette": {
+        "dominant": "#4c2b1f",
+        "vibrant": "#8c402d",
+        "muted": "#5b443b"
+      },
+      "trailer_youtube": "LhERIj0ddXI",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "Netflix"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "giri-haji",
@@ -618,7 +840,7 @@
       "artwork": "assets/art/espionage.webp",
       "imdb_rating": 7.8,
       "awards_badge": "١٠٠٪ على روتن توميتوز + جائزة بافتا",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "جوهرة نادرة حرفياً لو سألت عنها ٩٠٪ من دودة المسلسلات هتلاقيهم فاتتهم! محقق ياباني من طوكيو بيسافر لندن سراً يدوّر على أخوه المختفي قبل ما تتفجر حرب عصابات ياكوزا. المزيج بين طوكيو ولندن، بين الجريمة الأنيقة والدراما العائلية ولمسات كوميديا سوداء بريطانية، مع إخراج سينمائي مجنون في جرأته، بيخليه تجربة ملهاش شبيه.",
@@ -639,14 +861,37 @@
         "tonight_verdict_ar": "تحفة فنية مخفية على نتفليكس — أول حلقة هتخليك تستغرب إزاي محدش اتكلم عنها أكتر!"
       },
       "where_to_watch": [
-        "Netflix",
-        "BBC iPlayer"
+        "Netflix"
       ],
       "discussion_questions": [
         "التنقّل بين طوكيو ولندن خدم القصة إزاي من ناحية الإحساس بالغربة والانتماء؟",
         "أكتر شخصية غير متوقعة سرقت قلبك في المسلسل كانت مين؟",
         "إيه رأيك في الجرأة البصرية والمشاهد الفنية الخارجة عن المألوف في الحلقات الأخيرة؟"
-      ]
+      ],
+      "imdb_id": "tt8001106",
+      "imdb_votes": 19931,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 94659,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/giri-haji.webp",
+      "backdrop": "assets/backdrops/giri-haji.webp",
+      "palette": {
+        "dominant": "#6d3e38",
+        "vibrant": "#8c4f48",
+        "muted": "#5b4441"
+      },
+      "trailer_youtube": "L4CZM2HdVJc",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "Netflix"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "the-heavy-water-war",
@@ -671,9 +916,9 @@
       ],
       "mood": "espionage",
       "artwork": "assets/art/espionage.webp",
-      "imdb_rating": 8.2,
+      "imdb_rating": 7.9,
       "awards_badge": "أعلى دراما إسكندنافية مشاهدةً وتقييماً",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "عملية مخابرات حقيقية أسطورية خلال الحرب العالمية التانية: سباق سري محموم لمنع ألمانيا النازية من صناعة القنبلة النووية عبر تفجير مصنع «الماء الثقيل» المحصّن في جبال النرويج المتجمدة! المسلسل بيعرض القصة من ٤ زوايا: المخابرات البريطانية، المقاومة النرويجية، العالم الألماني هايزنبرج، ومدير المصنع. ٦ حلقات فقط، كلها ٤٥ دقيقة من التوتر النقي!",
@@ -693,15 +938,37 @@
         "with_whom_ar": "مثالي مع أصحابك محبي قصص المخابرات والعمليات الخاصة الحقيقية",
         "tonight_verdict_ar": "جوهرة إسكندنافية حقيقية وتقييمها ٨.٢؛ غالباً محدش من شلّتك شافها وهتكسب بيها التحدّي!"
       },
-      "where_to_watch": [
-        "Amazon Prime Video (بعض المناطق)",
-        "Apple TV / منصات الأفلام الأوروبية"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "حسيت بأي تعاطف مع المعضلة الأخلاقية للعلماء اللي اشتغلوا في المشروع النووي؟",
         "ليه العمليات السرية الواقعية بتبقى أشد إثارة لما بتشوف أخطاء البشر والبرد والصدفة فيها؟",
         "لو هتعمل مقارنة بين أسلوب المخابرات هنا وبين أفلام الجاسوسية الأمريكية، إيه أكتر فرق لفت نظرك؟"
-      ]
+      ],
+      "imdb_id": "tt3280150",
+      "imdb_votes": 8526,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 61836,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/the-heavy-water-war.webp",
+      "backdrop": "assets/backdrops/the-heavy-water-war.webp",
+      "palette": {
+        "dominant": "#4e4e72",
+        "vibrant": "#48688c",
+        "muted": "#5a5a5b"
+      },
+      "trailer_youtube": "_K3Ry2K4yNE",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "the-trauma-code",
@@ -726,9 +993,9 @@
       ],
       "mood": "comedy",
       "artwork": "assets/art/comedy.webp",
-      "imdb_rating": 8.4,
+      "imdb_rating": 8.3,
       "awards_badge": "٩٩٪ جمهور + نجاح كوري عالمي ٢٠٢٥",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "جديد السهرة",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "فاكر حلاوة «بالطو» لما يجمع بين الكوميديا الذكية وكواليس المستشفيات اللي بتفرقع من البيروقراطية؟ خد الجرعة دي بنسخة كورية سريعة ومبهرة! جراح طوارئ عبقري ومجنون شوية جاي من مناطق النزاعات، بيدخل مستشفى جامعي غرقان في الروتين عشان يحوّل قسم الحوادث لوحدة إنقاذ حقيقية ومعاه دكتور شاب غلبان وممرضة شرسة. ضحك، أدرينالين، وقلب كبير في ٨ حلقات بس!",
@@ -755,7 +1022,31 @@
         "لو عندك مدير عبقري بس مجنون وسريع الإيقاع زي دكتور بيك، كنت هتستحمل تشتغل معاه؟",
         "إيه أكتر موقف بيروقراطي في المستشفى فكّرك بالواقع عندنا وخلّاك تضحك من غيظك؟",
         "حبيت الثنائي بين الجراح والدكتور الشاب أكتر ولا ديناميكية الفريق كله؟"
-      ]
+      ],
+      "imdb_id": "tt28106730",
+      "imdb_votes": 12410,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 217553,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/the-trauma-code.webp",
+      "backdrop": "assets/backdrops/the-trauma-code.webp",
+      "palette": {
+        "dominant": "#072333",
+        "vibrant": "#135f8c",
+        "muted": "#3b4f5b"
+      },
+      "trailer_youtube": "pdDXO-dMjAc",
+      "is_sahra_pick": false,
+      "added": "2026-12-31",
+      "is_new": true,
+      "providers_eg": {
+        "flatrate": [
+          "Netflix"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "move-to-heaven",
@@ -782,7 +1073,7 @@
       "artwork": "assets/art/drama.webp",
       "imdb_rating": 8.5,
       "awards_badge": "أفضل دراما آسيوية — تقييم ٨.٥",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "من أرقّ وأذكى المسلسلات القصيرة اللي ممكن تلمس قلبك من غير أي ميلودراما رخيصة! شاب عبقري على طيف التوحّد وعمّه الملاكم السابق المتمرد بيشتغلوا في مهنة نادرة: ترتيب متعلقات الناس بعد رحيلهم، واكتشاف القصص والرسائل اللي أصحابها ملحقوش يقولوها. كل حلقة فيها لغز إنساني صغير بيتحل بحنية وذكاء، ومعاهم خط عائلي دافي يخليك تضحك وتدمّع في نفس المشهد.",
@@ -809,7 +1100,31 @@
         "لو حد دخل أوضتك بعد عمر طويل وجمع أهم ٥ حاجات في صندوق أصفر، إيه اللي هيعرفه عنك؟",
         "أكتر قصة حلقة لمست قلبك ومقدرتش تنساها كانت إيه؟",
         "إزاي العلاقة بين الشاب وعمّه اتطورت بشكل واقعي من غير ما تحس إنها مصطنعة؟"
-      ]
+      ],
+      "imdb_id": "tt11052470",
+      "imdb_votes": 13736,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 96571,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/move-to-heaven.webp",
+      "backdrop": "assets/backdrops/move-to-heaven.webp",
+      "palette": {
+        "dominant": "#725e4e",
+        "vibrant": "#a17753",
+        "muted": "#5b5752"
+      },
+      "trailer_youtube": "A-er_AJioOA",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "Netflix"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "every-week-has-a-friday",
@@ -836,7 +1151,7 @@
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 8.4,
       "awards_badge": "أول ترشيح إيمي دولي لممثلة عربية (منة شلبي)",
-      "rarity_tier": "تحفة عالمية",
+      "rarity_tier": "اختيار سهرة",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "العلامة الفارقة اللي فتحت عصر المسلسلات المصرية القصيرة التقيلة! منة شلبي في دور ليلى اللي بتضطر تتجوز عماد (آسر ياسين) وتعيش معاه في بيته المعزول عشان تهرب من ماضي غامض، لكن سلسلة جرايم بتحصل كل يوم جمعة بتقلب المعادلة تماماً. إخراج محمد شاكر خضير، وموسيقى هشام نزيه، وإيقاع ١٠ حلقات محكوم بالملي من غير ولا مشهد تطويل!",
@@ -857,13 +1172,193 @@
         "tonight_verdict_ar": "إزاي لسه ما شفتوش؟ تقييم ٨.٤ وترشيح إيمي دولي و١٠ حلقات بس — لازم يتشاف!"
       },
       "where_to_watch": [
-        "Shahid VIP"
+        "Shahid"
       ],
       "discussion_questions": [
         "حسيت بالتعاطف مع ليلى في رحلتها، ولا شفت إن التبرير عنده حدود؟",
         "موسيقى هشام نزيه وإضاءة البيت المعزول أضافوا إيه لإحساس التوتر النفسي؟",
         "تفتكر ليه تجربة الـ ١٠ حلقات دي نجحت تخطف أنظار النقاد بره مصر وجواها؟"
-      ]
+      ],
+      "imdb_id": "tt11576692",
+      "imdb_votes": 3850,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 98793,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/every-week-has-a-friday.webp",
+      "backdrop": "assets/backdrops/every-week-has-a-friday.webp",
+      "palette": {
+        "dominant": "#6e3520",
+        "vibrant": "#a21c13",
+        "muted": "#5b443b"
+      },
+      "trailer_youtube": "uIJ1Bl5k5YQ",
+      "is_sahra_pick": true,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "Shahid"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
+    },
+    {
+      "slug": "american-primeval",
+      "title_en": "American Primeval",
+      "title_ar": "أمريكا البدائية",
+      "original_title": "American Primeval",
+      "type": "limited_series",
+      "year": 2025,
+      "seasons": 1,
+      "episodes": 6,
+      "runtime_mins": 48,
+      "total_hours": 4.8,
+      "director_or_creator": "Mark L. Smith & Peter Berg",
+      "country_ar": "الولايات المتحدة",
+      "school": "أمريكي/منصات",
+      "network": "Netflix",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "تشويق تاريخي",
+        "دراما بقاء",
+        "ويسترن واقعي"
+      ],
+      "mood": "espionage",
+      "artwork": "assets/art/espionage.webp",
+      "imdb_rating": 8.0,
+      "awards_badge": "٦ حلقات مكثفة · من كاتب The Revenant",
+      "rarity_tier": "اختيار سهرة",
+      "challenge_tier": "gem",
+      "spoiler_free_shield": true,
+      "why_worth_your_night": "من كاتب The Revenant وإخراج بيتر بيرج! ٦ حلقات بس في برّية يوتا القاسية سنة ١٨٥٧، حيث أم وابنها بيحاولوا يعبروا أرض مشتعلة بالصراعات بين المستوطنين والجيش والقبائل مع دليل صامت غامض (تايلور كيتش). تصوير واقعي خام بدون تجميل، وموسيقى Explosions in the Sky بتخليك حاسس بالبرد والخطر في كل لقطة.",
+      "vibe_and_pace": "خشن، واقعي جداً، إيقاع سريع ومتصاعد — ٤ ساعات ونص بس من التشويق البصري الخالص.",
+      "if_you_liked": [
+        {
+          "title": "The Revenant",
+          "note": "نفس الكاتب مارك إل سميث بنفس القسوة البصرية وصراع البقاء الخام"
+        },
+        {
+          "title": "Sicario",
+          "note": "نفس التوتر الصحراوي المشدود وإحساس الخطر المستمر"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "ويكند شتوي بالليل — ٦ حلقات قصيرة بتخلصهم في ليلتين",
+        "with_whom_ar": "لوحدك أو مع أصحابك محبي التشويق التاريخي الخام",
+        "tonight_verdict_ar": "أقوى ميني سيريز تشويق واقعي في ٢٠٢٥ (تقييم ٨.٠) — إيقاع مشدود من أول مشهد!"
+      },
+      "where_to_watch": [
+        "Netflix"
+      ],
+      "discussion_questions": [
+        "هل الواقعية الخام في تصوير الحدود الأمريكية خلّت القصة أشد تأثيراً من أفلام الويسترن الكلاسيكية؟",
+        "أكتر شخصية حسيت إنها بتمثل البوصلة الأخلاقية في عالم بلا قانون كانت مين؟",
+        "إزاي الكاميرا المحمولة والموسيقى ساهموا في إحساس التوتر الدائم؟"
+      ],
+      "imdb_id": "tt24069848",
+      "imdb_votes": 89441,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 215866,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/american-primeval.webp",
+      "backdrop": "assets/backdrops/american-primeval.webp",
+      "palette": {
+        "dominant": "#35442e",
+        "vibrant": "#b18951",
+        "muted": "#565b54"
+      },
+      "trailer_youtube": "MbKeytYuJRA",
+      "is_sahra_pick": true,
+      "added": "2026-12-31",
+      "is_new": true,
+      "providers_eg": {
+        "flatrate": [
+          "Netflix"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
+    },
+    {
+      "slug": "death-by-lightning",
+      "title_en": "Death by Lightning",
+      "title_ar": "موتٌ بصاعقة",
+      "original_title": "Death by Lightning",
+      "type": "limited_series",
+      "year": 2025,
+      "seasons": 1,
+      "episodes": 4,
+      "runtime_mins": 52,
+      "total_hours": 3.5,
+      "director_or_creator": "Mike Makowsky",
+      "country_ar": "الولايات المتحدة",
+      "school": "أمريكي/منصات",
+      "network": "Netflix",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "دراما سياسية",
+        "تاريخي حقيقي",
+        "سيرة ذاتية"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_rating": 7.6,
+      "awards_badge": "أفضل مسلسلات ٢٠٢٥ (AFI) · ٤ حلقات فقط",
+      "rarity_tier": "جديد السهرة",
+      "challenge_tier": "gem",
+      "spoiler_free_shield": true,
+      "why_worth_your_night": "٤ حلقات فقط (٣ ساعات ونص إجمالاً) وبطولة ثنائية جبارة بين مايكل شانون وماثيو ماكفادين! بيحكي القصة الحقيقية الغريبة لصعود جيمس جارفيلد — اللي ما كانش حتى عايز يترشح — لرئاسة أمريكا سنة ١٨٨٠ وسط صراعات الكواليس والفساد الحزبي، وبالتوازي مع مهووس غريب الأطوار مقتنع إن القدر ربط مصيرهم ببعض. كتابة ساخرة وذكية وحوارات رشيقة جداً.",
+      "vibe_and_pace": "سريع، ذكي، فيه لمسة سخرية سياسية حادة وأداء تمثيلي فخم يشدك على مدى ٤ حلقات بس.",
+      "if_you_liked": [
+        {
+          "title": "Conclave",
+          "note": "نفس متعة كواليس الانتخابات والمناورات السياسية المغلقة"
+        },
+        {
+          "title": "Mr Bates vs The Post Office",
+          "note": "نفس التكثيف العبقري لقصة حقيقية في ٤ حلقات فقط"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "سهرة خميس أو جمعة — ٤ حلقات خفاف على القلب ودسمين في الحوار",
+        "with_whom_ar": "ممتاز للسهرة الثنائية أو لوحدك لو بتحب الدراما السياسية التاريخية",
+        "tonight_verdict_ar": "٤ حلقات بس، اختير ضمن أفضل أعمال العام، ومباراة تمثيل لا تُفوّت بين شانون وماكفادين!"
+      },
+      "where_to_watch": [
+        "Netflix"
+      ],
+      "discussion_questions": [
+        "إزاي المسلسل قدر يخلّي قصة سياسية من ١٨٨٠ تحسها قريبة جداً من عالمنا النهاردة؟",
+        "ماثيو ماكفادين قدّم شخصية مركبة بين الكوميديا السوداء والهوس — إيه أكتر مشهد لفتك؟",
+        "هل شايف إن جارفيلد كان يقدر يصلح المنظومة فعلاً لو خد وقته؟"
+      ],
+      "imdb_id": "tt31121364",
+      "imdb_votes": 21168,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 245219,
+      "tmdb_kind": "tv",
+      "poster": "assets/posters/death-by-lightning.webp",
+      "backdrop": "assets/backdrops/death-by-lightning.webp",
+      "palette": {
+        "dominant": "#6b3a51",
+        "vibrant": "#b11527",
+        "muted": "#5b424e"
+      },
+      "trailer_youtube": "6jopqrSojQE",
+      "is_sahra_pick": false,
+      "added": "2026-12-31",
+      "is_new": true,
+      "providers_eg": {
+        "flatrate": [
+          "Netflix"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "the-lives-of-others",
@@ -890,10 +1385,10 @@
       "artwork": "assets/art/espionage.webp",
       "imdb_rating": 8.4,
       "awards_badge": "أوسكار أفضل فيلم أجنبي",
-      "rarity_tier": "تحفة عالمية",
+      "rarity_tier": "اختيار سهرة",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
-      "why_worth_your_night": "واحد من أعظم أفلام المخابرات والدراما الإنسانية في تاريخ السينما كلها! برلين الشرقية سنة ١٩٨٤: ضابط شتازي بارد الأعصاب ومحترف بيتكلف بالتنصّت الكامل على كاتب مسرحي مشهور وحبيبته الممثلة، لكن كل ما بيسمع حياتهم وموسيقاهم وتفاصيلهم جوه السماعات، حاجة عميقة جواه بتبدأ تتغيّر. فيلم بيشدّ أعصابك زي أحلى أفلام الجاسوسية، وبيختم بواحد من أعظم المشاهد الختامية في السينما.",
+      "why_worth_your_night": "واحد من أعظم أفلام المخابرات والدراما الإنسانية في تاريخ السينما كلها! برلين الشرقية سنة ١٩٨٤: ضابط شتازي بارد الأعصاب ومحترف بيتكلف بالتنصّت الكامل على كاتب مسرحي مشهور وحبيبته الممثلة، لكن كل ما بيسمع حياتهم وموسيقاهم وتفاصيلهم جوه السماعات، حاجة عميقة جواه بتبدأ تتغيّر. فيلم بيشدّ أعصابك بهدوء راقٍ وصدق إنساني نادر.",
       "vibe_and_pace": "متماسك، أنيق، إنساني لدرجة مذهلة — التوتر فيه صامت وذكي وبيخليك تحبس أنفاسك مع كل صوت خطوة.",
       "if_you_liked": [
         {
@@ -910,16 +1405,37 @@
         "with_whom_ar": "لوحدك أو مع شخص بيحب السينما اللي بتعيش معاك سنين بعد التتر",
         "tonight_verdict_ar": "لو لسه ما شفتوش، ده «فرض عين» سينمائي وتقييمه ٨.٤ وأوسكار — حطّه أول السهرة!"
       },
-      "where_to_watch": [
-        "Apple TV (تأجير/شراء)",
-        "Amazon Prime Video",
-        "MUBI (دورياً)"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "إيه اللحظة اللي حسيت فيها إن الضابط فيسلر بدأ فعلاً يتغيّر من جواه؟",
         "هل الفن والموسيقى فعلاً عندهم قدرة يلينوا أقسى القلوب، ولا الضمير كان موجود مستني شرارة؟",
-        "تفتكر آخر مشهد في الفيلم يستاهل يتصنّف ضمن أعظم النهايات في تاريخ السينما؟"
-      ]
+        "إيه أكتر مشهد صامت في الفيلم فضِل محفور في ذاكرتك بعد ما خلّص؟"
+      ],
+      "imdb_id": "tt0405094",
+      "imdb_votes": 450483,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 582,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/the-lives-of-others.webp",
+      "backdrop": "assets/backdrops/the-lives-of-others.webp",
+      "palette": {
+        "dominant": "#72654e",
+        "vibrant": "#14288c",
+        "muted": "#5b5851"
+      },
+      "trailer_youtube": "n3_iLOp6IhM",
+      "is_sahra_pick": true,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "incendies",
@@ -946,10 +1462,10 @@
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 8.3,
       "awards_badge": "ترشيح أوسكار أفضل فيلم أجنبي",
-      "rarity_tier": "خيار التحدّي",
+      "rarity_tier": "اختيار سهرة",
       "challenge_tier": "anchor",
       "spoiler_free_shield": true,
-      "why_worth_your_night": "قبل ما ديني فيلنوف يعمل Dune، أخرج التحفة الصادمة دي عن مسرحية وجدي معوض! بعد وفاة أمهم، توأم في كندا بيستلموا وصيتها الغريبة: ظرفين مقفولين لازم يسافروا الشرق الأوسط عشان يسلّموهم لأب كانوا فاكرينه مات، وأخ عمرهم ما سمعوا عنه. رحلة بحث بتتحول للغز تاريخي وإنساني بيخبطك في النهاية زي الصاعقة — وممنوع تقرأ عنه أي كلمة قبل ما تشوفه!",
+      "why_worth_your_night": "قبل ما ديني فيلنوف يعمل Dune، أخرج التحفة الملحمية دي عن مسرحية وجدي معوض! بعد وفاة أمهم، توأم في كندا بيستلموا وصيتها الغريبة: ظرفين مقفولين لازم يسافروا الشرق الأوسط عشان يسلّموهم لأب كانوا فاكرينه مات، وأخ عمرهم ما سمعوا عنه. رحلة بحث إنسانية وتاريخية تقيلة ومؤثرة — شوفه على بياض من غير ما تقرأ عنه أي ملخصات!",
       "vibe_and_pace": "ملحمي، مشحون بالغموض والتشويق الهادئ، وتصوير وموسيقى (راديوهيد) بيسحروك من أول كادر.",
       "if_you_liked": [
         {
@@ -957,8 +1473,8 @@
           "note": "نفس المخرج العبقري ديني فيلنوف بنفس الهيبة البصرية والصوتية"
         },
         {
-          "title": "Gone Girl",
-          "note": "نفس صدمة انكشاف الحقيقة اللي بتخليك تقعد ساكت ٥ دقايق بعد التتر"
+          "title": "A Separation",
+          "note": "نفس الثقل الدرامي الصادق اللي بيخليك تقعد ساكت بعد التتر"
         }
       ],
       "watch_context": {
@@ -966,16 +1482,37 @@
         "with_whom_ar": "مع شريك أو صاحب سينمائي تقيل — هتحتاج حد تتكلم معاه أول ما الفيلم يخلص!",
         "tonight_verdict_ar": "واحد من أقوى أفلام الغموض والدراما في القرن الـ ٢١؛ اقفِل جوجل وشغّله فوراً."
       },
-      "where_to_watch": [
-        "Apple TV (تأجير/شراء)",
-        "Amazon Prime Video",
-        "OSN+ (دورياً)"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
-        "من غير ما نحرق لحد — هل خيط التحقيق كان مرسوم بذكاء خلاك تشك قبل النهاية ولا كانت صدمة كاملة؟",
+        "إزاي تداخل الخط الزمني بين الماضي والحاضر بنى التوتر خطوة بخطوة في الفيلم؟",
         "ليه ديني فيلنوف اختار إنه ما يسمّيش البلد بالاسم وخلّى القصة رمزية للشرق الأوسط كله؟",
         "أكتر صورة أو مشهد بصري محفور في ذاكرتك من الفيلم كان إيه؟"
-      ]
+      ],
+      "imdb_id": "tt1255953",
+      "imdb_votes": 266636,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 46738,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/incendies.webp",
+      "backdrop": "assets/backdrops/incendies.webp",
+      "palette": {
+        "dominant": "#44291f",
+        "vibrant": "#996b4d",
+        "muted": "#5b453d"
+      },
+      "trailer_youtube": "0nycksytL1A",
+      "is_sahra_pick": true,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "anatomy-of-a-fall",
@@ -1000,12 +1537,12 @@
       ],
       "mood": "mystery",
       "artwork": "assets/art/mystery.webp",
-      "imdb_rating": 7.7,
+      "imdb_rating": 7.6,
       "awards_badge": "السعفة الذهبية كان + أوسكار أفضل سيناريو",
-      "rarity_tier": "خيار التحدّي",
+      "rarity_tier": "",
       "challenge_tier": "anchor",
       "spoiler_free_shield": true,
-      "why_worth_your_night": "السعفة الذهبية وأوسكار أفضل سيناريو أصلي، وعامل زي مزيج عبقري بين Gone Girl وConclave! زوج بيقع من شباك شاليه جبلي معزول في جبال الألب، والزوجة الكاتبة (ساندرا هولر في أداء أسطوري) بتلاقي نفسها المتهمة الأولى، وابنهم الصغير الكفيف هو الشاهد الوحيد. المحكمة بتتحول لتشريح جراحي لعلاقة زوجية كاملة، وإنت كمشاهد هتلاقي نفسك بتغيّر حكمك ٣ مرات طول الفيلم!",
+      "why_worth_your_night": "السعفة الذهبية وأوسكار أفضل سيناريو أصلي، وعامل زي مزيج عبقري بين دراما المحاكم والتحليل النفسي! زوج بيقع من شباك شاليه جبلي معزول في جبال الألب، والزوجة الكاتبة (ساندرا هولر في أداء استثنائي) بتلاقي نفسها المتهمة الأولى، وابنهم الصغير الكفيف هو الشاهد الوحيد. قاعة المحكمة بتتحول لتشريح جراحي لعلاقة زوجية كاملة بكل تفاصيلها الرمادية.",
       "vibe_and_pace": "ساعتين ونص من الحوارات الحادة زي الموس — مفيش مشهد أكشن واحد، بس قلبك هيخفق كأنك في فيلم مطاردات.",
       "if_you_liked": [
         {
@@ -1022,16 +1559,37 @@
         "with_whom_ar": "تحفة للمشاهدة الثنائية — هتخرجوا منه بتتناقشوا زي هيئة محلفين!",
         "tonight_verdict_ar": "لو عجبتك Conclave وGone Girl ٩/١٠، الفيلم ده متفصّل على ذوقك بالمقاس!"
       },
-      "where_to_watch": [
-        "OSN+",
-        "Apple TV (تأجير/شراء)",
-        "Amazon Prime Video"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "في الآخر — إنت شخصياً اقتنعت بإيه اللي حصل فعلاً في الشاليه؟",
         "هل شفت إن المحكمة كانت بتحاكم جريمة ولا بتحاكم شخصية الزوجة وطريقة حياتها؟",
         "الكلب «سنوب» ومشهد الابن الصغير: إزاي تفاصيل صغيرة قدّمت أقوى لحظات الفيلم؟"
-      ]
+      ],
+      "imdb_id": "tt17009710",
+      "imdb_votes": 242366,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 915935,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/anatomy-of-a-fall.webp",
+      "backdrop": "assets/backdrops/anatomy-of-a-fall.webp",
+      "palette": {
+        "dominant": "#4e5672",
+        "vibrant": "#4c5d93",
+        "muted": "#50535b"
+      },
+      "trailer_youtube": "FUXawkH-ONM",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "memories-of-murder",
@@ -1058,7 +1616,7 @@
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 8.1,
       "awards_badge": "تحفة بونج جون هو (مخرج Parasite)",
-      "rarity_tier": "خيار التحدّي",
+      "rarity_tier": "اختيار سهرة",
       "challenge_tier": "anchor",
       "spoiler_free_shield": true,
       "why_worth_your_night": "قبل Parasite بسنين، بونج جون هو عمل الفيلم اللي كتير من النقاد شايفينه أعظم فيلم جريمة في القرن الـ ٢١! سنة ١٩٨٦ في بلدة كورية ريفية، محقق محلي فوضوي ودمه خفيف ومحقق تاني جاي من سيول بالورقة والقلم بيطاردوا أول قاتل متسلسل في تاريخ كوريا في ليالي المطر. الفيلم بيخلّيك تضحك من عبث الشرطة في دقيقة، وبعدها بدقيقة يخليك تحبس أنفاسك من الرعب والترقّب.",
@@ -1066,7 +1624,7 @@
       "if_you_liked": [
         {
           "title": "Parasite",
-          "note": "نفس المخرج بونج جون هو بنفس البراعة في المزج بين الضحك والصدمة"
+          "note": "نفس المخرج بونج جون هو بنفس البراعة في المزج بين الكوميديا السوداء والتوتر"
         },
         {
           "title": "The Girl with the Dragon Tattoo",
@@ -1078,16 +1636,37 @@
         "with_whom_ar": "لوحدك أو مع صاحب بيحب أفلام التحقيقات التقيلة والسينما الكورية",
         "tonight_verdict_ar": "تقييم ٨.١ وواحد من أعمدة السينما الكورية — هتندم إنك ما شفتوش من بدري!"
       },
-      "where_to_watch": [
-        "MUBI",
-        "Apple TV (تأجير/شراء)",
-        "Amazon Prime Video"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "إزاي بونج جون هو نجح يضحّكنا على المحققين في الأول وبعدها يخلينا نحترمهم ونتعاطف معاهم؟",
         "الفرق بين المحقق اللي بيعتمد على «الحدس» واللي بيعتمد على «الأدلة» — مين اتغيّر أكتر في الآخر؟",
         "نظرة آخر لقطة في الفيلم: حسّيت إنها موجهة لمين بالظبط؟"
-      ]
+      ],
+      "imdb_id": "tt0353969",
+      "imdb_votes": 281473,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 11423,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/memories-of-murder.webp",
+      "backdrop": "assets/backdrops/memories-of-murder.webp",
+      "palette": {
+        "dominant": "#304843",
+        "vibrant": "#488c75",
+        "muted": "#545b5a"
+      },
+      "trailer_youtube": "0n_HQwQU8ls",
+      "is_sahra_pick": true,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "the-secret-in-their-eyes",
@@ -1108,25 +1687,25 @@
       "genres_ar": [
         "غموض وجريمة",
         "رومانسية راقية",
-        "تويست"
+        "دراما قضائية"
       ],
       "mood": "mystery",
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 8.2,
       "awards_badge": "أوسكار أفضل فيلم أجنبي",
-      "rarity_tier": "تحفة عالمية",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
-      "why_worth_your_night": "إوعى تقرب من النسخة الأمريكية، وشوف الأصل الأرجنتيني ده! محقق قضائي متقاعد بيقرر يكتب رواية عن قضية جريمة قديمة فضلت مطارده ٢٥ سنة، وعن قصة حب صامتة مع رئيسته في الشغل. فيه لقطة مطاردة واحدة متصلة لمدة ٥ دقايق جوه استاد كرة قدم مليان جماهير بتتدرّس في معاهد السينما، ونهاية هتخلّيك تنط من مكانك من الذكاء والصدمة!",
+      "why_worth_your_night": "إوعى تقرب من النسخة الأمريكية، وشوف الأصل الأرجنتيني ده! محقق قضائي متقاعد بيقرر يكتب رواية عن قضية جريمة قديمة فضلت مطارده ٢٥ سنة، وعن قصة حب صامتة مع رئيسته في الشغل. فيه لقطة مطاردة واحدة متصلة لمدة ٥ دقايق جوه استاد كرة قدم مليان جماهير بتتدرّس في معاهد السينما، مع أداء ساحر من ريكاردو دارين.",
       "vibe_and_pace": "غني وممتع جداً؛ بيجمع الجريمة والسياسة والرومانسية الراقية ولمسة كوميديا دافية في ساعتين من الدهب.",
       "if_you_liked": [
         {
           "title": "The Invisible Guest",
-          "note": "نفس الذكاء اللاتيني الإسباني في بناء اللغز وتخبية الحقيقة قدام عينك"
+          "note": "نفس الذكاء اللاتيني الإسباني في بناء خيوط التحقيق"
         },
         {
-          "title": "Gone Girl",
-          "note": "نفس المذاق اللي بيجمع الجريمة والهوس ونهاية مستحيل تتنسي"
+          "title": "Memories of Murder",
+          "note": "نفس الهوس بقضية قديمة بتفضل مطاردة أصحابها عبر السنين"
         }
       ],
       "watch_context": {
@@ -1134,16 +1713,37 @@
         "with_whom_ar": "اختيار ذهبي للسهرة الثنائية لأنه فيه كل حاجة: تشويق + قلب + ذكاء",
         "tonight_verdict_ar": "تقييم ٨.٢ وأوسكار وفيه كل عنصر بتحبه في السينما — سهرتك مضمونة ١٠٠٪!"
       },
-      "where_to_watch": [
-        "Apple TV (تأجير/شراء)",
-        "Amazon Prime Video",
-        "Netflix (بعض المناطق)"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "مشهد استاد الكرة: أخدت بالك إن الكاميرا ما قطعتش ولا مرة من الجو لحد قلب المدرجات؟",
         "إيه رأيك في جملة الفيلم الشهيرة: الإنسان يقدر يغيّر كل حاجة في حياته إلا «شغفه»؟",
         "هل العدالة اللي شفناها في الآخر كانت مريحة ولا مرعبة بالنسبة لك؟"
-      ]
+      ],
+      "imdb_id": "tt1305806",
+      "imdb_votes": 248204,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 25376,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/the-secret-in-their-eyes.webp",
+      "backdrop": "assets/backdrops/the-secret-in-their-eyes.webp",
+      "palette": {
+        "dominant": "#4c3920",
+        "vibrant": "#8c6e38",
+        "muted": "#5b4e3b"
+      },
+      "trailer_youtube": "dcK7WvdNSBc",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "the-handmaiden",
@@ -1162,7 +1762,7 @@
       "network": "سينما كورية",
       "language_ar": "الكورية واليابانية",
       "genres_ar": [
-        "خداع وتويستات",
+        "خداع ومكائد",
         "تشويق نفسي",
         "دراما تاريخية"
       ],
@@ -1170,11 +1770,11 @@
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 8.1,
       "awards_badge": "بافتا أفضل فيلم أجنبي + كان",
-      "rarity_tier": "تحفة عالمية",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
-      "why_worth_your_night": "تحفة بصرية وسردية من المخرج الكوري العبقري بارك تشان ووك! في كوريا الثلاثينات، نصّاب أنيق بيزرع نشّالة شابة كخادمة عند وريثة ثرية معزولة في قصر غامض عشان يساعدوه يسرق ثروتها. الفيلم متقسم ٣ فصول، وفي بداية الفصل التاني هتسقط من الكرسي لما تكتشف إن نص اللي شفته في الساعة الأولى كان لعبة تانية خالص! (ملحوظة: للكبار فقط).",
-      "vibe_and_pace": "فخم بصرياً لأقصى حد، ماكر، ساخر، ومليان انقلابات متتالية تخليك تبتسم من عبقرية السيناريو.",
+      "why_worth_your_night": "تحفة بصرية وسردية من المخرج الكوري العبقري بارك تشان ووك! في كوريا الثلاثينات، نصّاب أنيق بيزرع نشّالة شابة كخادمة عند وريثة ثرية معزولة في قصر غامض عشان يساعدوه يستولي على ثروتها. الفيلم مرسوم بدقة معمارية ومليان ألعاب ذكاء بين شخصياته داخل القصر الفخم. (ملحوظة: للكبار فقط).",
+      "vibe_and_pace": "فخم بصرياً لأقصى حد، ماكر، ساخر، وبناء سردي ذكي جداً يخليك مستمتع بكل تفصيلة ديكور وحوار.",
       "if_you_liked": [
         {
           "title": "Knives Out",
@@ -1188,18 +1788,39 @@
       "watch_context": {
         "when_ar": "سهرة ويكند للكبار فقط على شاشة كبيرة عشان تستمتع بجمال الألوان والديكور",
         "with_whom_ar": "لوحدك أو مع شريكك (فيلم للكبار فقط — غير مناسب للمشاهدة العائلية)",
-        "tonight_verdict_ar": "أذكى فيلم خداع وتويستات في آخر ١٥ سنة وتقييمه ٨.١ — متعة بصرية وعقلية خالصة."
+        "tonight_verdict_ar": "من أذكى أفلام الخداع والمكائد في آخر ١٥ سنة وتقييمه ٨.١ — متعة بصرية وعقلية خالصة."
       },
-      "where_to_watch": [
-        "Amazon Prime Video",
-        "MUBI",
-        "Apple TV (شراء)"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
-        "الانتقال من الفصل الأول للتاني — هل في أي تفصيلة صغيرة خلتك تشك قبل ما تتكشف اللعبة؟",
-        "إزاي بارك تشان ووك استخدم الديكور والكتب والمعمار عشان يعكس سجن الشخصيات؟",
+        "إزاي بارك تشان ووك استخدم اختلاف وجهات النظر عشان يعيد تقديم نفس المشاهد بعمق جديد؟",
+        "إزاي الديكور والكتب والمعمار عكسوا إحساس العزلة والسلطة جوه القصر؟",
         "لو هتقارن ذكاء الخطة هنا بأفلام النصّابين اللي بتحبها، تدّيها كام من ١٠؟"
-      ]
+      ],
+      "imdb_id": "tt4016934",
+      "imdb_votes": 211671,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 290098,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/the-handmaiden.webp",
+      "backdrop": "assets/backdrops/the-handmaiden.webp",
+      "palette": {
+        "dominant": "#72594e",
+        "vibrant": "#22108c",
+        "muted": "#5b534f"
+      },
+      "trailer_youtube": "whldChqCsYk",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "sicario",
@@ -1226,7 +1847,7 @@
       "artwork": "assets/art/espionage.webp",
       "imdb_rating": 7.7,
       "awards_badge": "٣ ترشيحات أوسكار + تصوير روجر ديكنز",
-      "rarity_tier": "خيار التحدّي",
+      "rarity_tier": "",
       "challenge_tier": "anchor",
       "spoiler_free_shield": true,
       "why_worth_your_night": "درس في صناعة التوتر المخابراتي الخالص! عميلة FBI مثالية (إيميلي بلانت) بتنضم لفرقة مهام سرية تابعة للمخابرات الأمريكية على الحدود المكسيكية بقيادة جوش برولين وعميل غامض مرعب الهدوء (بينيسيو ديل تورو). مشهد الزحمة المرورية على الحدود لوحده كفيل يرفع نبضك لـ ١٤٠ من غير ما يحصل انفجار واحد. تصوير روجر ديكنز وموسيقى يوهان يوهانسون تحفة.",
@@ -1246,16 +1867,37 @@
         "with_whom_ar": "مع أصحابك أو لوحدك بصوت عالي شوية عشان الموسيقى التصويرية الرهيبة",
         "tonight_verdict_ar": "ساعتين صافي بدون دقيقة حشو — لو عايز فيلم مخابرات وعمليات يصحّيك، شغّله الليلة!"
       },
-      "where_to_watch": [
-        "Netflix (دورياً)",
-        "OSN+",
-        "Apple TV / Amazon (تأجير)"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "مشهد موكب السيارات على الحدود — إيه اللي خلّاه موتر أكتر من أي مشهد أكشن تقليدي؟",
         "حسّيت إن وجود إيميلي بلانت كـ «عين المشاهد» اللي مش فاهمة اللعبة كاملة كان اختيار عبقري؟",
         "في عالم العمليات السرية، هل الغاية فعلاً بتبرر الوسيلة زي ما جوش برولين شايف؟"
-      ]
+      ],
+      "imdb_id": "tt3397884",
+      "imdb_votes": 558832,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 273481,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/sicario.webp",
+      "backdrop": "assets/backdrops/sicario.webp",
+      "palette": {
+        "dominant": "#382720",
+        "vibrant": "#8c6448",
+        "muted": "#5b4b44"
+      },
+      "trailer_youtube": "7XLQ1bkSLDo",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "wild-tales",
@@ -1282,7 +1924,7 @@
       "artwork": "assets/art/comedy.webp",
       "imdb_rating": 8.1,
       "awards_badge": "ترشيح أوسكار + بافتا أفضل فيلم أجنبي",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "أكتر فيلم هيفشّ غلّك وهيضحّكك بصوت عالي من أول ٥ دقايق! ٦ حكايات قصيرة منفصلة (كل واحدة ٢٠ دقيقة) عن ناس عاديين جداً وصلوا للحظة اللي «فيوز» صبرهم ضربت فيها قصاد البيروقراطية، الغرور، الزحمة، والخيانة. من مشهد الطيارة الافتتاحي العبقري لحد حكاية المهندس وعربية الونش وحكاية الفرح المجنونة — ساعتين من الكوميديا السوداء اللي مبتهدّيش ثانية!",
@@ -1290,7 +1932,7 @@
       "if_you_liked": [
         {
           "title": "The Menu",
-          "note": "نفس الكوميديا السوداء اللاذعة والمفاجآت اللي بتضحّكك وتصدمك سوا"
+          "note": "نفس الكوميديا السوداء اللاذعة والمواقف المتصاعدة بجرأة وذكاء"
         },
         {
           "title": "Wesh X Wesh (وش في وش)",
@@ -1302,16 +1944,37 @@
         "with_whom_ar": "أجمد فيلم لسهرة أصحاب أو سهرة زوجية — الكل هيتفاعل ويضحك بصوت عالي!",
         "tonight_verdict_ar": "مضمون زي الدهب! تقييم ٨.١ وساعتين بس — جرب أول ٧ دقايق وهتعرف ليه."
       },
-      "where_to_watch": [
-        "Netflix (دورياً)",
-        "Apple TV (تأجير/شراء)",
-        "MUBI"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "أنهي حكاية من الـ ٦ كانت المفضلة عندك — الطيارة، الونش، الطريق السريع، ولا الفرح؟",
         "حكاية مهندس المتفجرات والونش والروتين الحكومي: كم مرة حسّيت بنفس إحساسه في الواقع؟",
         "ليه الكوميديا السوداء بتنجح تفرّغ طاقة الغضب اليومي أحسن من أي دراما جادة؟"
-      ]
+      ],
+      "imdb_id": "tt3011894",
+      "imdb_votes": 244245,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 265195,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/wild-tales.webp",
+      "backdrop": "assets/backdrops/wild-tales.webp",
+      "palette": {
+        "dominant": "#72624e",
+        "vibrant": "#8c6848",
+        "muted": "#5b5855"
+      },
+      "trailer_youtube": "Utq0aDEp084",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "another-round",
@@ -1338,7 +2001,7 @@
       "artwork": "assets/art/comedy.webp",
       "imdb_rating": 7.7,
       "awards_badge": "أوسكار أفضل فيلم دولي",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "فكرة مجنونة وبسيطة طلعت واحد من أدفأ وأذكى أفلام العقد! ٤ مدرسين ثانوي أصحاب في الدنمارك حاسين إن شغفهم بالحياة انطفى، فيقرروا يختبروا نظرية فلسفية غريبة كتجربة علمية منظمة عشان يرجّعوا حيويتهم وإبداعهم. مادس ميكلسن عامل دور عمره بين الكوميديا الإنسانية والوجع الهادئ، ورقصته في الآخر بقت أيقونة سينمائية!",
@@ -1358,16 +2021,37 @@
         "with_whom_ar": "رائع مع صحابك القريبين أو شريكك — بيفتح كلام صادق جداً عن الشغف والروتين",
         "tonight_verdict_ar": "أوسكار أفضل فيلم دولي وأقل من ساعتين — جرعة حياة وصدق هتغيّر مزاجك!"
       },
-      "where_to_watch": [
-        "MUBI",
-        "Netflix (بعض المناطق)",
-        "Apple TV (تأجير/شراء)"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "ليه روتين الحياة أحياناً بيطفّي حتى أكتر الناس شغفاً بشغلهم وبيتهم؟",
         "إيه رأيك في إن الفيلم ما قدّمش وعظ مباشر، وخلّاك تشوف الحلو والمرّ في التجربة بنفسك؟",
         "المشهد الختامي لمادس ميكلسن: حسيت إنه مشهد فرح خالص ولا تحرر ممزوج بالحزن؟"
-      ]
+      ],
+      "imdb_id": "tt10288566",
+      "imdb_votes": 234627,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 580175,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/another-round.webp",
+      "backdrop": "assets/backdrops/another-round.webp",
+      "palette": {
+        "dominant": "#3d6472",
+        "vibrant": "#23838c",
+        "muted": "#42555b"
+      },
+      "trailer_youtube": "40X5EX6Us7c",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "in-bruges",
@@ -1394,11 +2078,11 @@
       "artwork": "assets/art/comedy.webp",
       "imdb_rating": 7.9,
       "awards_badge": "بافتا أفضل سيناريو + جولدن جلوب + ترشيح أوسكار",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "أظرف وأذكى فيلم كوميديا جريمة سوداء ممكن تسهر عليه في ساعة و٤٧ دقيقة بس! قاتلين مأجورين من أيرلندا (كولين فاريل وبريندان جليسون) بعد ما عملية بتبوظ منهم في لندن، رئيسهم العصبي (رالف فاينس) بيبعتهم يستخبوا أسبوعين في مدينة «بروج» البلجيكية السياحية الهادية. واحد منبهر بالتاريخ والكنائس، والتاني زهقان ومخنوق، والحوار بينهم جوهرة في الكتابة الساخرة لحد ما التليفون بيرن!",
-      "vibe_and_pace": "سريع، ساخر، حواراته عبقرية بتضحكك من قلبك وسط حبكة جريمة محكمة ومؤثرة بشكل مفاجئ.",
+      "vibe_and_pace": "سريع، ساخر، حواراته عبقرية بتضحكك من قلبك وسط حبكة جريمة محكمة وإنسانية دافية.",
       "if_you_liked": [
         {
           "title": "The Gentlemen",
@@ -1414,16 +2098,37 @@
         "with_whom_ar": "تحفة مع صحابك أو شريكك اللي بيحبوا الكوميديا السوداء الذكية",
         "tonight_verdict_ar": "ساعة وتلتين بس، حوارات تتبروز، وتقييم ٧.٩ — مستحيل تسهر عليه وما تحبوش!"
       },
-      "where_to_watch": [
-        "Amazon Prime Video",
-        "Apple TV (تأجير/شراء)",
-        "Netflix (دورياً)"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "أنهي جملة أو حوار في الفيلم ضحّكك أكتر حاجة؟",
         "العلاقة بين راي وكين: شفتهم زي أخين ولا زي أب وابن؟",
         "إزاي مدينة سياحية هادية زي بروج بقت بطلة ثالثة في الفيلم؟"
-      ]
+      ],
+      "imdb_id": "tt0780536",
+      "imdb_votes": 503592,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 8321,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/in-bruges.webp",
+      "backdrop": "assets/backdrops/in-bruges.webp",
+      "palette": {
+        "dominant": "#4e6d72",
+        "vibrant": "#bd206d",
+        "muted": "#575b5b"
+      },
+      "trailer_youtube": "96harmMOyiY",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "the-holdovers",
@@ -1450,7 +2155,7 @@
       "artwork": "assets/art/drama.webp",
       "imdb_rating": 7.9,
       "awards_badge": "أوسكار + ٥ ترشيحات + ٢ جولدن جلوب",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "عامل زي بطانية صوف دافية وكوباية كاكاو سخنة في ليلة شتا! سنة ١٩٧٠، أستاذ تاريخ متجهم ومكروه من الكل (بول جياماتي في قمة عبقريته) بيضطر يقعد في مدرسة داخلية فاضية خلال إجازة الشتا مع طالب مشاغب وذكي، والطباخة الرئيسية للمدرسة. ٣ أرواح مجروحة ومختلفة تماماً بيصطدموا في الأول بحوارات لاذعة ومضحكة جداً، وبعدها بيطلع بينهم أصدق علاقة إنسانية شفتها في السينما الحديثة.",
@@ -1470,16 +2175,37 @@
         "with_whom_ar": "يناسب الكل: لوحدك، مع شريكك، أو سهرة عائلية راقية جداً",
         "tonight_verdict_ar": "تقييم ٧.٩ وواحد من أدفأ وأظرف أفلام آخر سنين — هيدخل قايمة أفلامك المفضلة!"
       },
-      "where_to_watch": [
-        "OSN+",
-        "Apple TV (تأجير/شراء)",
-        "Amazon Prime Video"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "ليه الشخصيات «الناشفة من بره» زي الأستاذ هانهام بنكتشف في الآخر إنها أكتر ناس شايلة هم غيرها؟",
         "أكتر مشهد حسّيت فيه إن الجليد اتكسر فعلاً بين التلاتة كان إيه؟",
         "إيه رأيك في تصوير الفيلم بأسلوب السبعينات — أضاف دفء وحميمية للتجربة؟"
-      ]
+      ],
+      "imdb_id": "tt14849194",
+      "imdb_votes": 282994,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 840430,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/the-holdovers.webp",
+      "backdrop": "assets/backdrops/the-holdovers.webp",
+      "palette": {
+        "dominant": "#722611",
+        "vibrant": "#8c2c10",
+        "muted": "#5b423b"
+      },
+      "trailer_youtube": "AhKLpJmHhIg",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "monster-2023",
@@ -1506,11 +2232,11 @@
       "artwork": "assets/art/drama.webp",
       "imdb_rating": 7.8,
       "awards_badge": "أفضل سيناريو في مهرجان كان ٢٠٢٣",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "جائزة أفضل سيناريو في مهرجان كان ومن إخراج العبقري الياباني هيروكازو كوريدا وموسيقى الراحل ريويتشي ساكاموتو! أم بتلاحظ تغيّر غريب ومقلق في تصرفات ابنها الصغير وبتواجه المدرسة ومدرّسه، لكن الفيلم بيعيد سرد نفس الأحداث ٣ مرات من ٣ وجهات نظر مختلفة بأسلوب «راشومون» العبقري. مع كل وجهة نظر، اللي كنت فاكره «وحش» بيتحوّل قدام عينك بالكامل!",
-      "vibe_and_pace": "شاعري ومشدود في نفس الوقت؛ لغز إنساني ذكي جداً بيخليك تعيد التفكير في كل حكم أطلقته في الساعة الأولى.",
+      "vibe_and_pace": "شاعري ومشدود في نفس الوقت؛ سرد إنساني رقيق ومتعدد الزوايا بموسيقى ساحرة تخاطب القلب والعقل معاً.",
       "if_you_liked": [
         {
           "title": "Seeking Haven for Mr. Rambo",
@@ -1526,16 +2252,37 @@
         "with_whom_ar": "لوحدك أو مع شخص بيحب الأفلام الذكية اللي بتلعب على المنظور والمشاعر",
         "tonight_verdict_ar": "جوهرة يابانية حديثة ومبهرة (٧.٨)؛ لو بتحب الألغاز الإنسانية الراقية مش هتنساه."
       },
-      "where_to_watch": [
-        "MUBI",
-        "Apple TV (تأجير/شراء)",
-        "Amazon Prime Video"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "بعد أول ٤٠ دقيقة، كنت متأكد مين الغلطان — وإمتى بالظبط بدأت تعيد حساباتك؟",
         "تفتكر عنوان «وحش» كان بيشير لشخص معيّن، ولا للطريقة اللي المجتمع بيحكم بيها بسرعة؟",
         "الموسيقى الهادية لساكاموتو أثرت في إحساسك بالنهاية إزاي؟"
-      ]
+      ],
+      "imdb_id": "tt23736044",
+      "imdb_votes": 45189,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 1050035,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/monster-2023.webp",
+      "backdrop": "assets/backdrops/monster-2023.webp",
+      "palette": {
+        "dominant": "#4e7261",
+        "vibrant": "#8c7d45",
+        "muted": "#545b58"
+      },
+      "trailer_youtube": "cOpWDxxiwoE",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "a-separation",
@@ -1562,7 +2309,7 @@
       "artwork": "assets/art/drama.webp",
       "imdb_rating": 8.3,
       "awards_badge": "أوسكار + الدب الذهبي برلين + جولدن جلوب",
-      "rarity_tier": "تحفة عالمية",
+      "rarity_tier": "اختيار سهرة",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "إنت أديت The Seed of the Sacred Fig تقييم ٨/١٠ وFlight 404 تقييم ٩/١٠ — يبقى «انفصال» لأصغر فرهادي هيبهرك لدرجة إنك هتقول إزاي دراما عائلية تبقى مشدودة أكتر من أفلام المخابرات! خلاف زوجي بسيط على السفر بيفتح سلسلة أحداث ومواجهة قضائية بين عيلتين، والمذهل إن مفيش «شرير» واحد في الفيلم: كل شخص عنده حقه وأسبابه وذنب صغير بيخبّيه، وإنت قاعد بتتقطّع بينهم!",
@@ -1582,16 +2329,37 @@
         "with_whom_ar": "تحفة للمشاهدة الجماعية — مضمون هتعملوا «محكمة نقاش» بعد الفيلم!",
         "tonight_verdict_ar": "تقييم ٨.٣ وأوسكار ودب ذهبي — واحد من أذكى سيناريوهات السينما العالمية على الإطلاق."
       },
-      "where_to_watch": [
-        "MUBI",
-        "Apple TV (تأجير/شراء)",
-        "Amazon Prime Video"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "في النهاية، وقفت في صف مين أكتر — نادر، سيمين، ولا راضية؟ وهل موقفك اتغيّر في النص؟",
         "إيه دور «الكذبة الصغيرة» في تحويل مشكلة عادية لكارثة كبيرة؟",
         "النهاية المفتوحة أمام المحكمة: تفتكر البنت اختارت مين؟"
-      ]
+      ],
+      "imdb_id": "tt1832382",
+      "imdb_votes": 282627,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 60243,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/a-separation.webp",
+      "backdrop": "assets/backdrops/a-separation.webp",
+      "palette": {
+        "dominant": "#724b40",
+        "vibrant": "#8c302a",
+        "muted": "#5b4943"
+      },
+      "trailer_youtube": "58Onuy5USTc",
+      "is_sahra_pick": true,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     },
     {
       "slug": "diamond-dust",
@@ -1618,7 +2386,7 @@
       "artwork": "assets/art/mystery.webp",
       "imdb_rating": 7.9,
       "awards_badge": "أعلى أفلام الجريمة المصرية تقييماً (٧.٩)",
-      "rarity_tier": "تحفة عالمية",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "إنت شفت الفيل الأزرق ١ و٢ وكيرة والجن وعجبوك جداً، وده بالذات الفيلم اللي فاتك من ثلاثية مروان حامد وأحمد مراد! طه (آسر ياسين) شاب صيدلي هادي وعايش مع أبوه القعيد، لكن جريمة غامضة بتخليه يكتشف دفتر أسرار قديم بيفتحله بوابة عالم كامل من الفساد والجريمة والانتقام الدقيق. ماجد الكدواني وإياد نصار ومنة شلبي وعزت العلايلي عاملين ملحمة نوار مصرية تقيلة جداً!",
@@ -1639,15 +2407,39 @@
         "tonight_verdict_ar": "أعلى فيلم نوار مصري تقييماً (٧.٩) ومكمل لسلسلة مروان حامد اللي بتحبها — ما تفوّتوش!"
       },
       "where_to_watch": [
-        "Shahid VIP",
-        "Watch IT",
-        "Netflix (مصر - دورياً)"
+        "Shahid",
+        "Watch IT"
       ],
       "discussion_questions": [
         "ماجد الكدواني في دور الضابط وليد سلطان: هل ده من أقوى أدوار الشر الكاريزمي في السينما المصرية؟",
         "هل شفت إن «تراب الماس» كرمز للانتقام الهادئ كان أذكى من أفلام الانتقام التقليدية؟",
         "لو هترتّب أفلام مروان حامد (الفيل الأزرق، كيرة والجن، تراب الماس)، ده ياخد المركز الكام عندك؟"
-      ]
+      ],
+      "imdb_id": "tt4003070",
+      "imdb_votes": 6852,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 515224,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/diamond-dust.webp",
+      "backdrop": "assets/backdrops/diamond-dust.webp",
+      "palette": {
+        "dominant": "#072033",
+        "vibrant": "#105d8c",
+        "muted": "#3b4e5b"
+      },
+      "trailer_youtube": "9cO54cwkN1I",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [
+          "Shahid",
+          "Watch IT"
+        ],
+        "rent": [],
+        "checked": "2026-12-31",
+        "verified_eg": true
+      }
     },
     {
       "slug": "the-insult",
@@ -1674,7 +2466,7 @@
       "artwork": "assets/art/drama.webp",
       "imdb_rating": 7.6,
       "awards_badge": "أول فيلم لبناني يترشح للأوسكار + جائزة فينيسيا",
-      "rarity_tier": "جوهرة نادرة",
+      "rarity_tier": "",
       "challenge_tier": "gem",
       "spoiler_free_shield": true,
       "why_worth_your_night": "جوهرة عربية مرشحة للأوسكار ومشدودة زي أفلام المحاكم الأمريكية الكبيرة! خناقة تافهة جداً على ماسورة ميه في بلكونة ببيروت بين ميكانيكي لبناني ومهندس فلسطيني بتكبر كلمة ورا كلمة، لحد ما توصل للمحكمة والإعلام والشارع كله، وتكشف جروح قديمة مستخبية ورا العند والكرامة. عادل كرم وكامل الباشا (اللي خد أحسن ممثل في فينيسيا!) عاملين مبارزة تمثيل وحوار تخليك قاعد مبهور ساعة و٥٢ دقيقة!",
@@ -1694,16 +2486,191 @@
         "with_whom_ar": "تحفة مع العيلة أو الأصحاب العرب — هيفتح حوار إنساني عميق جداً",
         "tonight_verdict_ar": "جوهرة عربية عالمية (أوسكار وفينيسيا) وأقل من ساعتين — سهرة ذكية وراقية بامتياز!"
       },
-      "where_to_watch": [
-        "Shahid VIP (دورياً)",
-        "Apple TV (تأجير/شراء)",
-        "Netflix (بعض المناطق)"
-      ],
+      "where_to_watch": [],
       "discussion_questions": [
         "كلمة اعتذار واحدة كانت هتحل كل ده في أول ٥ دقايق — ليه الاعتذار أحياناً بيبقى أصعب حاجة على الإنسان؟",
         "أكتر مرافعة في المحكمة هزّتك وحسّيت إنها غيرت نظرتك للأطراف كانت إيه؟",
         "كامل الباشا وعادل كرم: إزاي قدروا يخلّوك تتعاطف مع الاتنين رغم عناد كل واحد فيهم؟"
-      ]
+      ],
+      "imdb_id": "tt7048622",
+      "imdb_votes": 19368,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 468284,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/the-insult.webp",
+      "backdrop": "assets/backdrops/the-insult.webp",
+      "palette": {
+        "dominant": "#725b45",
+        "vibrant": "#916d4b",
+        "muted": "#5b5046"
+      },
+      "trailer_youtube": "eLTSXawyam8",
+      "is_sahra_pick": false,
+      "added": "2026-10-01",
+      "is_new": false,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
+    },
+    {
+      "slug": "sentimental-value",
+      "title_en": "Sentimental Value",
+      "title_ar": "قيمة عاطفية",
+      "original_title": "Affeksjonsverdi",
+      "type": "movie",
+      "year": 2025,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 135,
+      "total_hours": 2.25,
+      "director_or_creator": "Joachim Trier",
+      "country_ar": "النرويج",
+      "school": "إسكندنافي",
+      "network": "سينما إسكندنافية",
+      "language_ar": "النرويجية والإنجليزية",
+      "genres_ar": [
+        "دراما إنسانية",
+        "عائلي ناضج",
+        "سينما أوروبية"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_rating": 7.7,
+      "awards_badge": "أوسكار أفضل فيلم دولي + الجائزة الكبرى في كان ٢٠٢٥",
+      "rarity_tier": "جديد السهرة",
+      "challenge_tier": "gem",
+      "spoiler_free_shield": true,
+      "why_worth_your_night": "الجائزة الكبرى في مهرجان كان وأول فيلم نرويجي يكسب أوسكار أفضل فيلم دولي! المخرج يواكيم تراير بيجمع ريناتي رينسفي مع ستيلان سكارسجارد وإيل فانينج في بيت خشبي قديم بأوسلو: أختين بيواجهوا عودة أبوهم المخرج السينمائي المنفصل عنهم بعد غياب طويل، وهو ناوي يصور فيلمه الجديد جوه بيت العيلة نفسه. سينما ناضجة، صادقة، ودافية بتلمس جروح العيلة برقة وذكاء.",
+      "vibe_and_pace": "أوروبي راقي، حميمي، حواراته ذكية وفيها خفة ظل إنسانية دافئة وسط التوتر العائلي.",
+      "if_you_liked": [
+        {
+          "title": "Another Round",
+          "note": "نفس الصدق الإسكندنافي الدافئ في تناول العلاقات الإنسانية بدون تجميل"
+        },
+        {
+          "title": "The Holdovers",
+          "note": "نفس الحساسية العاطفية الراقية والدفء اللي بيفضل معاك بعد المشاهدة"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "ليلة هادية بالليل لما تكون عايز سينما عالمية راقية تلمس قلبك وعقلك",
+        "with_whom_ar": "لوحدك أو مع شريكك — فيلم بيفتح حوارات عميقة عن الفن والعيلة والغفران",
+        "tonight_verdict_ar": "أحد أجمل أفلام ٢٠٢٥ عالمياً وأوسكار أفضل فيلم دولي — اختيار فخم لسهرة هادية."
+      },
+      "where_to_watch": [],
+      "discussion_questions": [
+        "إزاي البيت نفسه بقى كأنه شخصية حقيقية شايلة ذاكرة العيلة طول الفيلم؟",
+        "هل الفن ساعات بيكون الطريقة الوحيدة اللي الأب بيعرف يعتذر بيها لما الكلام بيعجز؟",
+        "وقفت متعاطف مع مين أكتر في العيلة: نورا، أجنيس، ولا الأب جوستاف؟"
+      ],
+      "imdb_id": "tt27714581",
+      "imdb_votes": 96032,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 1124566,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/sentimental-value.webp",
+      "backdrop": "assets/backdrops/sentimental-value.webp",
+      "palette": {
+        "dominant": "#704330",
+        "vibrant": "#8c593d",
+        "muted": "#5b453c"
+      },
+      "trailer_youtube": "lKbcKQN5Yrw",
+      "is_sahra_pick": false,
+      "added": "2026-12-31",
+      "is_new": true,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
+    },
+    {
+      "slug": "wild-horse-nine",
+      "title_en": "Wild Horse Nine",
+      "title_ar": "الحصان البري تسعة",
+      "original_title": "Wild Horse Nine",
+      "type": "movie",
+      "year": 2026,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 116,
+      "total_hours": 1.9,
+      "director_or_creator": "Martin McDonagh",
+      "country_ar": "المملكة المتحدة / تشيلي",
+      "school": "بريطاني",
+      "network": "سينما عالمية",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "مخابرات وجاسوسية",
+        "كوميديا سوداء",
+        "جريمة"
+      ],
+      "mood": "espionage",
+      "artwork": "assets/art/espionage.webp",
+      "imdb_rating": 8.1,
+      "awards_badge": "كأس فولبي فينيسيا ٢٠٢٦ + أفضل ١٠ أفلام في ٢٠٢٦",
+      "rarity_tier": "اختيار سهرة",
+      "challenge_tier": "gem",
+      "spoiler_free_shield": true,
+      "why_worth_your_night": "أحدث تحفة لمارتن ماكدونا (مخرج In Bruges) ومن أجمل مفارقات ٢٠٢٦! سنة ١٩٧٣ قبل أحداث تشيلي، ضابطين في المخابرات الأمريكية (جون مالكوفيتش وسام روكويل في قمة تألقهم ومعاهم ستيف بوشيمي) بيسافروا في إجازة غريبة لجزيرة الفصح المعزولة، لكن ماضيهم السري وأسرارهم بتطاردهم وسط حوارات لاذعة وكوميديا سوداء ماكدونية من العيار الثقيل. ساعتين إلا ٤ دقايق من المتعة الصافية!",
+      "vibe_and_pace": "سريع، ساخر، حاد اللسان، وبيجمع عالم الجاسوسية السبعيناتي مع عبثية الكوميديا السوداء البريطانية.",
+      "if_you_liked": [
+        {
+          "title": "In Bruges",
+          "note": "نفس المخرج والكاتب مارتن ماكدونا بنفس الحوارات الساخرة المميتة"
+        },
+        {
+          "title": "The Gentlemen",
+          "note": "نفس الشياكة والكوميديا السوداء وسط عالم الجريمة والمخابرات"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "أي ليلة عايز فيها أحدث فيلم جاسوسية وكوميديا سوداء يرفع مزاجك في أقل من ساعتين",
+        "with_whom_ar": "مع صحابك أو شريكك — حوارات مالكوفيتش وروكويل هتضحككم وتشدّكم طول الوقت",
+        "tonight_verdict_ar": "تقييم ٨.١، أحدث فيلم لمارتن ماكدونا، ومزيج جاسوسية + كوميديا سوداء متفصّل على ذوقك!"
+      },
+      "where_to_watch": [],
+      "discussion_questions": [
+        "الكيميا بين جون مالكوفيتش وسام روكويل: أنهي حوار بينهم كان أذكى وأظرف؟",
+        "اختيار جزيرة الفصح المعزولة سنة ١٩٧٣ أضاف إيه لجو التوتر والعبثية؟",
+        "هل شايف إن ده أفضل فيلم لمارتن ماكدونا ولا لسه In Bruges في الصدارة عندك؟"
+      ],
+      "imdb_id": "tt15799564",
+      "imdb_votes": 39721,
+      "imdb_checked": "2026-12-31",
+      "tmdb_id": 891621,
+      "tmdb_kind": "movie",
+      "poster": "assets/posters/wild-horse-nine.webp",
+      "backdrop": "assets/backdrops/wild-horse-nine.webp",
+      "palette": {
+        "dominant": "#342c23",
+        "vibrant": "#cc8335",
+        "muted": "#5b5349"
+      },
+      "trailer_youtube": "Haw_sznA5aQ",
+      "is_sahra_pick": true,
+      "added": "2026-12-31",
+      "is_new": true,
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV (تأجير/شراء)"
+        ],
+        "checked": "2026-12-31",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+      }
     }
   ]
 }

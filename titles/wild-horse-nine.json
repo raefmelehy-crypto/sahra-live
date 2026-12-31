@@ -1,0 +1,77 @@
+{
+  "slug": "wild-horse-nine",
+  "title_en": "Wild Horse Nine",
+  "title_ar": "الحصان البري تسعة",
+  "original_title": "Wild Horse Nine",
+  "type": "movie",
+  "year": 2026,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 116,
+  "total_hours": 1.9,
+  "director_or_creator": "Martin McDonagh",
+  "country_ar": "المملكة المتحدة / تشيلي",
+  "school": "بريطاني",
+  "network": "سينما عالمية",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "مخابرات وجاسوسية",
+    "كوميديا سوداء",
+    "جريمة"
+  ],
+  "mood": "espionage",
+  "artwork": "assets/art/espionage.webp",
+  "imdb_rating": 8.1,
+  "awards_badge": "كأس فولبي فينيسيا ٢٠٢٦ + أفضل ١٠ أفلام في ٢٠٢٦",
+  "rarity_tier": "اختيار سهرة",
+  "challenge_tier": "gem",
+  "spoiler_free_shield": true,
+  "why_worth_your_night": "أحدث تحفة لمارتن ماكدونا (مخرج In Bruges) ومن أجمل مفارقات ٢٠٢٦! سنة ١٩٧٣ قبل أحداث تشيلي، ضابطين في المخابرات الأمريكية (جون مالكوفيتش وسام روكويل في قمة تألقهم ومعاهم ستيف بوشيمي) بيسافروا في إجازة غريبة لجزيرة الفصح المعزولة، لكن ماضيهم السري وأسرارهم بتطاردهم وسط حوارات لاذعة وكوميديا سوداء ماكدونية من العيار الثقيل. ساعتين إلا ٤ دقايق من المتعة الصافية!",
+  "vibe_and_pace": "سريع، ساخر، حاد اللسان، وبيجمع عالم الجاسوسية السبعيناتي مع عبثية الكوميديا السوداء البريطانية.",
+  "if_you_liked": [
+    {
+      "title": "In Bruges",
+      "note": "نفس المخرج والكاتب مارتن ماكدونا بنفس الحوارات الساخرة المميتة"
+    },
+    {
+      "title": "The Gentlemen",
+      "note": "نفس الشياكة والكوميديا السوداء وسط عالم الجريمة والمخابرات"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "أي ليلة عايز فيها أحدث فيلم جاسوسية وكوميديا سوداء يرفع مزاجك في أقل من ساعتين",
+    "with_whom_ar": "مع صحابك أو شريكك — حوارات مالكوفيتش وروكويل هتضحككم وتشدّكم طول الوقت",
+    "tonight_verdict_ar": "تقييم ٨.١، أحدث فيلم لمارتن ماكدونا، ومزيج جاسوسية + كوميديا سوداء متفصّل على ذوقك!"
+  },
+  "where_to_watch": [],
+  "discussion_questions": [
+    "الكيميا بين جون مالكوفيتش وسام روكويل: أنهي حوار بينهم كان أذكى وأظرف؟",
+    "اختيار جزيرة الفصح المعزولة سنة ١٩٧٣ أضاف إيه لجو التوتر والعبثية؟",
+    "هل شايف إن ده أفضل فيلم لمارتن ماكدونا ولا لسه In Bruges في الصدارة عندك؟"
+  ],
+  "imdb_id": "tt15799564",
+  "imdb_votes": 39721,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 891621,
+  "tmdb_kind": "movie",
+  "poster": "assets/posters/wild-horse-nine.webp",
+  "backdrop": "assets/backdrops/wild-horse-nine.webp",
+  "palette": {
+    "dominant": "#342c23",
+    "vibrant": "#cc8335",
+    "muted": "#5b5349"
+  },
+  "trailer_youtube": "Haw_sznA5aQ",
+  "is_sahra_pick": true,
+  "added": "2026-12-31",
+  "is_new": true,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
+}

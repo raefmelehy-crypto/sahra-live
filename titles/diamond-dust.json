@@ -23,7 +23,7 @@
   "artwork": "assets/art/mystery.webp",
   "imdb_rating": 7.9,
   "awards_badge": "أعلى أفلام الجريمة المصرية تقييماً (٧.٩)",
-  "rarity_tier": "تحفة عالمية",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "إنت شفت الفيل الأزرق ١ و٢ وكيرة والجن وعجبوك جداً، وده بالذات الفيلم اللي فاتك من ثلاثية مروان حامد وأحمد مراد! طه (آسر ياسين) شاب صيدلي هادي وعايش مع أبوه القعيد، لكن جريمة غامضة بتخليه يكتشف دفتر أسرار قديم بيفتحله بوابة عالم كامل من الفساد والجريمة والانتقام الدقيق. ماجد الكدواني وإياد نصار ومنة شلبي وعزت العلايلي عاملين ملحمة نوار مصرية تقيلة جداً!",
@@ -44,13 +44,37 @@
     "tonight_verdict_ar": "أعلى فيلم نوار مصري تقييماً (٧.٩) ومكمل لسلسلة مروان حامد اللي بتحبها — ما تفوّتوش!"
   },
   "where_to_watch": [
-    "Shahid VIP",
-    "Watch IT",
-    "Netflix (مصر - دورياً)"
+    "Shahid",
+    "Watch IT"
   ],
   "discussion_questions": [
     "ماجد الكدواني في دور الضابط وليد سلطان: هل ده من أقوى أدوار الشر الكاريزمي في السينما المصرية؟",
     "هل شفت إن «تراب الماس» كرمز للانتقام الهادئ كان أذكى من أفلام الانتقام التقليدية؟",
     "لو هترتّب أفلام مروان حامد (الفيل الأزرق، كيرة والجن، تراب الماس)، ده ياخد المركز الكام عندك؟"
-  ]
+  ],
+  "imdb_id": "tt4003070",
+  "imdb_votes": 6852,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 515224,
+  "tmdb_kind": "movie",
+  "poster": "assets/posters/diamond-dust.webp",
+  "backdrop": "assets/backdrops/diamond-dust.webp",
+  "palette": {
+    "dominant": "#072033",
+    "vibrant": "#105d8c",
+    "muted": "#3b4e5b"
+  },
+  "trailer_youtube": "9cO54cwkN1I",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "Shahid",
+      "Watch IT"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

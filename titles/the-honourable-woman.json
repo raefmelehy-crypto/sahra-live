@@ -23,7 +23,7 @@
   "artwork": "assets/art/espionage.webp",
   "imdb_rating": 7.9,
   "awards_badge": "جولدن جلوب + بافتا + بيبودي",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "تحفة جاسوسية بريطانية تقيلة جداً وعدّت على ناس كتير! ماجي جيلينهال في دور سيدة أعمال بريطانية بتورث إمبراطورية والدها وبتحاول تغيّر مسارها نحو مشاريع سلام في الشرق الأوسط، لكن في اللحظة اللي بتدخل فيها مجلس اللوردات بتتفجر شبكة أسرار بين المخابرات البريطانية والأمريكية والمنطقة. كل حلقة بتفك طبقة جديدة من لغز مستحيل تتوقعه.",
@@ -43,13 +43,35 @@
     "with_whom_ar": "لوحدك أو مع عشاق قصص المخابرات الثقيلة",
     "tonight_verdict_ar": "جوهرة BBC حقيقية؛ لو بتعشق الجاسوسية الذكية بلا أكشن مبتذل، دي كنزك!"
   },
-  "where_to_watch": [
-    "Amazon Prime Video (بعض المناطق)",
-    "BBC iPlayer / Apple TV"
-  ],
+  "where_to_watch": [],
   "discussion_questions": [
     "هل فعلاً ممكن حد يشتغل في السياسة والمخابرات ويفضل نضيف تماماً؟",
     "إيه رأيك في شخصية ضابط المخابرات المتقاعد هيو هايدن-هويل (ستيفن ريا) — هل كان أذكى واحد في الغرفة؟",
     "العمل بيميل لعرض الصراعات بدون أبيض وأسود ساذج — حسيت إن ده زوّد التوتر ولا عقّده؟"
-  ]
+  ],
+  "imdb_id": "tt3021686",
+  "imdb_votes": 12325,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 61123,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/the-honourable-woman.webp",
+  "backdrop": "assets/backdrops/the-honourable-woman.webp",
+  "palette": {
+    "dominant": "#725e4e",
+    "vibrant": "#b71521",
+    "muted": "#5b534b"
+  },
+  "trailer_youtube": "xD1mnSJz3YQ",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
 }

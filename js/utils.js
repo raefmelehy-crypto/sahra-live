@@ -4,34 +4,29 @@
 
 const ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 
-/**
- * Convert ASCII digits to Eastern Arabic-Indic digits for Arabic prose.
- */
 export function toArabicDigits(value) {
   return String(value ?? "").replace(/[0-9]/g, (d) => ARABIC_DIGITS[Number(d)]);
 }
 
-/**
- * Format decimal score (e.g. 8.4 -> ٨.٤).
- */
 export function formatScoreAr(num) {
   const n = Number(num);
   if (!Number.isFinite(n)) return "";
   return toArabicDigits(n.toFixed(1));
 }
 
-/**
- * Clamp and round rating to 1 decimal between 1.0 and 10.0.
- */
+export function formatVotesAr(votes) {
+  const v = Number(votes);
+  if (!Number.isFinite(v) || v <= 0) return "";
+  if (v >= 1000) return `${toArabicDigits(Math.round(v / 1000))} ألف صوت`;
+  return `${toArabicDigits(v)} صوت`;
+}
+
 export function clampRating(val) {
   const n = Number(val);
   if (!Number.isFinite(n)) return 7.5;
   return Math.round(Math.min(10, Math.max(1, n)) * 10) / 10;
 }
 
-/**
- * Safe HTML escaping.
- */
 export function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -41,19 +36,13 @@ export function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-/**
- * Isolate LTR English strings inside RTL Arabic text.
- */
 export function bdi(text) {
   return `<bdi dir="ltr">${escapeHtml(text)}</bdi>`;
 }
 
-/**
- * Format movie runtime or limited series episode count in Arabic.
- */
 export function formatDurationAr(item) {
   if (item.type === "limited_series") {
-    return `${toArabicDigits(item.episodes)} حلقات · ${toArabicDigits(item.runtime_mins)} د/حلقة`;
+    return `${toArabicDigits(item.episodes)} حلقات · ${toArabicDigits(item.runtime_mins)} د`;
   }
   const h = Math.floor(item.runtime_mins / 60);
   const m = item.runtime_mins % 60;
@@ -64,22 +53,19 @@ export function formatDurationAr(item) {
 }
 
 export function formatTypeBadgeAr(item) {
-  return item.type === "limited_series" ? "ميني سيريز (موسم واحد)" : "فيلم";
+  return item.type === "limited_series" ? "ميني سيريز" : "فيلم";
 }
 
 export function moodLabelAr(mood) {
   const map = {
     espionage: "مخابرات وجاسوسية",
-    mystery: "غموض وتويستات",
+    mystery: "غموض وتشويق",
     comedy: "كوميديا ذكية",
     drama: "دراما إنسانية",
   };
   return map[mood] || mood;
 }
 
-/**
- * Parse location.hash like #/challenge?to=اسم&focus=series
- */
 export function parseHashRoute(hashStr = "") {
   const cleaned = (hashStr || "#/tonight").replace(/^#/, "");
   const [rawPath, rawQuery] = cleaned.split("?");
@@ -93,9 +79,6 @@ export function parseHashRoute(hashStr = "") {
   };
 }
 
-/**
- * Build personalized challenge URL without hardcoding any real names in app code.
- */
 export function buildChallengeUrl(baseHref, recipientName = "", focus = "all") {
   const base = baseHref.split("#")[0];
   const params = new URLSearchParams();
@@ -106,8 +89,14 @@ export function buildChallengeUrl(baseHref, recipientName = "", focus = "all") {
   return `${base}#/challenge${qs ? `?${qs}` : ""}`;
 }
 
+export function buildCompareUrl(baseHref, encodedToken) {
+  const base = baseHref.split("#")[0];
+  return `${base}#/compare?d=${encodeURIComponent(encodedToken)}`;
+}
+
 /**
  * Build structured Arabic WhatsApp summary of challenge results & decimal ratings.
+ * Enforces IMDb >= 7.0 gate on nominations & includes optional Taste Twin comparison link!
  */
 export function buildChallengeWhatsAppText({
   recipientName = "",
@@ -115,8 +104,10 @@ export function buildChallengeWhatsAppText({
   titles = [],
   userEntries = {},
   nominations = [],
+  compareUrl = "",
 }) {
   const scopeTitles = titles.filter((t) => {
+    if (Number(t.imdb_rating || 0) < 7.0) return false;
     if (focus === "series") return t.type === "limited_series";
     if (focus === "movies") return t.type === "movie";
     return true;
@@ -142,6 +133,11 @@ export function buildChallengeWhatsAppText({
   seen.sort((a, b) => b.rating - a.rating);
   const strongPicks = seen.filter((s) => s.rating >= 7.0);
   const otherSeen = seen.filter((s) => s.rating < 7.0);
+
+  // Filter out any nomination below IMDb 7.0
+  const validNominations = (nominations || []).filter(
+    (n) => n && (n.imdb_rating == null || Number(n.imdb_rating) >= 7.0)
+  );
 
   const scopeLabel =
     focus === "series"
@@ -177,14 +173,15 @@ export function buildChallengeWhatsAppText({
     }
   }
 
-  if (nominations.length > 0) {
+  if (validNominations.length > 0) {
     lines.push("");
-    lines.push(`➕ ترشيحات جديدة مش في القائمة:`);
-    for (const nom of nominations) {
+    lines.push(`➕ ترشيحات جديدة مش في القائمة (IMDb ٧.٠+):`);
+    for (const nom of validNominations) {
       const kind = nom.type === "limited_series" ? "ميني سيريز" : "فيلم";
       const r = formatScoreAr(clampRating(nom.rating));
+      const imdbTag = nom.imdb_rating ? ` [IMDb ${formatScoreAr(nom.imdb_rating)}]` : "";
       const note = nom.note ? ` — ${nom.note}` : "";
-      lines.push(`• ${nom.title} (${kind}) — ${r} / ١٠${note}`);
+      lines.push(`• ${nom.title} (${kind}${imdbTag}) — ${r} / ١٠${note}`);
     }
   }
 
@@ -199,7 +196,13 @@ export function buildChallengeWhatsAppText({
     }
   }
 
-  if (seen.length === 0 && interested.length === 0 && nominations.length === 0) {
+  if (compareUrl) {
+    lines.push("");
+    lines.push(`🔗 قارن ذوقك مع ذوقي وشوف نسبة التوافق + رادار الذوق:`);
+    lines.push(compareUrl);
+  }
+
+  if (seen.length === 0 && interested.length === 0 && validNominations.length === 0) {
     lines.push("");
     lines.push("لسه ما سجلتش اختياراتي في التحدّي — هبدأ حالاً!");
   }
@@ -246,9 +249,6 @@ export function showToast(message) {
   }, 2600);
 }
 
-/**
- * Validate a Sahra title JSON object (used for both catalog integrity and Gemini AI output).
- */
 export function validateTitleSchema(item) {
   const errors = [];
   if (!item || typeof item !== "object") return ["Title must be an object"];

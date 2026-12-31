@@ -1,5 +1,5 @@
 /**
- * Sahra (سهرة) — Local Persistence Layer
+ * Sahra (سهرة) — Local Persistence Layer v2
  * SECURITY: Gemini API key is kept in an isolated device-only key and NEVER exported in JSON backups.
  */
 
@@ -8,14 +8,16 @@ import { clampRating } from "./utils.js";
 const STATE_KEY = "sahra_state_v1";
 const THEME_KEY = "sahra_theme_v1";
 const GEMINI_DEVICE_KEY = "sahra_gemini_key_device_only";
+const META_KEY = "sahra_client_meta_v2";
 
 function defaultState() {
   return {
-    version: 1,
+    version: 2,
     entries: {}, // slug -> { status: 'seen'|'interested'|'skip', rating: 1.0..10.0, note: '' }
-    nominations: [], // { id, title, type, rating, note, createdAt }
+    nominations: [], // { id, imdb_id, imdb_rating, year, title, type, rating, note, createdAt }
     watchlist: [], // { id, title, type, note, createdAt }
-    customTitles: [], // AI-generated titles matching Sahra schema
+    customTitles: [], // AI-generated titles matching Sahra schema (badged unverified)
+    leagueFriends: [], // Local Friday League friend payloads
   };
 }
 
@@ -31,6 +33,7 @@ export function loadState(storage = globalThis.localStorage) {
       nominations: Array.isArray(parsed.nominations) ? parsed.nominations : [],
       watchlist: Array.isArray(parsed.watchlist) ? parsed.watchlist : [],
       customTitles: Array.isArray(parsed.customTitles) ? parsed.customTitles : [],
+      leagueFriends: Array.isArray(parsed.leagueFriends) ? parsed.leagueFriends : [],
     };
   } catch {
     return defaultState();
@@ -43,6 +46,45 @@ export function saveState(state, storage = globalThis.localStorage) {
   } catch {
     // Ignore storage quota errors in private browsing
   }
+}
+
+export function loadClientMeta(storage = globalThis.localStorage) {
+  try {
+    const raw = storage?.getItem(META_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveClientMeta(patch, storage = globalThis.localStorage) {
+  try {
+    const prev = loadClientMeta(storage);
+    storage?.setItem(META_KEY, JSON.stringify({ ...prev, ...patch }));
+  } catch {
+    // Ignore
+  }
+}
+
+export function hasUnseenCatalogUpdate(catalogVersion, storage = globalThis.localStorage) {
+  if (!catalogVersion) return false;
+  const meta = loadClientMeta(storage);
+  return meta.lastSeenCatalogVersion !== catalogVersion;
+}
+
+export function markCatalogVersionSeen(catalogVersion, storage = globalThis.localStorage) {
+  if (!catalogVersion) return;
+  saveClientMeta({ lastSeenCatalogVersion: catalogVersion }, storage);
+}
+
+export function needsMonthlyBackupNudge(storage = globalThis.localStorage) {
+  const state = loadState(storage);
+  const ratedCount = Object.values(state.entries).filter((e) => e.status === "seen").length;
+  if (ratedCount < 3) return false;
+  const meta = loadClientMeta(storage);
+  if (!meta.lastBackupAt) return true;
+  const elapsed = Date.now() - Date.parse(meta.lastBackupAt);
+  return !Number.isFinite(elapsed) || elapsed > 30 * 86400000;
 }
 
 export function updateTitleEntry(slug, patch, storage = globalThis.localStorage) {
@@ -66,12 +108,24 @@ export function clearTitleStatus(slug, storage = globalThis.localStorage) {
   return state;
 }
 
-export function addNomination({ title, type = "movie", rating = 8.0, note = "" }, storage = globalThis.localStorage) {
+/**
+ * Add Challenge nomination — enforces IMDb >= 7.0 hard gate when imdb_rating is supplied.
+ */
+export function addNomination(
+  { imdb_id = "", imdb_rating = null, year = null, title, type = "movie", rating = 8.0, note = "" },
+  storage = globalThis.localStorage
+) {
   const trimmed = String(title || "").trim();
   if (!trimmed) return loadState(storage);
+  if (imdb_rating !== null && Number(imdb_rating) < 7.0) {
+    throw new Error("العمل ده تقييمه أقل من ٧.٠ على IMDb فمش هيدخل التحدّي.");
+  }
   const state = loadState(storage);
   state.nominations.unshift({
     id: `nom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    imdb_id: String(imdb_id || ""),
+    imdb_rating: imdb_rating !== null ? Number(imdb_rating) : null,
+    year: year ? Number(year) : null,
     title: trimmed,
     type: type === "limited_series" ? "limited_series" : "movie",
     rating: clampRating(rating),
@@ -119,6 +173,22 @@ export function addCustomTitle(titleObj, storage = globalThis.localStorage) {
   return state;
 }
 
+export function addLeagueFriend(friendObj, storage = globalThis.localStorage) {
+  const state = loadState(storage);
+  const nameKey = String(friendObj?.name || "").trim().toLowerCase();
+  state.leagueFriends = state.leagueFriends.filter(
+    (f) => String(f.name || "").trim().toLowerCase() !== nameKey
+  );
+  state.leagueFriends.unshift({
+    id: `lg_${Date.now()}`,
+    name: friendObj.name || "صاحبك",
+    ratings: friendObj.ratings || {},
+    addedAt: new Date().toISOString(),
+  });
+  saveState(state, storage);
+  return state;
+}
+
 export function getTheme(storage = globalThis.localStorage) {
   return storage?.getItem(THEME_KEY) === "light" ? "light" : "dark";
 }
@@ -152,14 +222,16 @@ export function clearGeminiApiKey(storage = globalThis.localStorage) {
  */
 export function exportBackupJson(storage = globalThis.localStorage) {
   const state = loadState(storage);
+  saveClientMeta({ lastBackupAt: new Date().toISOString() }, storage);
   const safePayload = {
     app: "Sahra",
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     entries: state.entries,
     nominations: state.nominations,
     watchlist: state.watchlist,
     customTitles: state.customTitles,
+    leagueFriends: state.leagueFriends,
   };
   return JSON.stringify(safePayload, null, 2);
 }
@@ -173,11 +245,12 @@ export function importBackupJson(jsonText, storage = globalThis.localStorage) {
     throw new Error("ملف النسخة الاحتياطية غير صالح");
   }
   const clean = {
-    version: 1,
+    version: 2,
     entries: parsed.entries && typeof parsed.entries === "object" ? parsed.entries : {},
     nominations: Array.isArray(parsed.nominations) ? parsed.nominations : [],
     watchlist: Array.isArray(parsed.watchlist) ? parsed.watchlist : [],
     customTitles: Array.isArray(parsed.customTitles) ? parsed.customTitles : [],
+    leagueFriends: Array.isArray(parsed.leagueFriends) ? parsed.leagueFriends : [],
   };
   saveState(clean, storage);
   return clean;

@@ -1,0 +1,78 @@
+{
+  "slug": "death-by-lightning",
+  "title_en": "Death by Lightning",
+  "title_ar": "موتٌ بصاعقة",
+  "original_title": "Death by Lightning",
+  "type": "limited_series",
+  "year": 2025,
+  "seasons": 1,
+  "episodes": 4,
+  "runtime_mins": 52,
+  "total_hours": 3.5,
+  "director_or_creator": "Mike Makowsky",
+  "country_ar": "الولايات المتحدة",
+  "school": "أمريكي/منصات",
+  "network": "Netflix",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "دراما سياسية",
+    "تاريخي حقيقي",
+    "سيرة ذاتية"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_rating": 7.6,
+  "awards_badge": "أفضل مسلسلات ٢٠٢٥ (AFI) · ٤ حلقات فقط",
+  "rarity_tier": "جديد السهرة",
+  "challenge_tier": "gem",
+  "spoiler_free_shield": true,
+  "why_worth_your_night": "٤ حلقات فقط (٣ ساعات ونص إجمالاً) وبطولة ثنائية جبارة بين مايكل شانون وماثيو ماكفادين! بيحكي القصة الحقيقية الغريبة لصعود جيمس جارفيلد — اللي ما كانش حتى عايز يترشح — لرئاسة أمريكا سنة ١٨٨٠ وسط صراعات الكواليس والفساد الحزبي، وبالتوازي مع مهووس غريب الأطوار مقتنع إن القدر ربط مصيرهم ببعض. كتابة ساخرة وذكية وحوارات رشيقة جداً.",
+  "vibe_and_pace": "سريع، ذكي، فيه لمسة سخرية سياسية حادة وأداء تمثيلي فخم يشدك على مدى ٤ حلقات بس.",
+  "if_you_liked": [
+    {
+      "title": "Conclave",
+      "note": "نفس متعة كواليس الانتخابات والمناورات السياسية المغلقة"
+    },
+    {
+      "title": "Mr Bates vs The Post Office",
+      "note": "نفس التكثيف العبقري لقصة حقيقية في ٤ حلقات فقط"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "سهرة خميس أو جمعة — ٤ حلقات خفاف على القلب ودسمين في الحوار",
+    "with_whom_ar": "ممتاز للسهرة الثنائية أو لوحدك لو بتحب الدراما السياسية التاريخية",
+    "tonight_verdict_ar": "٤ حلقات بس، اختير ضمن أفضل أعمال العام، ومباراة تمثيل لا تُفوّت بين شانون وماكفادين!"
+  },
+  "where_to_watch": [
+    "Netflix"
+  ],
+  "discussion_questions": [
+    "إزاي المسلسل قدر يخلّي قصة سياسية من ١٨٨٠ تحسها قريبة جداً من عالمنا النهاردة؟",
+    "ماثيو ماكفادين قدّم شخصية مركبة بين الكوميديا السوداء والهوس — إيه أكتر مشهد لفتك؟",
+    "هل شايف إن جارفيلد كان يقدر يصلح المنظومة فعلاً لو خد وقته؟"
+  ],
+  "imdb_id": "tt31121364",
+  "imdb_votes": 21168,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 245219,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/death-by-lightning.webp",
+  "backdrop": "assets/backdrops/death-by-lightning.webp",
+  "palette": {
+    "dominant": "#6b3a51",
+    "vibrant": "#b11527",
+    "muted": "#5b424e"
+  },
+  "trailer_youtube": "6jopqrSojQE",
+  "is_sahra_pick": false,
+  "added": "2026-12-31",
+  "is_new": true,
+  "providers_eg": {
+    "flatrate": [
+      "Netflix"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
+}

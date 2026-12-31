@@ -1,0 +1,78 @@
+{
+  "slug": "american-primeval",
+  "title_en": "American Primeval",
+  "title_ar": "أمريكا البدائية",
+  "original_title": "American Primeval",
+  "type": "limited_series",
+  "year": 2025,
+  "seasons": 1,
+  "episodes": 6,
+  "runtime_mins": 48,
+  "total_hours": 4.8,
+  "director_or_creator": "Mark L. Smith & Peter Berg",
+  "country_ar": "الولايات المتحدة",
+  "school": "أمريكي/منصات",
+  "network": "Netflix",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "تشويق تاريخي",
+    "دراما بقاء",
+    "ويسترن واقعي"
+  ],
+  "mood": "espionage",
+  "artwork": "assets/art/espionage.webp",
+  "imdb_rating": 8.0,
+  "awards_badge": "٦ حلقات مكثفة · من كاتب The Revenant",
+  "rarity_tier": "اختيار سهرة",
+  "challenge_tier": "gem",
+  "spoiler_free_shield": true,
+  "why_worth_your_night": "من كاتب The Revenant وإخراج بيتر بيرج! ٦ حلقات بس في برّية يوتا القاسية سنة ١٨٥٧، حيث أم وابنها بيحاولوا يعبروا أرض مشتعلة بالصراعات بين المستوطنين والجيش والقبائل مع دليل صامت غامض (تايلور كيتش). تصوير واقعي خام بدون تجميل، وموسيقى Explosions in the Sky بتخليك حاسس بالبرد والخطر في كل لقطة.",
+  "vibe_and_pace": "خشن، واقعي جداً، إيقاع سريع ومتصاعد — ٤ ساعات ونص بس من التشويق البصري الخالص.",
+  "if_you_liked": [
+    {
+      "title": "The Revenant",
+      "note": "نفس الكاتب مارك إل سميث بنفس القسوة البصرية وصراع البقاء الخام"
+    },
+    {
+      "title": "Sicario",
+      "note": "نفس التوتر الصحراوي المشدود وإحساس الخطر المستمر"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "ويكند شتوي بالليل — ٦ حلقات قصيرة بتخلصهم في ليلتين",
+    "with_whom_ar": "لوحدك أو مع أصحابك محبي التشويق التاريخي الخام",
+    "tonight_verdict_ar": "أقوى ميني سيريز تشويق واقعي في ٢٠٢٥ (تقييم ٨.٠) — إيقاع مشدود من أول مشهد!"
+  },
+  "where_to_watch": [
+    "Netflix"
+  ],
+  "discussion_questions": [
+    "هل الواقعية الخام في تصوير الحدود الأمريكية خلّت القصة أشد تأثيراً من أفلام الويسترن الكلاسيكية؟",
+    "أكتر شخصية حسيت إنها بتمثل البوصلة الأخلاقية في عالم بلا قانون كانت مين؟",
+    "إزاي الكاميرا المحمولة والموسيقى ساهموا في إحساس التوتر الدائم؟"
+  ],
+  "imdb_id": "tt24069848",
+  "imdb_votes": 89441,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 215866,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/american-primeval.webp",
+  "backdrop": "assets/backdrops/american-primeval.webp",
+  "palette": {
+    "dominant": "#35442e",
+    "vibrant": "#b18951",
+    "muted": "#565b54"
+  },
+  "trailer_youtube": "MbKeytYuJRA",
+  "is_sahra_pick": true,
+  "added": "2026-12-31",
+  "is_new": true,
+  "providers_eg": {
+    "flatrate": [
+      "Netflix"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
+}

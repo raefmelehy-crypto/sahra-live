@@ -23,7 +23,7 @@
   "artwork": "assets/art/drama.webp",
   "imdb_rating": 8.3,
   "awards_badge": "أوسكار + الدب الذهبي برلين + جولدن جلوب",
-  "rarity_tier": "تحفة عالمية",
+  "rarity_tier": "اختيار سهرة",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "إنت أديت The Seed of the Sacred Fig تقييم ٨/١٠ وFlight 404 تقييم ٩/١٠ — يبقى «انفصال» لأصغر فرهادي هيبهرك لدرجة إنك هتقول إزاي دراما عائلية تبقى مشدودة أكتر من أفلام المخابرات! خلاف زوجي بسيط على السفر بيفتح سلسلة أحداث ومواجهة قضائية بين عيلتين، والمذهل إن مفيش «شرير» واحد في الفيلم: كل شخص عنده حقه وأسبابه وذنب صغير بيخبّيه، وإنت قاعد بتتقطّع بينهم!",
@@ -43,14 +43,35 @@
     "with_whom_ar": "تحفة للمشاهدة الجماعية — مضمون هتعملوا «محكمة نقاش» بعد الفيلم!",
     "tonight_verdict_ar": "تقييم ٨.٣ وأوسكار ودب ذهبي — واحد من أذكى سيناريوهات السينما العالمية على الإطلاق."
   },
-  "where_to_watch": [
-    "MUBI",
-    "Apple TV (تأجير/شراء)",
-    "Amazon Prime Video"
-  ],
+  "where_to_watch": [],
   "discussion_questions": [
     "في النهاية، وقفت في صف مين أكتر — نادر، سيمين، ولا راضية؟ وهل موقفك اتغيّر في النص؟",
     "إيه دور «الكذبة الصغيرة» في تحويل مشكلة عادية لكارثة كبيرة؟",
     "النهاية المفتوحة أمام المحكمة: تفتكر البنت اختارت مين؟"
-  ]
+  ],
+  "imdb_id": "tt1832382",
+  "imdb_votes": 282627,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 60243,
+  "tmdb_kind": "movie",
+  "poster": "assets/posters/a-separation.webp",
+  "backdrop": "assets/backdrops/a-separation.webp",
+  "palette": {
+    "dominant": "#724b40",
+    "vibrant": "#8c302a",
+    "muted": "#5b4943"
+  },
+  "trailer_youtube": "58Onuy5USTc",
+  "is_sahra_pick": true,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
 }

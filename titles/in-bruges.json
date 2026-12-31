@@ -23,11 +23,11 @@
   "artwork": "assets/art/comedy.webp",
   "imdb_rating": 7.9,
   "awards_badge": "بافتا أفضل سيناريو + جولدن جلوب + ترشيح أوسكار",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "أظرف وأذكى فيلم كوميديا جريمة سوداء ممكن تسهر عليه في ساعة و٤٧ دقيقة بس! قاتلين مأجورين من أيرلندا (كولين فاريل وبريندان جليسون) بعد ما عملية بتبوظ منهم في لندن، رئيسهم العصبي (رالف فاينس) بيبعتهم يستخبوا أسبوعين في مدينة «بروج» البلجيكية السياحية الهادية. واحد منبهر بالتاريخ والكنائس، والتاني زهقان ومخنوق، والحوار بينهم جوهرة في الكتابة الساخرة لحد ما التليفون بيرن!",
-  "vibe_and_pace": "سريع، ساخر، حواراته عبقرية بتضحكك من قلبك وسط حبكة جريمة محكمة ومؤثرة بشكل مفاجئ.",
+  "vibe_and_pace": "سريع، ساخر، حواراته عبقرية بتضحكك من قلبك وسط حبكة جريمة محكمة وإنسانية دافية.",
   "if_you_liked": [
     {
       "title": "The Gentlemen",
@@ -43,14 +43,35 @@
     "with_whom_ar": "تحفة مع صحابك أو شريكك اللي بيحبوا الكوميديا السوداء الذكية",
     "tonight_verdict_ar": "ساعة وتلتين بس، حوارات تتبروز، وتقييم ٧.٩ — مستحيل تسهر عليه وما تحبوش!"
   },
-  "where_to_watch": [
-    "Amazon Prime Video",
-    "Apple TV (تأجير/شراء)",
-    "Netflix (دورياً)"
-  ],
+  "where_to_watch": [],
   "discussion_questions": [
     "أنهي جملة أو حوار في الفيلم ضحّكك أكتر حاجة؟",
     "العلاقة بين راي وكين: شفتهم زي أخين ولا زي أب وابن؟",
     "إزاي مدينة سياحية هادية زي بروج بقت بطلة ثالثة في الفيلم؟"
-  ]
+  ],
+  "imdb_id": "tt0780536",
+  "imdb_votes": 503592,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 8321,
+  "tmdb_kind": "movie",
+  "poster": "assets/posters/in-bruges.webp",
+  "backdrop": "assets/backdrops/in-bruges.webp",
+  "palette": {
+    "dominant": "#4e6d72",
+    "vibrant": "#bd206d",
+    "muted": "#575b5b"
+  },
+  "trailer_youtube": "96harmMOyiY",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
 }

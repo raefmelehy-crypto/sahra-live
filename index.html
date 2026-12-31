@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>سهرة — أفلام ومسلسلات قصيرة بدون حرق</title>
-  <meta name="description" content="تطبيق سهرة (Sahra) لاكتشاف وتقييم الأفلام والمسلسلات القصيرة (Limited Series فقط) من جواهر السينما العالمية والعربية بدون حرق النهاية." />
+  <meta name="description" content="تطبيق سهرة (Sahra) لاكتشاف وتقييم الأفلام والمسلسلات القصيرة (Limited Series فقط) ببوسترات حقيقية وبدون حرق." />
   <meta name="theme-color" content="#0D0A0F" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -22,20 +22,26 @@
   <link rel="stylesheet" href="./styles/app.css" />
 </head>
 <body>
-  <!-- 3D Cinematic Splash Screen -->
+  <!-- Cinema Film-Strip Splash Screen (CSS transform only, respects prefers-reduced-motion) -->
   <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <div class="splash-filmstrip-wrap">
+      <div class="splash-filmstrip"></div>
+    </div>
     <div class="splash-inner">
-      <img src="./assets/art/logo.webp" alt="" class="splash-logo" width="112" height="112" />
+      <img src="./assets/art/logo.webp" alt="" class="splash-logo" width="96" height="96" />
       <div class="splash-title">سهرة</div>
       <div class="splash-sub">جواهر السينما والمسلسلات القصيرة</div>
     </div>
+    <div class="splash-filmstrip-wrap is-bottom">
+      <div class="splash-filmstrip is-reverse"></div>
+    </div>
   </div>
 
-  <!-- Top Navigation Header -->
+  <!-- Top Navigation Header (Zero live blur here — keeps max 1 backdrop-filter on viewport for iPhone 60fps) -->
   <header class="app-header" role="banner">
     <div class="header-inner">
       <a href="#/tonight" class="brand-link" aria-label="سهرة — الصفحة الرئيسية">
-        <img src="./assets/art/logo.webp" alt="شعار سهرة" class="brand-icon" width="40" height="40" />
+        <img src="./assets/art/logo.webp" alt="شعار سهرة" class="brand-icon" width="38" height="38" />
         <div class="brand-text">
           <span class="brand-name">سهرة</span>
           <span class="brand-tagline">أفلام وميني سيريز فقط</span>
@@ -45,13 +51,18 @@
       <nav class="desktop-nav" aria-label="التنقل الرئيسي">
         <a href="#/tonight" class="nav-pill" data-route="tonight">سهرة الليلة</a>
         <a href="#/library" class="nav-pill" data-route="library">المكتبة</a>
+        <a href="#/swipe" class="nav-pill" data-route="swipe">سحب ٣ ثوانٍ</a>
         <a href="#/challenge" class="nav-pill" data-route="challenge">التحدّي</a>
+        <a href="#/compare" class="nav-pill" data-route="compare">توأم الذوق</a>
         <a href="#/myspace" class="nav-pill" data-route="myspace">مساحتي</a>
       </nav>
 
       <div class="header-actions">
+        <a href="#/swipe" class="icon-btn header-swipe-btn" aria-label="سهرة في ٣ ثوانٍ" title="سهرة في ٣ ثوانٍ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="17" rx="2.5"/><path d="M3 8v10a2 2 0 0 0 2 2h9"/><path d="M10 10.5h4M12 8.5l2 2-2 2"/></svg>
+        </a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
-          <span class="theme-icon" aria-hidden="true">☀️</span>
+          <span class="theme-icon" aria-hidden="true"></span>
         </button>
       </div>
     </div>
@@ -60,27 +71,37 @@
   <!-- Main Content Region -->
   <main id="app-main" class="app-main" role="main" tabindex="-1">
     <div class="loading-shell" role="status" aria-live="polite">
-      <div class="loading-spinner" aria-hidden="true"></div>
+      <div class="film-loader" aria-hidden="true"></div>
       <p>جاري تجهيز سهرتك...</p>
     </div>
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
+  <!-- Mobile Bottom Navigation Bar (Unified SVG icons + sliding golden active indicator + single blur layer) -->
   <nav class="bottom-nav" aria-label="التنقل السفلي">
-    <a href="#/tonight" class="bottom-nav-item" data-route="tonight">
-      <span class="bottom-nav-icon" aria-hidden="true">🌙</span>
+    <div class="bottom-nav-indicator" id="bottom-nav-indicator" aria-hidden="true"></div>
+    <a href="#/tonight" class="bottom-nav-item" data-route="tonight" data-tab-index="0">
+      <span class="bottom-nav-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="nav-update-dot" class="nav-update-dot" hidden aria-label="تحديث جديد"></span>
+      </span>
       <span class="bottom-nav-label">الليلة</span>
     </a>
-    <a href="#/library" class="bottom-nav-item" data-route="library">
-      <span class="bottom-nav-icon" aria-hidden="true">🎞️</span>
+    <a href="#/library" class="bottom-nav-item" data-route="library" data-tab-index="1">
+      <span class="bottom-nav-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>
+      </span>
       <span class="bottom-nav-label">المكتبة</span>
     </a>
-    <a href="#/challenge" class="bottom-nav-item" data-route="challenge">
-      <span class="bottom-nav-icon" aria-hidden="true">🏆</span>
+    <a href="#/challenge" class="bottom-nav-item" data-route="challenge" data-tab-index="2">
+      <span class="bottom-nav-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      </span>
       <span class="bottom-nav-label">التحدّي</span>
     </a>
-    <a href="#/myspace" class="bottom-nav-item" data-route="myspace">
-      <span class="bottom-nav-icon" aria-hidden="true">✨</span>
+    <a href="#/myspace" class="bottom-nav-item" data-route="myspace" data-tab-index="3">
+      <span class="bottom-nav-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
       <span class="bottom-nav-label">مساحتي</span>
     </a>
   </nav>

@@ -23,7 +23,7 @@
   "artwork": "assets/art/drama.webp",
   "imdb_rating": 8.4,
   "awards_badge": "بافتا + غيّر قانوناً حقيقياً في بريطانيا",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "اختيار سهرة",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "مسلسل من ٤ حلقات بس (٣ ساعات إجمالاً) لكنه عمل زلزال حقيقي أجبر البرلمان البريطاني يغيّر القانون بعد عرضه بأيام! بيحكي القصة الحقيقية لمئات مديري مكاتب البريد البسطاء اللي اتهمهم نظام كمبيوتر فاسد بالسرقة، وواحد بس عنيد اسمه آلان بيتس (توبي جونز الرائع) قرر يحارب مؤسسة عملاقة لسنين. دراما دافئة ومثيرة للغضب والأمل معاً.",
@@ -43,14 +43,35 @@
     "with_whom_ar": "ينفع جداً مع العيلة أو الشريك — راقي وإنساني ومفيش فيه مشاهد مزعجة",
     "tonight_verdict_ar": "٤ حلقات بس، تقييم ٨.٤، وقصة حقيقية هتخليك تسقف في الآخر!"
   },
-  "where_to_watch": [
-    "ITVX",
-    "PBS Masterpiece",
-    "OSN+ / Apple TV"
-  ],
+  "where_to_watch": [],
   "discussion_questions": [
     "إزاي نظام إلكتروني قدر يقنع مؤسسة كاملة إن مئات البشر الأمناء بقوا فجأة لصوص؟",
     "تفتكر الفن والدراما لسه عندهم قوة يغيّروا واقع وقوانين حقيقية زي ما حصل هنا؟",
     "إيه سر الكاريزما الهادية في شخصية آلان بيتس اللي خلت الناس تثق فيه سنين طويلة؟"
-  ]
+  ],
+  "imdb_id": "tt27867155",
+  "imdb_votes": 16632,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 241100,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/mr-bates-vs-the-post-office.webp",
+  "backdrop": "assets/backdrops/mr-bates-vs-the-post-office.webp",
+  "palette": {
+    "dominant": "#1c2133",
+    "vibrant": "#38418c",
+    "muted": "#43485b"
+  },
+  "trailer_youtube": "zPkvYXufpAY",
+  "is_sahra_pick": true,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
 }

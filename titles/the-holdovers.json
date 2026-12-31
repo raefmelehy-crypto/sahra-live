@@ -23,7 +23,7 @@
   "artwork": "assets/art/drama.webp",
   "imdb_rating": 7.9,
   "awards_badge": "أوسكار + ٥ ترشيحات + ٢ جولدن جلوب",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "عامل زي بطانية صوف دافية وكوباية كاكاو سخنة في ليلة شتا! سنة ١٩٧٠، أستاذ تاريخ متجهم ومكروه من الكل (بول جياماتي في قمة عبقريته) بيضطر يقعد في مدرسة داخلية فاضية خلال إجازة الشتا مع طالب مشاغب وذكي، والطباخة الرئيسية للمدرسة. ٣ أرواح مجروحة ومختلفة تماماً بيصطدموا في الأول بحوارات لاذعة ومضحكة جداً، وبعدها بيطلع بينهم أصدق علاقة إنسانية شفتها في السينما الحديثة.",
@@ -43,14 +43,35 @@
     "with_whom_ar": "يناسب الكل: لوحدك، مع شريكك، أو سهرة عائلية راقية جداً",
     "tonight_verdict_ar": "تقييم ٧.٩ وواحد من أدفأ وأظرف أفلام آخر سنين — هيدخل قايمة أفلامك المفضلة!"
   },
-  "where_to_watch": [
-    "OSN+",
-    "Apple TV (تأجير/شراء)",
-    "Amazon Prime Video"
-  ],
+  "where_to_watch": [],
   "discussion_questions": [
     "ليه الشخصيات «الناشفة من بره» زي الأستاذ هانهام بنكتشف في الآخر إنها أكتر ناس شايلة هم غيرها؟",
     "أكتر مشهد حسّيت فيه إن الجليد اتكسر فعلاً بين التلاتة كان إيه؟",
     "إيه رأيك في تصوير الفيلم بأسلوب السبعينات — أضاف دفء وحميمية للتجربة؟"
-  ]
+  ],
+  "imdb_id": "tt14849194",
+  "imdb_votes": 282994,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 840430,
+  "tmdb_kind": "movie",
+  "poster": "assets/posters/the-holdovers.webp",
+  "backdrop": "assets/backdrops/the-holdovers.webp",
+  "palette": {
+    "dominant": "#722611",
+    "vibrant": "#8c2c10",
+    "muted": "#5b423b"
+  },
+  "trailer_youtube": "AhKLpJmHhIg",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
 }

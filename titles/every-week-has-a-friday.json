@@ -23,7 +23,7 @@
   "artwork": "assets/art/mystery.webp",
   "imdb_rating": 8.4,
   "awards_badge": "أول ترشيح إيمي دولي لممثلة عربية (منة شلبي)",
-  "rarity_tier": "تحفة عالمية",
+  "rarity_tier": "اختيار سهرة",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "العلامة الفارقة اللي فتحت عصر المسلسلات المصرية القصيرة التقيلة! منة شلبي في دور ليلى اللي بتضطر تتجوز عماد (آسر ياسين) وتعيش معاه في بيته المعزول عشان تهرب من ماضي غامض، لكن سلسلة جرايم بتحصل كل يوم جمعة بتقلب المعادلة تماماً. إخراج محمد شاكر خضير، وموسيقى هشام نزيه، وإيقاع ١٠ حلقات محكوم بالملي من غير ولا مشهد تطويل!",
@@ -44,11 +44,35 @@
     "tonight_verdict_ar": "إزاي لسه ما شفتوش؟ تقييم ٨.٤ وترشيح إيمي دولي و١٠ حلقات بس — لازم يتشاف!"
   },
   "where_to_watch": [
-    "Shahid VIP"
+    "Shahid"
   ],
   "discussion_questions": [
     "حسيت بالتعاطف مع ليلى في رحلتها، ولا شفت إن التبرير عنده حدود؟",
     "موسيقى هشام نزيه وإضاءة البيت المعزول أضافوا إيه لإحساس التوتر النفسي؟",
     "تفتكر ليه تجربة الـ ١٠ حلقات دي نجحت تخطف أنظار النقاد بره مصر وجواها؟"
-  ]
+  ],
+  "imdb_id": "tt11576692",
+  "imdb_votes": 3850,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 98793,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/every-week-has-a-friday.webp",
+  "backdrop": "assets/backdrops/every-week-has-a-friday.webp",
+  "palette": {
+    "dominant": "#6e3520",
+    "vibrant": "#a21c13",
+    "muted": "#5b443b"
+  },
+  "trailer_youtube": "uIJ1Bl5k5YQ",
+  "is_sahra_pick": true,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "Shahid"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

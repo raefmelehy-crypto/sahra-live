@@ -23,7 +23,7 @@
   "artwork": "assets/art/espionage.webp",
   "imdb_rating": 8.1,
   "awards_badge": "أفضل مسلسلات ٢٠٢٤ في قوائم النقاد",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "واحد من أثقل مسلسلات ٢٠٢٤ اللي عدّت تحت الرادار عند ناس كتير! مبني على كتاب تحقيقي مذهل عن أيرلندا الشمالية في السبعينات: عالم سري من العمليات الخاطفة، العملاء المزدوجين، والأسرار المدفونة لعقود. بيجمع بين إثارة المخابرات والتنظيمات السرية وبين مأساة إنسانية حقيقية مكتوبة بحرفية FX الذهبية.",
@@ -44,12 +44,35 @@
     "tonight_verdict_ar": "لو عايز أحدث تحفة جاسوسية تاريخية محدش في شلّتك لسه اتكلم عنها — ابدأ بده."
   },
   "where_to_watch": [
-    "Disney+",
-    "Hulu"
+    "Disney+"
   ],
   "discussion_questions": [
     "هل شايف إن المسلسل أنصف الشخصيات كإنسان قبل ما يحكم على اختياراتهم؟",
     "إيه أصعب ثمن بيدفعه أي شخص بيدخل عالم العمل السري والولاء المطلق؟",
     "أكتر تفصيلة في أسلوب التحقيق والشهادات المسجّلة شدّتك في السرد كانت إيه؟"
-  ]
+  ],
+  "imdb_id": "tt31122777",
+  "imdb_votes": 18836,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 245256,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/say-nothing.webp",
+  "backdrop": "assets/backdrops/say-nothing.webp",
+  "palette": {
+    "dominant": "#16332e",
+    "vibrant": "#8c4423",
+    "muted": "#3c5b57"
+  },
+  "trailer_youtube": "uOPor9hFi-4",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "Disney+"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

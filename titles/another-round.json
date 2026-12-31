@@ -23,7 +23,7 @@
   "artwork": "assets/art/comedy.webp",
   "imdb_rating": 7.7,
   "awards_badge": "أوسكار أفضل فيلم دولي",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "فكرة مجنونة وبسيطة طلعت واحد من أدفأ وأذكى أفلام العقد! ٤ مدرسين ثانوي أصحاب في الدنمارك حاسين إن شغفهم بالحياة انطفى، فيقرروا يختبروا نظرية فلسفية غريبة كتجربة علمية منظمة عشان يرجّعوا حيويتهم وإبداعهم. مادس ميكلسن عامل دور عمره بين الكوميديا الإنسانية والوجع الهادئ، ورقصته في الآخر بقت أيقونة سينمائية!",
@@ -43,14 +43,35 @@
     "with_whom_ar": "رائع مع صحابك القريبين أو شريكك — بيفتح كلام صادق جداً عن الشغف والروتين",
     "tonight_verdict_ar": "أوسكار أفضل فيلم دولي وأقل من ساعتين — جرعة حياة وصدق هتغيّر مزاجك!"
   },
-  "where_to_watch": [
-    "MUBI",
-    "Netflix (بعض المناطق)",
-    "Apple TV (تأجير/شراء)"
-  ],
+  "where_to_watch": [],
   "discussion_questions": [
     "ليه روتين الحياة أحياناً بيطفّي حتى أكتر الناس شغفاً بشغلهم وبيتهم؟",
     "إيه رأيك في إن الفيلم ما قدّمش وعظ مباشر، وخلّاك تشوف الحلو والمرّ في التجربة بنفسك؟",
     "المشهد الختامي لمادس ميكلسن: حسيت إنه مشهد فرح خالص ولا تحرر ممزوج بالحزن؟"
-  ]
+  ],
+  "imdb_id": "tt10288566",
+  "imdb_votes": 234627,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 580175,
+  "tmdb_kind": "movie",
+  "poster": "assets/posters/another-round.webp",
+  "backdrop": "assets/backdrops/another-round.webp",
+  "palette": {
+    "dominant": "#3d6472",
+    "vibrant": "#23838c",
+    "muted": "#42555b"
+  },
+  "trailer_youtube": "40X5EX6Us7c",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
 }

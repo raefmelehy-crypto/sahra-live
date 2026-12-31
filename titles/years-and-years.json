@@ -23,7 +23,7 @@
   "artwork": "assets/art/comedy.webp",
   "imdb_rating": 8.2,
   "awards_badge": "إشادة نقدية عالمية + ترشيحات بافتا",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "تخيل Black Mirror لكن بقلب إنساني دافي وعيلة بريطانية دمها خفيف وبتحبها من أول مشهد! المسلسل بيمشي مع العيلة دي عبر ١٥ سنة من المستقبل القريب، مع صعود سياسية شعبوية بتلعبها إيما تومسون ببراعة مرعبة. في لحظة بتضحك من قلبك، وفي اللحظة اللي بعدها قلبك بيدق من التوتر وكأنك بتتفرج على نشرة أخبار بكره!",
@@ -44,13 +44,35 @@
     "tonight_verdict_ar": "واحد من أجرأ وأذكى ٦ حلقات عملتها الـ BBC — هتخلصه وهتفضل تتكلم عنه أسبوع."
   },
   "where_to_watch": [
-    "OSN+",
-    "HBO Max",
-    "Amazon Prime Video"
+    "OSN+"
   ],
   "discussion_questions": [
     "إيه أكتر نبوءة في المسلسل حسيت إنها حصلت فعلاً أو على وشك تحصل في عالمنا؟",
-    "تفتكر الكوميديا العائلية خففت ثقل الأحداث السياسية ولا خلّت الصدمة أقوى؟",
+    "تفتكر الكوميديا العائلية خففت ثقل الأحداث السياسية ولا خلّت أثرها أعمق؟",
     "لو عندك فرصة تختار ميزة تكنولوجية واحدة ظهرت في المسلسل، تختار إيه وترفض إيه؟"
-  ]
+  ],
+  "imdb_id": "tt8694364",
+  "imdb_votes": 38999,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 87104,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/years-and-years.webp",
+  "backdrop": "assets/backdrops/years-and-years.webp",
+  "palette": {
+    "dominant": "#282233",
+    "vibrant": "#902728",
+    "muted": "#504a5b"
+  },
+  "trailer_youtube": "SY41jhIP_xI",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "OSN+"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

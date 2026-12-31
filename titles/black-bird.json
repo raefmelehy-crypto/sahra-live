@@ -23,7 +23,7 @@
   "artwork": "assets/art/mystery.webp",
   "imdb_rating": 8.1,
   "awards_badge": "جائزتا إيمي + جولدن جلوب",
-  "rarity_tier": "خيار التحدّي",
+  "rarity_tier": "",
   "challenge_tier": "anchor",
   "spoiler_free_shield": true,
   "why_worth_your_night": "مستوحى من قصة حقيقية ومكتوب بقلم دينيس ليهان (مؤلف Shutter Island وMystic River)! سجين كاريزمي بيتعرض عليه صفقة العمر: يدخل سجن شديد الحراسة للمجرمين المضطربين ويصاحب مشتبه فيه غامض عشان يطلع منه باعتراف قبل ما يستأنف ويخرج. ٦ حلقات بس، كل حوار بينهم عامل زي ماتش شطرنج على حافة الهاوية.",
@@ -50,5 +50,29 @@
     "لو كنت مكان البطل، كنت هتوافق على الصفقة المرعبة دي ولا تكمّل مدّتك في أمان؟",
     "إزاي المسلسل قدر يخليك متوتر من شخصية بتتكلم بصوت هادي ومنخفض طول الوقت؟",
     "هل الصداقة اللي بتتولد جوه لعبة نفسية ممكن تسيب أثر حقيقي على الطرفين؟"
-  ]
+  ],
+  "imdb_id": "tt4301160",
+  "imdb_votes": 152316,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 155537,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/black-bird.webp",
+  "backdrop": "assets/backdrops/black-bird.webp",
+  "palette": {
+    "dominant": "#333122",
+    "vibrant": "#8c6c48",
+    "muted": "#5b5a4f"
+  },
+  "trailer_youtube": "aH1FOkJys3Y",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "Apple TV+"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

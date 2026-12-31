@@ -21,9 +21,9 @@
   ],
   "mood": "comedy",
   "artwork": "assets/art/comedy.webp",
-  "imdb_rating": 8.4,
+  "imdb_rating": 8.3,
   "awards_badge": "٩٩٪ جمهور + نجاح كوري عالمي ٢٠٢٥",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "جديد السهرة",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "فاكر حلاوة «بالطو» لما يجمع بين الكوميديا الذكية وكواليس المستشفيات اللي بتفرقع من البيروقراطية؟ خد الجرعة دي بنسخة كورية سريعة ومبهرة! جراح طوارئ عبقري ومجنون شوية جاي من مناطق النزاعات، بيدخل مستشفى جامعي غرقان في الروتين عشان يحوّل قسم الحوادث لوحدة إنقاذ حقيقية ومعاه دكتور شاب غلبان وممرضة شرسة. ضحك، أدرينالين، وقلب كبير في ٨ حلقات بس!",
@@ -50,5 +50,29 @@
     "لو عندك مدير عبقري بس مجنون وسريع الإيقاع زي دكتور بيك، كنت هتستحمل تشتغل معاه؟",
     "إيه أكتر موقف بيروقراطي في المستشفى فكّرك بالواقع عندنا وخلّاك تضحك من غيظك؟",
     "حبيت الثنائي بين الجراح والدكتور الشاب أكتر ولا ديناميكية الفريق كله؟"
-  ]
+  ],
+  "imdb_id": "tt28106730",
+  "imdb_votes": 12410,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 217553,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/the-trauma-code.webp",
+  "backdrop": "assets/backdrops/the-trauma-code.webp",
+  "palette": {
+    "dominant": "#072333",
+    "vibrant": "#135f8c",
+    "muted": "#3b4f5b"
+  },
+  "trailer_youtube": "pdDXO-dMjAc",
+  "is_sahra_pick": false,
+  "added": "2026-12-31",
+  "is_new": true,
+  "providers_eg": {
+    "flatrate": [
+      "Netflix"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

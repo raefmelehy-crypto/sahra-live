@@ -21,9 +21,9 @@
   ],
   "mood": "drama",
   "artwork": "assets/art/drama.webp",
-  "imdb_rating": 8.6,
+  "imdb_rating": 8.5,
   "awards_badge": "جائزتا إيمي + جولدن جلوب",
-  "rarity_tier": "خيار التحدّي",
+  "rarity_tier": "اختيار سهرة",
   "challenge_tier": "anchor",
   "spoiler_free_shield": true,
   "why_worth_your_night": "لو عجبتك طريقة تشيرنوبل في كشف كوارث حقيقية ورا كواليس السلطة والشركات، دوبسيك هيصدمك ويشدّك بنفس القوة! بيحكي القصة الحقيقية لإزاي شركة أدوية واحدة صنعت أخطر أزمة مسكّنات في تاريخ أمريكا، عبر ٣ خطوط متوازية: دكتور بلدة صغيرة (مايكل كيتون في أعظم أدواره)، محققين عنيدين، ومكاتب المليارديرات.",
@@ -35,7 +35,7 @@
     },
     {
       "title": "The Big Short",
-      "note": "نفس الصدمة من جشع الشركات وإزاي العاديين بيدفعوا التمن"
+      "note": "نفس القسوة في كشف جشع الشركات وإزاي العاديين بيدفعوا التمن"
     }
   ],
   "watch_context": {
@@ -50,5 +50,29 @@
     "أكتر حاجة استفزتك في القصة: خداع الشركة، ولا ضعف الرقابة، ولا سهولة استسلام التسويق؟",
     "إيه المشهد اللي حسّيت فيه إن خط الدكتور الصغير كسر قلبك فعلاً؟",
     "ليه المسلسلات اللي بتكشف الفساد المؤسسي الحقيقي بتبقى مشوقة أكتر من أفلام الجريمة الخيالية؟"
-  ]
+  ],
+  "imdb_id": "tt9174558",
+  "imdb_votes": 96645,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 110695,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/dopesick.webp",
+  "backdrop": "assets/backdrops/dopesick.webp",
+  "palette": {
+    "dominant": "#122b33",
+    "vibrant": "#256f8c",
+    "muted": "#3b545b"
+  },
+  "trailer_youtube": "d6c-YlETtl4",
+  "is_sahra_pick": true,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "Disney+"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

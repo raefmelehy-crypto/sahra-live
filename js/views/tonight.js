@@ -1,8 +1,20 @@
 /**
- * Sahra (سهرة) — Screen 1: سهرة الليلة (اليوم)
+ * Sahra (سهرة) v2.0 — Screen 1: سهرة الليلة (اليوم)
+ * - Full-bleed Ken Burns cinema hero on real backdrop with pre-extracted --glow & 1 clear CTA «افتح السهرة»
+ * - «وصل جديد في سهرة» horizontal poster strip (added within 30 days)
+ * - Film-strip CSS dividers between sections
+ * - Real 2:3 poster cards with ambient --glow + 3D pointer tilt (max 6 deg) + single «اختيار سهرة» badge
+ * - Quick 3-Second Swipe Picker & Taste Twin CTAs
  */
 
-import { pickTonightCandidates } from "../catalog.js";
+import { isRecentlyAdded, pickTonightCandidates } from "../catalog.js";
+import {
+  attachPointerTilt,
+  paletteStyleAttr,
+  resolveBackdropUrl,
+  resolvePosterUrl,
+} from "../effects.js";
+import { icon } from "../icons.js";
 import { loadState, updateTitleEntry } from "../storage.js";
 import {
   bdi,
@@ -10,71 +22,166 @@ import {
   formatDurationAr,
   formatScoreAr,
   formatTypeBadgeAr,
-  moodLabelAr,
   showToast,
   toArabicDigits,
 } from "../utils.js";
 
 let pickerState = {
-  format: "movie", // "movie" | "limited_series"
-  mood: "all", // "all" | "espionage" | "mystery" | "comedy" | "drama"
+  format: "movie",
+  mood: "all",
   index: 0,
 };
 
-export function renderTonightView(container, titles) {
+let heroIndex = 0;
+
+export function renderTonightView(container, titles, { meta = {}, isFreshUpdate = false } = {}) {
   const state = loadState();
+  if (!titles.length) {
+    container.innerHTML = `<div class="empty-state"><p>جاري تحميل مكتبة سهرة...</p></div>`;
+    return;
+  }
+
+  // Hero pool: prioritize fresh 2025-2026 & Sahra Top 10 picks
+  const heroPool = titles.filter((t) => t.is_new || t.is_sahra_pick);
+  const heroItem = heroPool[heroIndex % Math.max(1, heroPool.length)] || titles[0];
+
+  // Newly added within 30 days ("جديد السهرة")
+  const freshTitles = titles.filter((t) => isRecentlyAdded(t, 30));
+
+  // Top 10 Sahra Picks carousel
+  const sahraPicks = titles.filter((t) => t.is_sahra_pick);
+
+  // Instant tonight picker
   const candidates = pickTonightCandidates(titles, pickerState, state.entries);
   const safeIdx = candidates.length ? pickerState.index % candidates.length : 0;
   const pick = candidates[safeIdx] || titles[0];
-
-  const topGems = [...titles]
-    .filter((t) => t.challenge_tier === "gem")
-    .sort((a, b) => b.imdb_rating - a.imdb_rating)
-    .slice(0, 10);
-
-  const seenCount = Object.values(state.entries).filter((e) => e.status === "seen").length;
   const pickEntry = state.entries[pick.slug] || {};
 
+  const seenCount = Object.values(state.entries).filter((e) => e.status === "seen").length;
+
   container.innerHTML = `
-    <section class="hero-card" aria-label="ترحيب سهرة الليلة">
-      <div class="hero-media">
-        <img src="./assets/art/hero-cinema.webp" alt="مشهد سينمائي ثلاثي الأبعاد لسهرة الليلة" />
-        <div class="hero-overlay">
-          <div class="badge-row">
-            <span class="badge badge-shield">🛡️ بدون حرق النهاية</span>
-            <span class="badge badge-gold">⭐ ${toArabicDigits(titles.length)} جوهرة مختارة</span>
-          </div>
-          <h1>سهرة الليلة على مزاجك</h1>
-          <p>أفلام عالمية وعربية ومسلسلات قصيرة (موسم واحد فقط من ٤ إلى ١٠ حلقات) — مُنتقاة بدقة ومستبعد منها كل اللي شفته قبل كده.</p>
+    <!-- Full-Bleed Ken Burns Cinema Hero -->
+    <section
+      class="cinema-hero"
+      style="${paletteStyleAttr(heroItem)}"
+      aria-label="سهرة الليلة السينمائية"
+    >
+      <div class="cinema-hero-bg">
+        <img
+          src="${escapeHtml(resolveBackdropUrl(heroItem, "w1280"))}"
+          alt=""
+          class="ken-burns-img"
+          decoding="async"
+        />
+        <div class="cinema-hero-scrim"></div>
+      </div>
+
+      <div class="cinema-hero-content">
+        <div class="cinema-hero-meta-top">
+          <span class="badge badge-shield">${icon("shield", "ico-xs")} بدون حرق</span>
+          ${heroItem.is_new ? `<span class="badge badge-new">وصل جديد · ${toArabicDigits(heroItem.year)}</span>` : ""}
+          ${heroItem.is_sahra_pick ? `<span class="badge badge-gold">اختيار سهرة</span>` : ""}
+          ${heroItem.imdb_rating ? `<span class="badge badge-imdb">${icon("star", "ico-xs")} ${formatScoreAr(heroItem.imdb_rating)} <bdi dir="ltr">IMDb</bdi></span>` : ""}
+        </div>
+
+        <h1 class="cinema-hero-title">${escapeHtml(heroItem.title_ar)}</h1>
+        <div class="cinema-hero-sub">
+          ${bdi(heroItem.title_en)} · ${formatTypeBadgeAr(heroItem)} · ${formatDurationAr(heroItem)} · ${escapeHtml(heroItem.school)}
+        </div>
+        <p class="cinema-hero-verdict">${escapeHtml(heroItem.watch_context?.tonight_verdict_ar || "")}</p>
+
+        <div class="cinema-hero-actions">
+          <a href="#/title/${encodeURIComponent(heroItem.slug)}" class="btn btn-primary btn-hero-cta">
+            افتح السهرة
+          </a>
+          <button type="button" class="btn btn-glass-subtle" id="btn-next-hero" aria-label="عرض عمل آخر في الواجهة">
+            ${icon("shuffle", "ico-sm")} غيّر الواجهة
+          </button>
         </div>
       </div>
     </section>
 
+    ${
+      freshTitles.length > 0
+        ? `
+      <!-- «جديد السهرة» Strip (Added within 30 days) -->
+      <section class="section-block" aria-labelledby="fresh-heading">
+        <div class="section-head">
+          <div>
+            <div class="badge-row" style="margin-bottom:4px;">
+              <span class="badge badge-new">${isFreshUpdate ? "تحديث جديد · " : ""}وصل ${toArabicDigits(freshTitles.length)} جديد</span>
+              ${meta.version ? `<span class="helper-text" style="margin:0;">نسخة ${toArabicDigits(meta.version)}</span>` : ""}
+            </div>
+            <h2 id="fresh-heading" class="section-title">جديد السهرة (٢٠٢٥ – ٢٠٢٦)</h2>
+          </div>
+          <a href="#/swipe" class="btn btn-secondary btn-compact">
+            ${icon("swipe", "ico-sm")} سحب ٣ ثوانٍ
+          </a>
+        </div>
+
+        <div class="poster-strip" role="list">
+          ${freshTitles
+            .map(
+              (item) => `
+            <a
+              href="#/title/${encodeURIComponent(item.slug)}"
+              class="poster-tile tilt-card"
+              style="${paletteStyleAttr(item)}"
+              role="listitem"
+            >
+              <div class="poster-frame" data-vt-slug="${escapeHtml(item.slug)}">
+                <img
+                  src="${escapeHtml(resolvePosterUrl(item, "w342"))}"
+                  alt="${escapeHtml(item.title_ar)}"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="poster-score">${icon("star", "ico-xs")} ${formatScoreAr(item.imdb_rating)}</span>
+                <span class="poster-corner-pill is-new">جديد</span>
+                <div class="tilt-glint" aria-hidden="true"></div>
+              </div>
+              <div class="poster-caption">
+                <div class="poster-title">${escapeHtml(item.title_ar)}</div>
+                <div class="poster-meta">${toArabicDigits(item.year)} · ${formatTypeBadgeAr(item)}</div>
+              </div>
+            </a>
+          `
+            )
+            .join("")}
+        </div>
+      </section>
+    `
+        : ""
+    }
+
+    <div class="film-strip-divider" aria-hidden="true"></div>
+
+    <!-- Quick Interactive Picker -->
     <section class="section-block panel" aria-labelledby="picker-heading">
       <div class="section-head">
         <div>
           <h2 id="picker-heading" class="section-title">اختار سهرتك حسب وقتك</h2>
-          <p class="section-sub">عندك ساعتين النهاردة ولا ويكند كامل؟ اختار المدة والمزاج وخد ترشيح فوري.</p>
+          <p class="section-sub">عندك ساعتين النهاردة ولا ويكند كامل؟ اختار وخد ترشيح فوري.</p>
         </div>
       </div>
 
       <div class="picker-controls">
         <div class="picker-row" role="group" aria-label="الوقت المتاح">
           <button type="button" class="chip ${pickerState.format === "movie" ? "is-active" : ""}" data-pick-format="movie">
-            🎬 فيلم في ساعتين (${toArabicDigits(titles.filter((t) => t.type === "movie").length)})
+            فيلم في ساعتين (${toArabicDigits(titles.filter((t) => t.type === "movie").length)})
           </button>
           <button type="button" class="chip ${pickerState.format === "limited_series" ? "is-active" : ""}" data-pick-format="limited_series">
-            📺 ميني سيريز للويكند (${toArabicDigits(titles.filter((t) => t.type === "limited_series").length)})
+            ميني سيريز للويكند (${toArabicDigits(titles.filter((t) => t.type === "limited_series").length)})
           </button>
         </div>
 
         <div class="chip-scroll" role="group" aria-label="المزاج السينمائي">
           ${[
-            ["all", "✨ كل الأجواء"],
-            ["espionage", "🕵️ مخابرات وجاسوسية"],
-            ["mystery", "🔑 غموض وتويستات"],
-            ["comedy", "☕ كوميديا ذكية"],
-            ["drama", "🏮 دراما إنسانية وعربي"],
+            ["all", "كل الأجواء"],
+            ["espionage", "مخابرات وجاسوسية"],
+            ["mystery", "غموض وتشويق"],
+            ["comedy", "كوميديا ذكية"],
+            ["drama", "دراما إنسانية"],
           ]
             .map(
               ([val, label]) =>
@@ -84,59 +191,78 @@ export function renderTonightView(container, titles) {
         </div>
       </div>
 
-      <article class="spotlight-card" aria-label="الترشيح المقترح لليلة">
-        <div class="spotlight-art">
-          <img src="./${escapeHtml(pick.artwork)}" alt="" loading="lazy" />
-          <span class="spotlight-imdb">★ ${formatScoreAr(pick.imdb_rating)} <bdi dir="ltr">IMDb</bdi></span>
-        </div>
+      <article class="spotlight-v2" style="${paletteStyleAttr(pick)}" aria-label="الترشيح المقترح لليلة">
+        <a href="#/title/${encodeURIComponent(pick.slug)}" class="spotlight-poster-link tilt-card">
+          <div class="poster-frame">
+            <img
+              src="${escapeHtml(resolvePosterUrl(pick, "w342"))}"
+              alt="${escapeHtml(pick.title_ar)}"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="poster-score">${icon("star", "ico-xs")} ${formatScoreAr(pick.imdb_rating)}</span>
+            <div class="tilt-glint" aria-hidden="true"></div>
+          </div>
+        </a>
         <div class="spotlight-body">
           <div class="badge-row">
             <span class="badge badge-burgundy">${formatTypeBadgeAr(pick)}</span>
-            <span class="badge badge-gold">${escapeHtml(pick.school)}</span>
-            <span class="badge badge-shield">🛡️ بدون حرق</span>
+            <span class="badge badge-muted">${escapeHtml(pick.school)}</span>
+            ${pick.is_sahra_pick ? `<span class="badge badge-gold">اختيار سهرة</span>` : ""}
           </div>
           <h3 class="spotlight-title-ar">${escapeHtml(pick.title_ar)}</h3>
           <div class="spotlight-title-en">${bdi(pick.title_en)} · ${toArabicDigits(pick.year)} · ${formatDurationAr(pick)}</div>
           <p class="spotlight-pitch">${escapeHtml(pick.why_worth_your_night)}</p>
-          <div class="verdict-box">💡 ${escapeHtml(pick.watch_context.tonight_verdict_ar)}</div>
+          <div class="verdict-box">${escapeHtml(pick.watch_context?.tonight_verdict_ar || "")}</div>
           <div class="spotlight-actions">
-            <a href="#/title/${encodeURIComponent(pick.slug)}" class="btn btn-primary">افتح تفاصيل العمل</a>
-            <button type="button" class="btn btn-secondary" id="btn-shuffle-pick">🎲 اقترحلي غيره</button>
+            <a href="#/title/${encodeURIComponent(pick.slug)}" class="btn btn-primary">افتح السهرة</a>
+            <button type="button" class="btn btn-secondary" id="btn-shuffle-pick">
+              ${icon("shuffle", "ico-sm")} اقترحلي غيره
+            </button>
             <button type="button" class="btn btn-ghost" id="btn-quick-interest" data-slug="${escapeHtml(pick.slug)}">
-              ${pickEntry.status === "interested" ? "✓ في قائمة يشدّني" : "🎬 يشدّني للسهرة"}
+              ${pickEntry.status === "interested" ? `${icon("check", "ico-sm")} في يشدّني` : "يشدّني للسهرة"}
             </button>
           </div>
         </div>
       </article>
     </section>
 
+    <div class="film-strip-divider" aria-hidden="true"></div>
+
+    <!-- Top 10 Sahra Picks Real Poster Carousel -->
     <section class="section-block" aria-labelledby="gems-heading">
       <div class="section-head">
         <div>
-          <h2 id="gems-heading" class="section-title">معرض أقوى الجواهر</h2>
-          <p class="section-sub">أعمال عالمية وعربية ثقيلة غالباً عدّت على الكل — اسحب يمين وشمال.</p>
+          <h2 id="gems-heading" class="section-title">اختيارات سهرة الذهبية</h2>
+          <p class="section-sub">أقوى ١٠ أعمال في المكتبة — اسحب يمين وشمال.</p>
         </div>
         <a href="#/library" class="btn btn-ghost">المكتبة كلها ←</a>
       </div>
 
-      <div class="gems-carousel" role="list">
-        ${topGems
+      <div class="poster-strip" role="list">
+        ${sahraPicks
           .map(
             (g) => `
-          <a href="#/title/${encodeURIComponent(g.slug)}" class="gem-slide" role="listitem">
-            <div class="gem-slide-art">
-              <img src="./${escapeHtml(g.artwork)}" alt="" loading="lazy" />
-              <span class="spotlight-imdb">★ ${formatScoreAr(g.imdb_rating)}</span>
-              <span class="card-type-pill">${g.type === "limited_series" ? `${toArabicDigits(g.episodes)} حلقات` : "فيلم"}</span>
+          <a
+            href="#/title/${encodeURIComponent(g.slug)}"
+            class="poster-tile tilt-card"
+            style="${paletteStyleAttr(g)}"
+            role="listitem"
+          >
+            <div class="poster-frame">
+              <img
+                src="${escapeHtml(resolvePosterUrl(g, "w342"))}"
+                alt="${escapeHtml(g.title_ar)}"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="poster-score">${icon("star", "ico-xs")} ${formatScoreAr(g.imdb_rating)}</span>
+              <span class="poster-corner-pill is-pick">اختيار سهرة</span>
+              <div class="tilt-glint" aria-hidden="true"></div>
             </div>
-            <div class="gem-slide-body">
-              <div class="badge-row">
-                <span class="badge badge-gold">${escapeHtml(g.school)}</span>
-                <span class="badge badge-muted">${moodLabelAr(g.mood)}</span>
-              </div>
-              <h3 class="gem-slide-title">${escapeHtml(g.title_ar)}</h3>
-              <div class="gem-slide-en">${bdi(g.title_en)}</div>
-              <div class="gem-slide-meta">${toArabicDigits(g.year)} · ${escapeHtml(g.awards_badge)}</div>
+            <div class="poster-caption">
+              <div class="poster-title">${escapeHtml(g.title_ar)}</div>
+              <div class="poster-meta">${toArabicDigits(g.year)} · ${escapeHtml(g.school)}</div>
             </div>
           </a>
         `
@@ -145,31 +271,52 @@ export function renderTonightView(container, titles) {
       </div>
     </section>
 
-    <section class="section-block" aria-labelledby="challenge-cta-heading">
-      <div class="challenge-cta-card">
-        <div class="challenge-cta-art">
-          <img src="./assets/art/challenge.webp" alt="كأس وتذاكر تحدّي دودة الأفلام والمسلسلات" loading="lazy" />
+    <div class="film-strip-divider" aria-hidden="true"></div>
+
+    <!-- Social Feature Cards: 3-Second Swipe + Challenge & Taste Twin -->
+    <section class="section-block" aria-label="أدوات سهرة التفاعلية">
+      <div class="feature-duo-grid">
+        <div class="panel feature-cta-card">
+          <div class="badge-row" style="margin-bottom:6px;">
+            <span class="badge badge-gold">${icon("swipe", "ico-xs")} سهرة في ٣ ثوانٍ</span>
+          </div>
+          <h2 class="section-title">مش قادر تقرر؟ اسحب البطاقات!</h2>
+          <p class="section-sub" style="margin-bottom:14px;">
+            ١٠ بوسترات بالحجم الكامل: يمين «يشدّني»، شمال «مش جوّي»، فوق «شفته» — أو ابعت رابط «وضع الشلة» عشان تتفقوا على فيلم الليلة!
+          </p>
+          <a href="#/swipe" class="btn btn-primary">ابدأ السحب السريع</a>
         </div>
-        <div class="challenge-cta-content">
-          <span class="badge badge-gold" style="width: fit-content;">🏆 تحدّي دودة الأفلام والمسلسلات</span>
-          <h2 id="challenge-cta-heading">شفته ولا لسه؟ اختبر نفسك وصحابك!</h2>
-          <p>قيّم اللي شفته من القائمة بتقييم دقيق من ١٠ بكسور عشرية، رشّح أعمال مش في القائمة، وابعت النتيجة في رسالة واتساب جاهزة بضغطة واحدة.
-            ${seenCount > 0 ? `سجلت حتى الآن ${toArabicDigits(seenCount)} من ${toArabicDigits(titles.length)}.` : ""}
+
+        <div class="panel feature-cta-card">
+          <div class="badge-row" style="margin-bottom:6px;">
+            <span class="badge badge-burgundy">${icon("radar", "ico-xs")} توأم الذوق + التحدّي</span>
+          </div>
+          <h2 class="section-title">اختبر شلّتك وقارن ذوقكم</h2>
+          <p class="section-sub" style="margin-bottom:14px;">
+            قيّم اللي شفته بكسور عشرية، صمّم بطاقة ستوري بالبوسترات، وشارك رابط «توأم الذوق» مع رادار ٦ أذرع!
+            ${seenCount > 0 ? ` (سجّلت ${toArabicDigits(seenCount)} من ${toArabicDigits(titles.length)})` : ""}
           </p>
           <div class="spotlight-actions">
-            <a href="#/challenge" class="btn btn-burgundy">ابدأ التحدّي الآن 🏆</a>
-            <a href="#/library" class="btn btn-secondary">تصفح الـ ${toArabicDigits(titles.length)} عمل</a>
+            <a href="#/challenge" class="btn btn-burgundy">افتح التحدّي</a>
+            <a href="#/compare" class="btn btn-secondary">توأم الذوق</a>
           </div>
         </div>
       </div>
     </section>
   `;
 
+  attachPointerTilt(container);
+
+  container.querySelector("#btn-next-hero")?.addEventListener("click", () => {
+    heroIndex = (heroIndex + 1) % Math.max(1, heroPool.length);
+    renderTonightView(container, titles, { meta, isFreshUpdate: false });
+  });
+
   container.querySelectorAll("[data-pick-format]").forEach((btn) => {
     btn.addEventListener("click", () => {
       pickerState.format = btn.dataset.pickFormat;
       pickerState.index = 0;
-      renderTonightView(container, titles);
+      renderTonightView(container, titles, { meta, isFreshUpdate: false });
     });
   });
 
@@ -177,24 +324,19 @@ export function renderTonightView(container, titles) {
     btn.addEventListener("click", () => {
       pickerState.mood = btn.dataset.pickMood;
       pickerState.index = 0;
-      renderTonightView(container, titles);
+      renderTonightView(container, titles, { meta, isFreshUpdate: false });
     });
   });
 
-  const shuffleBtn = container.querySelector("#btn-shuffle-pick");
-  if (shuffleBtn) {
-    shuffleBtn.addEventListener("click", () => {
-      pickerState.index = (pickerState.index + 1) % Math.max(1, candidates.length);
-      renderTonightView(container, titles);
-    });
-  }
+  container.querySelector("#btn-shuffle-pick")?.addEventListener("click", () => {
+    pickerState.index = (pickerState.index + 1) % Math.max(1, candidates.length);
+    renderTonightView(container, titles, { meta, isFreshUpdate: false });
+  });
 
-  const quickBtn = container.querySelector("#btn-quick-interest");
-  if (quickBtn) {
-    quickBtn.addEventListener("click", () => {
-      updateTitleEntry(quickBtn.dataset.slug, { status: "interested" });
-      showToast("تمت الإضافة لقائمة «يشدّني للسهرة» 🎬");
-      renderTonightView(container, titles);
-    });
-  }
+  container.querySelector("#btn-quick-interest")?.addEventListener("click", (e) => {
+    const slug = e.currentTarget.dataset.slug;
+    updateTitleEntry(slug, { status: "interested" });
+    showToast("تمت الإضافة لقائمة «يشدّني للسهرة»");
+    renderTonightView(container, titles, { meta, isFreshUpdate: false });
+  });
 }

@@ -23,7 +23,7 @@
   "artwork": "assets/art/drama.webp",
   "imdb_rating": 8.5,
   "awards_badge": "أفضل دراما آسيوية — تقييم ٨.٥",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "من أرقّ وأذكى المسلسلات القصيرة اللي ممكن تلمس قلبك من غير أي ميلودراما رخيصة! شاب عبقري على طيف التوحّد وعمّه الملاكم السابق المتمرد بيشتغلوا في مهنة نادرة: ترتيب متعلقات الناس بعد رحيلهم، واكتشاف القصص والرسائل اللي أصحابها ملحقوش يقولوها. كل حلقة فيها لغز إنساني صغير بيتحل بحنية وذكاء، ومعاهم خط عائلي دافي يخليك تضحك وتدمّع في نفس المشهد.",
@@ -50,5 +50,29 @@
     "لو حد دخل أوضتك بعد عمر طويل وجمع أهم ٥ حاجات في صندوق أصفر، إيه اللي هيعرفه عنك؟",
     "أكتر قصة حلقة لمست قلبك ومقدرتش تنساها كانت إيه؟",
     "إزاي العلاقة بين الشاب وعمّه اتطورت بشكل واقعي من غير ما تحس إنها مصطنعة؟"
-  ]
+  ],
+  "imdb_id": "tt11052470",
+  "imdb_votes": 13736,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 96571,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/move-to-heaven.webp",
+  "backdrop": "assets/backdrops/move-to-heaven.webp",
+  "palette": {
+    "dominant": "#725e4e",
+    "vibrant": "#a17753",
+    "muted": "#5b5752"
+  },
+  "trailer_youtube": "A-er_AJioOA",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "Netflix"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

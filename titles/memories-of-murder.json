@@ -23,7 +23,7 @@
   "artwork": "assets/art/mystery.webp",
   "imdb_rating": 8.1,
   "awards_badge": "تحفة بونج جون هو (مخرج Parasite)",
-  "rarity_tier": "خيار التحدّي",
+  "rarity_tier": "اختيار سهرة",
   "challenge_tier": "anchor",
   "spoiler_free_shield": true,
   "why_worth_your_night": "قبل Parasite بسنين، بونج جون هو عمل الفيلم اللي كتير من النقاد شايفينه أعظم فيلم جريمة في القرن الـ ٢١! سنة ١٩٨٦ في بلدة كورية ريفية، محقق محلي فوضوي ودمه خفيف ومحقق تاني جاي من سيول بالورقة والقلم بيطاردوا أول قاتل متسلسل في تاريخ كوريا في ليالي المطر. الفيلم بيخلّيك تضحك من عبث الشرطة في دقيقة، وبعدها بدقيقة يخليك تحبس أنفاسك من الرعب والترقّب.",
@@ -31,7 +31,7 @@
   "if_you_liked": [
     {
       "title": "Parasite",
-      "note": "نفس المخرج بونج جون هو بنفس البراعة في المزج بين الضحك والصدمة"
+      "note": "نفس المخرج بونج جون هو بنفس البراعة في المزج بين الكوميديا السوداء والتوتر"
     },
     {
       "title": "The Girl with the Dragon Tattoo",
@@ -43,14 +43,35 @@
     "with_whom_ar": "لوحدك أو مع صاحب بيحب أفلام التحقيقات التقيلة والسينما الكورية",
     "tonight_verdict_ar": "تقييم ٨.١ وواحد من أعمدة السينما الكورية — هتندم إنك ما شفتوش من بدري!"
   },
-  "where_to_watch": [
-    "MUBI",
-    "Apple TV (تأجير/شراء)",
-    "Amazon Prime Video"
-  ],
+  "where_to_watch": [],
   "discussion_questions": [
     "إزاي بونج جون هو نجح يضحّكنا على المحققين في الأول وبعدها يخلينا نحترمهم ونتعاطف معاهم؟",
     "الفرق بين المحقق اللي بيعتمد على «الحدس» واللي بيعتمد على «الأدلة» — مين اتغيّر أكتر في الآخر؟",
     "نظرة آخر لقطة في الفيلم: حسّيت إنها موجهة لمين بالظبط؟"
-  ]
+  ],
+  "imdb_id": "tt0353969",
+  "imdb_votes": 281473,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 11423,
+  "tmdb_kind": "movie",
+  "poster": "assets/posters/memories-of-murder.webp",
+  "backdrop": "assets/backdrops/memories-of-murder.webp",
+  "palette": {
+    "dominant": "#304843",
+    "vibrant": "#488c75",
+    "muted": "#545b5a"
+  },
+  "trailer_youtube": "0n_HQwQU8ls",
+  "is_sahra_pick": true,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV (تأجير/شراء)"
+    ],
+    "checked": "2026-12-31",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع أسبوعياً عبر JustWatch/TMDB"
+  }
 }

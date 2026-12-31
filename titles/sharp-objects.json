@@ -23,7 +23,7 @@
   "artwork": "assets/art/mystery.webp",
   "imdb_rating": 8.0,
   "awards_badge": "جولدن جلوب + ٨ ترشيحات إيمي",
-  "rarity_tier": "خيار التحدّي",
+  "rarity_tier": "",
   "challenge_tier": "anchor",
   "spoiler_free_shield": true,
   "why_worth_your_night": "من نفس مؤلفة Gone Girl! صحفية بترجع لبلدتها الصغيرة الخانقة عشان تغطي قضية اختفاء وجريمة غامضة، فتلاقي نفسها في مواجهة مباشرة مع أسرار عيلتها وماضيها اللي كانت بتهرب منه. إيمي آدامز وباتريشيا كلاركسون عاملين مباراة تمثيل تقشعر البدن، والمونتاج والصوت بيخلّوك تحس بكل كلمة مش متقالة.",
@@ -31,11 +31,11 @@
   "if_you_liked": [
     {
       "title": "Gone Girl",
-      "note": "نفس المؤلفة جيليان فلين بنفس الذكاء النفسي الحاد والمفاجآت"
+      "note": "نفس المؤلفة جيليان فلين بنفس الحدة النفسية والكتابة الماكرة"
     },
     {
       "title": "Behind Her Eyes",
-      "note": "نفس اللعب النفسي على العقل والأسرار العائلية الثقيلة"
+      "note": "نفس الأجواء النفسية الثقيلة والأسرار العائلية المعقدة"
     }
   ],
   "watch_context": {
@@ -44,13 +44,35 @@
     "tonight_verdict_ar": "لو بتحب الغموض النفسي التقيل اللي بيشتغل على أعصابك بهدوء، ابدأه الليلة."
   },
   "where_to_watch": [
-    "OSN+",
-    "HBO Max",
-    "Apple TV (شراء)"
+    "OSN+"
   ],
   "discussion_questions": [
     "إيه أكتر تفصيلة صغيرة في المونتاج أو الديكور حسّيت إنها كانت بتلمّح لسر كبير؟",
     "ليه المجتمعات الصغيرة المقفولة بتطلع دايماً أكتر قصص الغموض رعباً وإقناعاً؟",
     "أداء مين خطف الكاميرا بالنسبة لك أكتر: إيمي آدامز ولا باتريشيا كلاركسون؟"
-  ]
+  ],
+  "imdb_id": "tt2649356",
+  "imdb_votes": 144480,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 70453,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/sharp-objects.webp",
+  "backdrop": "assets/backdrops/sharp-objects.webp",
+  "palette": {
+    "dominant": "#225d35",
+    "vibrant": "#348c51",
+    "muted": "#3b5b46"
+  },
+  "trailer_youtube": "0wMUzmaM6X8",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "OSN+"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

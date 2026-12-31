@@ -23,7 +23,7 @@
   "artwork": "assets/art/espionage.webp",
   "imdb_rating": 7.8,
   "awards_badge": "١٠٠٪ على روتن توميتوز + جائزة بافتا",
-  "rarity_tier": "جوهرة نادرة",
+  "rarity_tier": "",
   "challenge_tier": "gem",
   "spoiler_free_shield": true,
   "why_worth_your_night": "جوهرة نادرة حرفياً لو سألت عنها ٩٠٪ من دودة المسلسلات هتلاقيهم فاتتهم! محقق ياباني من طوكيو بيسافر لندن سراً يدوّر على أخوه المختفي قبل ما تتفجر حرب عصابات ياكوزا. المزيج بين طوكيو ولندن، بين الجريمة الأنيقة والدراما العائلية ولمسات كوميديا سوداء بريطانية، مع إخراج سينمائي مجنون في جرأته، بيخليه تجربة ملهاش شبيه.",
@@ -44,12 +44,35 @@
     "tonight_verdict_ar": "تحفة فنية مخفية على نتفليكس — أول حلقة هتخليك تستغرب إزاي محدش اتكلم عنها أكتر!"
   },
   "where_to_watch": [
-    "Netflix",
-    "BBC iPlayer"
+    "Netflix"
   ],
   "discussion_questions": [
     "التنقّل بين طوكيو ولندن خدم القصة إزاي من ناحية الإحساس بالغربة والانتماء؟",
     "أكتر شخصية غير متوقعة سرقت قلبك في المسلسل كانت مين؟",
     "إيه رأيك في الجرأة البصرية والمشاهد الفنية الخارجة عن المألوف في الحلقات الأخيرة؟"
-  ]
+  ],
+  "imdb_id": "tt8001106",
+  "imdb_votes": 19931,
+  "imdb_checked": "2026-12-31",
+  "tmdb_id": 94659,
+  "tmdb_kind": "tv",
+  "poster": "assets/posters/giri-haji.webp",
+  "backdrop": "assets/backdrops/giri-haji.webp",
+  "palette": {
+    "dominant": "#6d3e38",
+    "vibrant": "#8c4f48",
+    "muted": "#5b4441"
+  },
+  "trailer_youtube": "L4CZM2HdVJc",
+  "is_sahra_pick": false,
+  "added": "2026-10-01",
+  "is_new": false,
+  "providers_eg": {
+    "flatrate": [
+      "Netflix"
+    ],
+    "rent": [],
+    "checked": "2026-12-31",
+    "verified_eg": true
+  }
 }

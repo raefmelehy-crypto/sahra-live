@@ -1,16 +1,19 @@
 /**
- * Sahra (سهرة) — Screen 2: المكتبة (30+ titles with Arabic/English search & rich filters)
+ * Sahra (سهرة) v2.0 — Screen 2: المكتبة (Poster-First 3-Column Grid + Bottom-Sheet Filter Drawer)
+ * P0 #7: On mobile, top shows ONLY Search + «فلترة» button so the 3-column 2:3 poster grid is immediately above the fold!
  */
 
-import { filterCatalog } from "../catalog.js";
+import { filterCatalog, isAvailableInEgypt } from "../catalog.js";
+import {
+  attachPointerTilt,
+  paletteStyleAttr,
+  resolvePosterUrl,
+} from "../effects.js";
+import { icon } from "../icons.js";
 import { loadState } from "../storage.js";
 import {
-  bdi,
   escapeHtml,
-  formatDurationAr,
   formatScoreAr,
-  formatTypeBadgeAr,
-  moodLabelAr,
   toArabicDigits,
 } from "../utils.js";
 
@@ -21,6 +24,7 @@ const libraryFilters = {
   school: "all",
   duration: "all",
   status: "all",
+  availableEg: false,
 };
 
 const SCHOOLS = [
@@ -37,160 +41,234 @@ const SCHOOLS = [
   "إيراني",
 ];
 
-function statusLabel(entry) {
-  if (!entry || !entry.status) return "";
-  if (entry.status === "seen") {
-    return `<span class="badge badge-gold">✓ شفته · ${formatScoreAr(entry.rating ?? 7.5)}</span>`;
-  }
-  if (entry.status === "interested") {
-    return `<span class="badge badge-shield">🎬 يشدّني</span>`;
-  }
-  if (entry.status === "skip") {
-    return `<span class="badge badge-muted">⏭ مش جوّي</span>`;
-  }
-  return "";
+let sheetOpen = false;
+
+function countActiveFilters() {
+  let n = 0;
+  if (libraryFilters.type !== "all") n++;
+  if (libraryFilters.mood !== "all") n++;
+  if (libraryFilters.school !== "all") n++;
+  if (libraryFilters.duration !== "all") n++;
+  if (libraryFilters.status !== "all") n++;
+  if (libraryFilters.availableEg) n++;
+  return n;
 }
 
 export function renderLibraryView(container, titles) {
   const state = loadState();
   const filtered = filterCatalog(titles, libraryFilters, state.entries);
-
-  const seriesCount = titles.filter((t) => t.type === "limited_series").length;
-  const moviesCount = titles.filter((t) => t.type === "movie").length;
+  const activeCount = countActiveFilters();
+  const egCount = titles.filter((t) => isAvailableInEgypt(t)).length;
 
   container.innerHTML = `
-    <section class="section-block">
-      <h1 class="page-title">مكتبة سهرة</h1>
-      <p class="section-sub">
-        ${toArabicDigits(titles.length)} عملاً منتقى (${toArabicDigits(seriesCount)} ميني سيريز قصيرة + ${toArabicDigits(moviesCount)} فيلماً) · كلها بدرع «بدون حرق النهاية».
-      </p>
-    </section>
-
-    <section class="section-block panel" aria-label="البحث والفلاتر">
-      <div class="search-bar">
-        <label for="library-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">ابحث بالعربي أو الإنجليزي</label>
-        <input
-          id="library-search"
-          type="search"
-          class="input-field"
-          placeholder="ابحث بالعربي أو الإنجليزي (اسم العمل، المخرج، البلد، النوع)..."
-          value="${escapeHtml(libraryFilters.query)}"
-          autocomplete="off"
-        />
-        ${
-          libraryFilters.query ||
-          libraryFilters.type !== "all" ||
-          libraryFilters.mood !== "all" ||
-          libraryFilters.school !== "all" ||
-          libraryFilters.duration !== "all" ||
-          libraryFilters.status !== "all"
-            ? `<button type="button" class="btn btn-secondary" id="btn-reset-filters">مسح</button>`
-            : ""
-        }
-      </div>
-
-      <div class="chip-scroll" role="group" aria-label="تصفية حسب النوع">
-        <button type="button" class="chip ${libraryFilters.type === "all" ? "is-active" : ""}" data-filter-type="all">الكل (${toArabicDigits(titles.length)})</button>
-        <button type="button" class="chip ${libraryFilters.type === "limited_series" ? "is-active" : ""}" data-filter-type="limited_series">📺 مسلسلات قصيرة (${toArabicDigits(seriesCount)})</button>
-        <button type="button" class="chip ${libraryFilters.type === "movie" ? "is-active" : ""}" data-filter-type="movie">🎬 أفلام (${toArabicDigits(moviesCount)})</button>
-      </div>
-
-      <div class="chip-scroll" style="margin-top:6px;" role="group" aria-label="تصفية حسب المزاج">
-        ${[
-          ["all", "كل التصنيفات"],
-          ["espionage", "🕵️ مخابرات وجاسوسية"],
-          ["mystery", "🔑 غموض وتويستات"],
-          ["comedy", "☕ كوميديا ذكية"],
-          ["drama", "🏮 دراما إنسانية"],
-        ]
-          .map(
-            ([val, label]) =>
-              `<button type="button" class="chip ${libraryFilters.mood === val ? "is-active" : ""}" data-filter-mood="${val}">${label}</button>`
-          )
-          .join("")}
-      </div>
-
-      <div class="filter-grid">
-        <div>
-          <label for="filter-school" class="label-text">المدرسة السينمائية / البلد</label>
-          <select id="filter-school" class="select-field">
-            ${SCHOOLS.map(
-              (sc) =>
-                `<option value="${escapeHtml(sc)}" ${libraryFilters.school === sc ? "selected" : ""}>${sc === "all" ? "كل المدارس والبلاد" : escapeHtml(sc)}</option>`
-            ).join("")}
-          </select>
+    <!-- Ultra-compact Search + Filter Button bar so 3-column poster grid starts above the fold! -->
+    <section class="library-topbar" aria-label="البحث والفلترة">
+      <div class="library-search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon-slot">${icon("search", "ico-sm")}</span>
+          <label for="library-search" class="sr-only">ابحث بالعربي أو الإنجليزي</label>
+          <input
+            id="library-search"
+            type="search"
+            class="input-field has-icon"
+            placeholder="ابحث باسم العمل، المخرج، البلد..."
+            value="${escapeHtml(libraryFilters.query)}"
+            autocomplete="off"
+          />
         </div>
+        <button
+          type="button"
+          class="btn ${activeCount > 0 ? "btn-primary" : "btn-secondary"} filter-trigger-btn"
+          id="btn-open-filters"
+          aria-expanded="${sheetOpen}"
+          aria-controls="filter-sheet"
+        >
+          ${icon("filter", "ico-sm")}
+          <span>فلترة</span>
+          ${activeCount > 0 ? `<span class="filter-count-dot">${toArabicDigits(activeCount)}</span>` : ""}
+        </button>
+      </div>
 
-        <div>
-          <label for="filter-duration" class="label-text">المدة</label>
-          <select id="filter-duration" class="select-field">
-            <option value="all" ${libraryFilters.duration === "all" ? "selected" : ""}>كل المدد</option>
-            <option value="short" ${libraryFilters.duration === "short" ? "selected" : ""}>سهرة سريعة (حتى ساعتين وربع)</option>
-            <option value="medium" ${libraryFilters.duration === "medium" ? "selected" : ""}>متوسط (٢.٥ – ٦ ساعات)</option>
-            <option value="weekend" ${libraryFilters.duration === "weekend" ? "selected" : ""}>ميني سيريز لويكند (٦+ ساعات)</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="filter-status" class="label-text">حالة المشاهدة</label>
-          <select id="filter-status" class="select-field">
-            <option value="all" ${libraryFilters.status === "all" ? "selected" : ""}>كل الحالات</option>
-            <option value="unseen" ${libraryFilters.status === "unseen" ? "selected" : ""}>لسه ما شفتوش</option>
-            <option value="seen" ${libraryFilters.status === "seen" ? "selected" : ""}>شفته قبل كده</option>
-            <option value="interested" ${libraryFilters.status === "interested" ? "selected" : ""}>يشدّني للسهرة</option>
-            <option value="skip" ${libraryFilters.status === "skip" ? "selected" : ""}>مش جوّي</option>
-          </select>
+      <div class="library-status-row">
+        <span class="library-count-text">
+          <strong>${toArabicDigits(filtered.length)}</strong> من ${toArabicDigits(titles.length)} عمل · بدون حرق
+        </span>
+        <div class="library-quick-pills">
+          <button
+            type="button"
+            class="mini-pill ${libraryFilters.availableEg ? "is-active" : ""}"
+            id="btn-quick-eg"
+          >
+            متاح الآن في مصر (${toArabicDigits(egCount)})
+          </button>
+          ${
+            activeCount > 0 || libraryFilters.query
+              ? `<button type="button" class="mini-pill is-reset" id="btn-reset-filters">مسح</button>`
+              : ""
+          }
         </div>
       </div>
     </section>
 
-    <section class="section-block" aria-live="polite">
-      <div class="section-head">
-        <p class="section-sub">النتائج الظاهرة: <strong>${toArabicDigits(filtered.length)}</strong> من ${toArabicDigits(titles.length)}</p>
-      </div>
-
+    <!-- Poster-First 3-Column 2:3 Grid -->
+    <section class="section-block" aria-live="polite" style="margin-bottom:12px;">
       ${
         filtered.length === 0
           ? `<div class="empty-state">
               <p>مفيش أعمال مطابقة للفلاتر الحالية.</p>
               <button type="button" class="btn btn-primary" id="btn-empty-reset">اعرض المكتبة كلها</button>
             </div>`
-          : `<div class="titles-grid">
+          : `<div class="poster-grid" role="list">
               ${filtered
-                .map((item) => {
+                .map((item, idx) => {
                   const entry = state.entries[item.slug];
+                  const userBadge =
+                    entry?.status === "seen"
+                      ? `<span class="poster-user-dot is-seen" title="شفته">✓ ${formatScoreAr(entry.rating ?? 7.5)}</span>`
+                      : entry?.status === "interested"
+                        ? `<span class="poster-user-dot is-interested" title="يشدّني">يشدّني</span>`
+                        : "";
+
+                  // Single clear badge rule: «اختيار سهرة» for top 10, OR «جديد» for fresh, OR unverified AI badge
+                  const cornerBadge = item.is_unverified_ai
+                    ? `<span class="poster-corner-pill is-ai">مُولّدة</span>`
+                    : item.is_sahra_pick
+                      ? `<span class="poster-corner-pill is-pick">اختيار سهرة</span>`
+                      : item.is_new
+                        ? `<span class="poster-corner-pill is-new">جديد</span>`
+                        : "";
+
                   return `
-                    <article class="title-card">
-                      <a href="#/title/${encodeURIComponent(item.slug)}" class="title-card-art" aria-label="${escapeHtml(item.title_ar)}">
-                        <img src="./${escapeHtml(item.artwork)}" alt="" loading="lazy" />
-                        <span class="spotlight-imdb">★ ${formatScoreAr(item.imdb_rating)}</span>
-                        <span class="card-type-pill">${formatTypeBadgeAr(item)}</span>
-                      </a>
-                      <div class="title-card-body">
-                        <div class="badge-row">
-                          <span class="badge badge-gold">${escapeHtml(item.school)}</span>
-                          <span class="badge badge-muted">${moodLabelAr(item.mood)}</span>
-                          <span class="badge badge-shield">🛡️ بدون حرق</span>
-                        </div>
-                        <h2 class="title-card-h">
-                          <a href="#/title/${encodeURIComponent(item.slug)}">${escapeHtml(item.title_ar)}</a>
-                        </h2>
-                        <div class="title-card-sub">${bdi(item.title_en)} · ${toArabicDigits(item.year)}</div>
-                        <div class="title-card-meta">${formatDurationAr(item)} · ${escapeHtml(item.country_ar)}</div>
-                        <p class="title-card-excerpt">${escapeHtml(item.why_worth_your_night)}</p>
-                        <div class="title-card-footer">
-                          <div>${statusLabel(entry) || `<span class="badge badge-muted">${escapeHtml(item.rarity_tier)}</span>`}</div>
-                          <a href="#/title/${encodeURIComponent(item.slug)}" class="btn btn-secondary">التفاصيل</a>
+                    <a
+                      href="#/title/${encodeURIComponent(item.slug)}"
+                      class="poster-card tilt-card"
+                      style="${paletteStyleAttr(item)}"
+                      role="listitem"
+                      aria-label="${escapeHtml(item.title_ar)} (${escapeHtml(item.title_en)})"
+                    >
+                      <div class="poster-frame" data-vt-slug="${escapeHtml(item.slug)}">
+                        <img
+                          src="${escapeHtml(resolvePosterUrl(item, "w342"))}"
+                          alt="${escapeHtml(item.title_ar)}"
+                          loading="${idx < 9 ? "eager" : "lazy"}"
+                          decoding="async"
+                        />
+                        ${item.imdb_rating ? `<span class="poster-score">${icon("star", "ico-xs")} ${formatScoreAr(item.imdb_rating)}</span>` : ""}
+                        ${cornerBadge}
+                        ${userBadge}
+                        <div class="tilt-glint" aria-hidden="true"></div>
+                      </div>
+                      <div class="poster-caption">
+                        <h2 class="poster-title">${escapeHtml(item.title_ar)}</h2>
+                        <div class="poster-meta">
+                          ${toArabicDigits(item.year)} · ${item.type === "limited_series" ? `${toArabicDigits(item.episodes)} ح` : "فيلم"}
                         </div>
                       </div>
-                    </article>
+                    </a>
                   `;
                 })
                 .join("")}
             </div>`
       }
     </section>
+
+    <!-- Bottom Sheet Filter Drawer -->
+    <div class="filter-sheet-backdrop ${sheetOpen ? "is-open" : ""}" id="filter-sheet-backdrop" ${sheetOpen ? "" : "hidden"}></div>
+    <aside
+      id="filter-sheet"
+      class="filter-sheet ${sheetOpen ? "is-open" : ""}"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="filter-sheet-title"
+      ${sheetOpen ? "" : "hidden"}
+    >
+      <div class="filter-sheet-handle" aria-hidden="true"></div>
+      <div class="filter-sheet-head">
+        <h2 id="filter-sheet-title" class="section-title" style="margin:0;">فلترة المكتبة</h2>
+        <button type="button" class="icon-btn" id="btn-close-sheet" aria-label="إغلاق الفلاتر">
+          ${icon("close", "ico-sm")}
+        </button>
+      </div>
+
+      <div class="filter-sheet-body">
+        <div class="filter-group">
+          <div class="label-text">النوع</div>
+          <div class="chip-wrap" role="group" aria-label="النوع">
+            <button type="button" class="chip ${libraryFilters.type === "all" ? "is-active" : ""}" data-filter-type="all">الكل</button>
+            <button type="button" class="chip ${libraryFilters.type === "limited_series" ? "is-active" : ""}" data-filter-type="limited_series">مسلسلات قصيرة</button>
+            <button type="button" class="chip ${libraryFilters.type === "movie" ? "is-active" : ""}" data-filter-type="movie">أفلام</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="label-text">المزاج السينمائي</div>
+          <div class="chip-wrap" role="group" aria-label="المزاج">
+            ${[
+              ["all", "الكل"],
+              ["espionage", "مخابرات وجاسوسية"],
+              ["mystery", "غموض وتشويق"],
+              ["comedy", "كوميديا ذكية"],
+              ["drama", "دراما إنسانية"],
+            ]
+              .map(
+                ([val, label]) =>
+                  `<button type="button" class="chip ${libraryFilters.mood === val ? "is-active" : ""}" data-filter-mood="${val}">${label}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="toggle-row" for="filter-available-eg">
+            <span>متاح الآن بالاشتراك في مصر (${toArabicDigits(egCount)})</span>
+            <input type="checkbox" id="filter-available-eg" ${libraryFilters.availableEg ? "checked" : ""} />
+          </label>
+        </div>
+
+        <div class="filter-grid">
+          <div>
+            <label for="filter-school" class="label-text">المدرسة / البلد</label>
+            <select id="filter-school" class="select-field">
+              ${SCHOOLS.map(
+                (sc) =>
+                  `<option value="${escapeHtml(sc)}" ${libraryFilters.school === sc ? "selected" : ""}>${sc === "all" ? "كل المدارس" : escapeHtml(sc)}</option>`
+              ).join("")}
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-duration" class="label-text">المدة</label>
+            <select id="filter-duration" class="select-field">
+              <option value="all" ${libraryFilters.duration === "all" ? "selected" : ""}>كل المدد</option>
+              <option value="short" ${libraryFilters.duration === "short" ? "selected" : ""}>حتى ساعتين وربع</option>
+              <option value="medium" ${libraryFilters.duration === "medium" ? "selected" : ""}>٢.٥ – ٦ ساعات</option>
+              <option value="weekend" ${libraryFilters.duration === "weekend" ? "selected" : ""}>ويكند (٦+ ساعات)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-status" class="label-text">حالة المشاهدة</label>
+            <select id="filter-status" class="select-field">
+              <option value="all" ${libraryFilters.status === "all" ? "selected" : ""}>كل الحالات</option>
+              <option value="unseen" ${libraryFilters.status === "unseen" ? "selected" : ""}>لسه ما شفتوش</option>
+              <option value="seen" ${libraryFilters.status === "seen" ? "selected" : ""}>شفته قبل كده</option>
+              <option value="interested" ${libraryFilters.status === "interested" ? "selected" : ""}>يشدّني للسهرة</option>
+              <option value="skip" ${libraryFilters.status === "skip" ? "selected" : ""}>مش جوّي</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-sheet-footer">
+        <button type="button" class="btn btn-primary" id="btn-apply-sheet" style="flex:1;">
+          اعرض ${toArabicDigits(filtered.length)} نتيجة
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-sheet-reset">مسح الكل</button>
+      </div>
+    </aside>
   `;
+
+  attachPointerTilt(container);
 
   const searchInput = container.querySelector("#library-search");
   if (searchInput) {
@@ -205,6 +283,26 @@ export function renderLibraryView(container, titles) {
       }
     });
   }
+
+  const toggleSheet = (open) => {
+    sheetOpen = open;
+    renderLibraryView(container, titles);
+  };
+
+  container.querySelector("#btn-open-filters")?.addEventListener("click", () => toggleSheet(true));
+  container.querySelector("#btn-close-sheet")?.addEventListener("click", () => toggleSheet(false));
+  container.querySelector("#btn-apply-sheet")?.addEventListener("click", () => toggleSheet(false));
+  container.querySelector("#filter-sheet-backdrop")?.addEventListener("click", () => toggleSheet(false));
+
+  container.querySelector("#btn-quick-eg")?.addEventListener("click", () => {
+    libraryFilters.availableEg = !libraryFilters.availableEg;
+    renderLibraryView(container, titles);
+  });
+
+  container.querySelector("#filter-available-eg")?.addEventListener("change", (e) => {
+    libraryFilters.availableEg = e.target.checked;
+    renderLibraryView(container, titles);
+  });
 
   container.querySelectorAll("[data-filter-type]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -221,13 +319,10 @@ export function renderLibraryView(container, titles) {
   });
 
   const bindSelect = (id, key) => {
-    const el = container.querySelector(`#${id}`);
-    if (el) {
-      el.addEventListener("change", () => {
-        libraryFilters[key] = el.value;
-        renderLibraryView(container, titles);
-      });
-    }
+    container.querySelector(`#${id}`)?.addEventListener("change", (e) => {
+      libraryFilters[key] = e.target.value;
+      renderLibraryView(container, titles);
+    });
   };
   bindSelect("filter-school", "school");
   bindSelect("filter-duration", "duration");
@@ -240,8 +335,11 @@ export function renderLibraryView(container, titles) {
     libraryFilters.school = "all";
     libraryFilters.duration = "all";
     libraryFilters.status = "all";
+    libraryFilters.availableEg = false;
+    sheetOpen = false;
     renderLibraryView(container, titles);
   };
   container.querySelector("#btn-reset-filters")?.addEventListener("click", resetAction);
   container.querySelector("#btn-empty-reset")?.addEventListener("click", resetAction);
+  container.querySelector("#btn-sheet-reset")?.addEventListener("click", resetAction);
 }

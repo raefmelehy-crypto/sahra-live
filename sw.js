@@ -1,6 +1,9 @@
-/* Sahra (سهرة) — Offline-First PWA Service Worker */
+/* Sahra (سهرة) v2.0 — Offline-First PWA Service Worker
+ * - Stale-while-revalidate for data/catalog.json & data/ratings-index.json
+ * - Precaches core app shell, all 34 real posters, and cinema icons for instant offline cold boot
+ */
 
-const CACHE_NAME = "sahra-pwa-v1";
+const CACHE_NAME = "sahra-pwa-v2";
 
 const CORE_ASSETS = [
   "./",
@@ -9,14 +12,23 @@ const CORE_ASSETS = [
   "./styles/app.css",
   "./js/app.js",
   "./js/catalog.js",
+  "./js/compare-codec.js",
+  "./js/effects.js",
   "./js/gemini.js",
+  "./js/icons.js",
   "./js/storage.js",
+  "./js/story-card.js",
   "./js/utils.js",
   "./js/views/tonight.js",
   "./js/views/library.js",
   "./js/views/detail.js",
   "./js/views/challenge.js",
+  "./js/views/compare.js",
+  "./js/views/swipe.js",
   "./js/views/myspace.js",
+  "./data/catalog.json",
+  "./data/ratings-index.json",
+  "./titles/index.json",
   "./assets/icons/favicon.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -29,37 +41,40 @@ const CORE_ASSETS = [
   "./assets/art/mystery.webp",
   "./assets/art/comedy.webp",
   "./assets/art/drama.webp",
-  "./titles/index.json",
-  "./titles/the-night-of.json",
-  "./titles/sharp-objects.json",
-  "./titles/black-bird.json",
-  "./titles/dopesick.json",
-  "./titles/the-honourable-woman.json",
-  "./titles/state-of-play.json",
-  "./titles/years-and-years.json",
-  "./titles/mr-bates-vs-the-post-office.json",
-  "./titles/say-nothing.json",
-  "./titles/the-innocent.json",
-  "./titles/giri-haji.json",
-  "./titles/the-heavy-water-war.json",
-  "./titles/the-trauma-code.json",
-  "./titles/move-to-heaven.json",
-  "./titles/every-week-has-a-friday.json",
-  "./titles/the-lives-of-others.json",
-  "./titles/incendies.json",
-  "./titles/anatomy-of-a-fall.json",
-  "./titles/memories-of-murder.json",
-  "./titles/the-secret-in-their-eyes.json",
-  "./titles/the-handmaiden.json",
-  "./titles/sicario.json",
-  "./titles/wild-tales.json",
-  "./titles/another-round.json",
-  "./titles/in-bruges.json",
-  "./titles/the-holdovers.json",
-  "./titles/monster-2023.json",
-  "./titles/a-separation.json",
-  "./titles/diamond-dust.json",
-  "./titles/the-insult.json",
+  "./assets/posters/the-night-of.webp",
+  "./assets/posters/sharp-objects.webp",
+  "./assets/posters/black-bird.webp",
+  "./assets/posters/dopesick.webp",
+  "./assets/posters/the-honourable-woman.webp",
+  "./assets/posters/state-of-play.webp",
+  "./assets/posters/years-and-years.webp",
+  "./assets/posters/mr-bates-vs-the-post-office.webp",
+  "./assets/posters/say-nothing.webp",
+  "./assets/posters/the-innocent.webp",
+  "./assets/posters/giri-haji.webp",
+  "./assets/posters/the-heavy-water-war.webp",
+  "./assets/posters/the-trauma-code.webp",
+  "./assets/posters/move-to-heaven.webp",
+  "./assets/posters/every-week-has-a-friday.webp",
+  "./assets/posters/american-primeval.webp",
+  "./assets/posters/death-by-lightning.webp",
+  "./assets/posters/the-lives-of-others.webp",
+  "./assets/posters/incendies.webp",
+  "./assets/posters/anatomy-of-a-fall.webp",
+  "./assets/posters/memories-of-murder.webp",
+  "./assets/posters/the-secret-in-their-eyes.webp",
+  "./assets/posters/the-handmaiden.webp",
+  "./assets/posters/sicario.webp",
+  "./assets/posters/wild-tales.webp",
+  "./assets/posters/another-round.webp",
+  "./assets/posters/in-bruges.webp",
+  "./assets/posters/the-holdovers.webp",
+  "./assets/posters/monster-2023.webp",
+  "./assets/posters/a-separation.webp",
+  "./assets/posters/diamond-dust.webp",
+  "./assets/posters/the-insult.webp",
+  "./assets/posters/sentimental-value.webp",
+  "./assets/posters/wild-horse-nine.webp",
 ];
 
 self.addEventListener("install", (event) => {
@@ -87,10 +102,15 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Never intercept Gemini API calls
-  if (url.hostname.includes("generativelanguage.googleapis.com")) return;
+  // Never intercept Gemini API or YouTube embeds
+  if (
+    url.hostname.includes("generativelanguage.googleapis.com") ||
+    url.hostname.includes("youtube")
+  ) {
+    return;
+  }
 
-  // Same-origin: cache-first with background refresh
+  // Same-origin: stale-while-revalidate (instant offline + seamless catalog.json updates)
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then((cached) => {
