@@ -3,7 +3,7 @@
  * - Precaches core app shell, all 34 real posters, and cinema icons for instant offline cold boot
  */
 
-const CACHE_NAME = "sahra-pwa-v2";
+const CACHE_NAME = "sahra-pwa-v3";
 
 const CORE_ASSETS = [
   "./",
@@ -37,6 +37,9 @@ const CORE_ASSETS = [
   "./assets/art/logo.webp",
   "./assets/art/hero-cinema.webp",
   "./assets/art/challenge.webp",
+  "./assets/art/popcorn-banner.webp",
+  "./assets/art/vip-card-bg.webp",
+  "./assets/art/og-popcorn-challenge.jpg",
   "./assets/art/espionage.webp",
   "./assets/art/mystery.webp",
   "./assets/art/comedy.webp",

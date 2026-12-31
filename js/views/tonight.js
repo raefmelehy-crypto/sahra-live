@@ -289,15 +289,15 @@ export function renderTonightView(container, titles, { meta = {}, isFreshUpdate 
 
         <div class="panel feature-cta-card">
           <div class="badge-row" style="margin-bottom:6px;">
-            <span class="badge badge-burgundy">${icon("radar", "ico-xs")} توأم الذوق + التحدّي</span>
+            <span class="badge badge-burgundy">${icon("trophy", "ico-xs")} تحدّي قعدة الفشار (٥ أعمال)</span>
           </div>
-          <h2 class="section-title">اختبر شلّتك وقارن ذوقكم</h2>
+          <h2 class="section-title">اختبر شلّتك في دقيقة وابعت كارت VIP</h2>
           <p class="section-sub" style="margin-bottom:14px;">
-            قيّم اللي شفته بكسور عشرية، صمّم بطاقة ستوري بالبوسترات، وشارك رابط «توأم الذوق» مع رادار ٦ أذرع!
+            ٥ جواهر بين أفلام وميني سيريز — قيّمهم، ارسم تذكرة قعدة الفشار بالبوسترات، وقارن ذوقك برادار ٦ أذرع!
             ${seenCount > 0 ? ` (سجّلت ${toArabicDigits(seenCount)} من ${toArabicDigits(titles.length)})` : ""}
           </p>
           <div class="spotlight-actions">
-            <a href="#/challenge" class="btn btn-burgundy">افتح التحدّي</a>
+            <a href="#/challenge" class="btn btn-burgundy">افتح قعدة الفشار</a>
             <a href="#/compare" class="btn btn-secondary">توأم الذوق</a>
           </div>
         </div>

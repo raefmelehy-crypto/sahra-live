@@ -79,12 +79,20 @@ export function parseHashRoute(hashStr = "") {
   };
 }
 
-export function buildChallengeUrl(baseHref, recipientName = "", focus = "all") {
+export const POPCORN_FIVE_SLUGS = [
+  "the-night-of",
+  "every-week-has-a-friday",
+  "the-lives-of-others",
+  "incendies",
+  "wild-tales",
+];
+
+export function buildChallengeUrl(baseHref, recipientName = "", focus = "five") {
   const base = baseHref.split("#")[0];
   const params = new URLSearchParams();
   const trimmed = String(recipientName || "").trim();
   if (trimmed) params.set("to", trimmed);
-  if (focus && focus !== "all") params.set("focus", focus);
+  if (focus && focus !== "five") params.set("focus", focus);
   const qs = params.toString();
   return `${base}#/challenge${qs ? `?${qs}` : ""}`;
 }
@@ -95,19 +103,21 @@ export function buildCompareUrl(baseHref, encodedToken) {
 }
 
 /**
- * Build structured Arabic WhatsApp summary of challenge results & decimal ratings.
+ * Build structured Arabic WhatsApp summary of Popcorn Night Challenge results & decimal ratings.
  * Enforces IMDb >= 7.0 gate on nominations & includes optional Taste Twin comparison link!
  */
 export function buildChallengeWhatsAppText({
   recipientName = "",
-  focus = "all",
+  focus = "five",
   titles = [],
   userEntries = {},
   nominations = [],
   compareUrl = "",
 }) {
+  const fiveSet = new Set(POPCORN_FIVE_SLUGS);
   const scopeTitles = titles.filter((t) => {
     if (Number(t.imdb_rating || 0) < 7.0) return false;
+    if (focus === "five") return fiveSet.has(t.slug);
     if (focus === "series") return t.type === "limited_series";
     if (focus === "movies") return t.type === "movie";
     return true;
@@ -140,21 +150,23 @@ export function buildChallengeWhatsAppText({
   );
 
   const scopeLabel =
-    focus === "series"
-      ? "مسلسلات قصيرة فقط"
-      : focus === "movies"
-        ? "أفلام فقط"
-        : "المكتبة كلها";
+    focus === "five"
+      ? "قعدة الفشار (٥ أعمال مختارة)"
+      : focus === "series"
+        ? "مسلسلات قصيرة فقط"
+        : focus === "movies"
+          ? "أفلام فقط"
+          : "المكتبة كلها";
 
   const pct = scopeTitles.length ? Math.round((seen.length / scopeTitles.length) * 100) : 0;
   const lines = [];
   lines.push(
     recipientName
-      ? `🎬 نتيجة تحدّي «سهرة» — ${recipientName}`
-      : `🎬 نتيجة تحدّي «سهرة» (دودة الأفلام والمسلسلات)`
+      ? `🍿 كارت «تحدّي قعدة الفشار» — ${recipientName}`
+      : `🍿 كارت «تحدّي قعدة الفشار» (تطبيق سهرة)`
   );
   lines.push(
-    `📊 النطاق: ${scopeLabel} | شفت ${toArabicDigits(seen.length)} من ${toArabicDigits(scopeTitles.length)} (${toArabicDigits(pct)}٪)`
+    `🎬 ${scopeLabel} | شفت ${toArabicDigits(seen.length)} من ${toArabicDigits(scopeTitles.length)} (${toArabicDigits(pct)}٪)`
   );
 
   if (strongPicks.length > 0) {

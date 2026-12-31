@@ -1,6 +1,9 @@
 /**
- * Sahra (سهرة) v2.0 — Screen 3: التحدّي (IMDb >= 7.0 Hard Gate + Story Image Card + Taste Twin + Friday League)
- * PRIVACY: Zero real personal names hardcoded anywhere. Personalization comes dynamically from URL (?to=...&focus=...).
+ * Sahra (سهرة) v2.1 — Screen 3: «تحدّي قعدة الفشار» (5 Curated Gems Edition + VIP Cinema Ticket Card)
+ * - Default scope: 5 hand-picked gems (2 Limited Series + 3 Movies) for fast, high-completion WhatsApp play!
+ * - Optional playful cinema nickname presets (ZERO real names hardcoded in code)
+ * - Live VIP 1080x1920 Cinema Ticket Card preview + Web Share / PNG download
+ * - Offline IMDb >= 7.0 autocomplete nomination gate + Taste Twin + Friday League
  */
 
 import { getCatalogMeta, loadRatingsIndex, searchRatingsIndex } from "../catalog.js";
@@ -17,7 +20,10 @@ import {
   removeNomination,
   updateTitleEntry,
 } from "../storage.js";
-import { shareOrDownloadStoryCard } from "../story-card.js";
+import {
+  generateStoryCardBlob,
+  shareOrDownloadStoryCard,
+} from "../story-card.js";
 import {
   bdi,
   buildChallengeUrl,
@@ -30,31 +36,86 @@ import {
   formatDurationAr,
   formatScoreAr,
   formatTypeBadgeAr,
+  POPCORN_FIVE_SLUGS,
   showToast,
   toArabicDigits,
 } from "../utils.js";
 
-let activeFocus = "all"; // "series" | "movies" | "all"
+let activeFocus = "five"; // "five" (default 5 gems!) | "series" | "movies" | "all"
 let nomDraftRating = 8.2;
-let selectedNomCandidate = null; // Must come from ratings-index.json (IMDb >= 7.0)
+let selectedNomCandidate = null;
 let ratingsRows = [];
+let customNickname = "";
 
-function getConnoisseurRank(pct) {
-  if (pct >= 75) return "أسطورة السينما والدراما";
-  if (pct >= 50) return "دودة أفلام ومسلسلات محترفة";
-  if (pct >= 25) return "ذوّيق سينما عالمية";
-  if (pct > 0) return "بداية سهرة واعدة";
-  return "جاهز لبدء التحدّي";
+const FUN_NICKNAMES = [
+  "سلطان الفشار",
+  "ملكة الشاشة",
+  "ناقد الصف الأول",
+  "دودة السهرة",
+];
+
+function getPopcornRank(pct) {
+  if (pct >= 95) return "سلطان قعدة الفشار";
+  if (pct >= 75) return "ناقد الصف الأول";
+  if (pct >= 50) return "فارس الشاشة الذهبي";
+  if (pct > 0) return "ذوّيق سهرة صاعد";
+  return "ضيف شرف السهرة";
+}
+
+function openVipCardModal(blobUrl, onShare, onDownload) {
+  document.querySelector(".vip-preview-overlay")?.remove();
+  const overlay = document.createElement("div");
+  overlay.className = "vip-preview-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "معاينة كارت تحدّي قعدة الفشار");
+
+  overlay.innerHTML = `
+    <div class="vip-preview-dialog">
+      <div class="vip-preview-head">
+        <strong>تذكرة قعدة الفشار VIP</strong>
+        <button type="button" class="icon-btn" id="btn-close-vip" aria-label="إغلاق المعاينة">${icon("close", "ico-sm")}</button>
+      </div>
+      <div class="vip-preview-img-wrap">
+        <img src="${blobUrl}" alt="كارت تحدّي قعدة الفشار بالبوسترات والتقييمات" />
+      </div>
+      <div class="wa-bar" style="justify-content:center;">
+        <button type="button" class="btn btn-whatsapp" id="btn-vip-share" style="flex:1;">
+          ${icon("share", "ico-sm")} ابعت الكارت على واتساب
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-vip-download">
+          ${icon("download", "ico-sm")} حفظ الصورة
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+  document.body.classList.add("no-scroll");
+
+  const close = () => {
+    URL.revokeObjectURL(blobUrl);
+    overlay.remove();
+    document.body.classList.remove("no-scroll");
+  };
+  overlay.querySelector("#btn-close-vip")?.addEventListener("click", close);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) close();
+  });
+  overlay.querySelector("#btn-vip-share")?.addEventListener("click", () => onShare());
+  overlay.querySelector("#btn-vip-download")?.addEventListener("click", () => onDownload());
 }
 
 export async function renderChallengeView(container, titles, urlParams) {
-  const recipientName = (urlParams?.get("to") || "").trim();
+  const urlName = (urlParams?.get("to") || "").trim();
+  if (urlName && !customNickname) {
+    customNickname = urlName;
+  }
   const focusParam = urlParams?.get("focus");
-  if (focusParam && ["series", "movies", "all"].includes(focusParam)) {
+  if (focusParam && ["five", "series", "movies", "all"].includes(focusParam)) {
     activeFocus = focusParam;
   }
 
-  // Lazy-load offline IMDb >= 7.0 index (non-blocking)
   if (!ratingsRows.length) {
     loadRatingsIndex().then((rows) => {
       ratingsRows = rows;
@@ -66,19 +127,25 @@ export async function renderChallengeView(container, titles, urlParams) {
     .map((slug) => titles.find((t) => t.slug === slug))
     .filter(Boolean);
 
-  // Only titles >= 7.0 IMDb enter the challenge
   const eligibleTitles = titles.filter((t) => Number(t.imdb_rating || 0) >= 7.0);
+  const fiveTitles = POPCORN_FIVE_SLUGS.map((slug) =>
+    eligibleTitles.find((t) => t.slug === slug)
+  ).filter(Boolean);
 
   const renderInner = () => {
     const state = loadState();
+    const displayName = (customNickname || urlName || "").trim();
     const seriesCount = eligibleTitles.filter((t) => t.type === "limited_series").length;
     const moviesCount = eligibleTitles.filter((t) => t.type === "movie").length;
 
-    const scopedTitles = eligibleTitles.filter((t) => {
-      if (activeFocus === "series") return t.type === "limited_series";
-      if (activeFocus === "movies") return t.type === "movie";
-      return true;
-    });
+    const scopedTitles =
+      activeFocus === "five"
+        ? fiveTitles
+        : eligibleTitles.filter((t) => {
+            if (activeFocus === "series") return t.type === "limited_series";
+            if (activeFocus === "movies") return t.type === "movie";
+            return true;
+          });
 
     let seenCount = 0;
     let strongCount = 0;
@@ -100,10 +167,10 @@ export async function renderChallengeView(container, titles, urlParams) {
     const totalScope = scopedTitles.length || 1;
     const seenPct = Math.round((seenCount / totalScope) * 100);
     const progressPct = Math.round((answeredCount / totalScope) * 100);
-    const rankLabel = getConnoisseurRank(seenPct);
+    const rankLabel = getPopcornRank(seenPct);
 
     const encodedShare = encodeShareRatings({
-      name: recipientName,
+      name: displayName,
       entries: state.entries,
       nominations: state.nominations,
       catalog: eligibleTitles,
@@ -112,7 +179,7 @@ export async function renderChallengeView(container, titles, urlParams) {
       seenCount > 0 ? buildCompareUrl(window.location.href, encodedShare) : "";
 
     const waMessage = buildChallengeWhatsAppText({
-      recipientName,
+      recipientName: displayName,
       focus: activeFocus,
       titles: eligibleTitles,
       userEntries: state.entries,
@@ -121,11 +188,26 @@ export async function renderChallengeView(container, titles, urlParams) {
     });
     const waHref = buildWhatsAppUrl(waMessage);
 
-    // Friday League local leaderboard
+    const cardOptions = {
+      titleLabel: "تحدّي قعدة الفشار — ٥ في السهرة",
+      subtitleLabel:
+        activeFocus === "five"
+          ? "٢ ميني سيريز + ٣ أفلام بدون حرق"
+          : "مختارات سهرة السينمائية",
+      nickname: displayName,
+      rankLabel,
+      seenCount,
+      totalCount: scopedTitles.length,
+      catalog: eligibleTitles,
+      showcaseTitles: activeFocus === "five" ? fiveTitles : null,
+      entries: state.entries,
+      nominations: state.nominations,
+    };
+
     const leagueSlugs = leaguePicks.map((p) => p.slug);
     const myLeagueScore = leagueSlugs.filter((s) => state.entries[s]?.status === "seen").length;
     const leagueBoard = [
-      { name: recipientName || "أنت", count: myLeagueScore, isMe: true },
+      { name: displayName || "أنت", count: myLeagueScore, isMe: true },
       ...(state.leagueFriends || []).map((f) => ({
         name: f.name,
         count: leagueSlugs.filter((s) => f.ratings?.[s] != null).length,
@@ -134,171 +216,105 @@ export async function renderChallengeView(container, titles, urlParams) {
     ].sort((a, b) => b.count - a.count);
 
     container.innerHTML = `
-      <section class="challenge-header-card" aria-label="ملخص تحدّي سهرة">
-        <div class="badge-row" style="margin-bottom:8px;">
-          <span class="badge badge-gold">${icon("trophy", "ico-xs")} تحدّي دودة الأفلام والمسلسلات</span>
-          <span class="badge badge-shield">${icon("shield", "ico-xs")} قاعدة IMDb ٧.٠+</span>
-        </div>
-
-        <h1 class="page-title">
-          ${recipientName ? `أهلاً ${escapeHtml(recipientName)} في تحدّي سهرة!` : "تحدّي «شفته ولا لسه؟»"}
-        </h1>
-        <p class="section-sub" style="margin-bottom:12px;">
-          ${
-            recipientName
-              ? `علّمي على اللي شفتيه وقيّميه بكسور عشرية، صمّمي بطاقة ستوري بالبوسترات، وشاركي رابط «توأم الذوق» على واتساب!`
-              : `علّم على اللي شفته وقيّمه بكسور عشرية، صمّم بطاقة ستوري بالبوسترات، وشارك رابط «توأم الذوق» مع صحابك.`
-          }
-        </p>
-
-        <!-- Quick Scope Tabs -->
-        <div class="chip-scroll" role="tablist" aria-label="نطاق التحدّي" style="margin-bottom:10px;">
-          <button type="button" role="tab" aria-selected="${activeFocus === "series"}" class="chip ${activeFocus === "series" ? "is-active" : ""}" data-scope="series">
-            مسلسلات قصيرة فقط (${toArabicDigits(seriesCount)})
-          </button>
-          <button type="button" role="tab" aria-selected="${activeFocus === "movies"}" class="chip ${activeFocus === "movies" ? "is-active" : ""}" data-scope="movies">
-            أفلام فقط (${toArabicDigits(moviesCount)})
-          </button>
-          <button type="button" role="tab" aria-selected="${activeFocus === "all"}" class="chip ${activeFocus === "all" ? "is-active" : ""}" data-scope="all">
-            المكتبة كلها (${toArabicDigits(eligibleTitles.length)})
-          </button>
-        </div>
-
-        <div class="stats-strip">
-          <div class="stat-tile">
-            <span class="stat-num">${toArabicDigits(seenCount)} / ${toArabicDigits(scopedTitles.length)}</span>
-            <span class="stat-label">شفته (${toArabicDigits(seenPct)}٪)</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-num">${toArabicDigits(strongCount)}</span>
-            <span class="stat-label">ترشيح قوي (٧.٠+)</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-num">${toArabicDigits(interestedCount)}</span>
-            <span class="stat-label">يشدّني</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-num">${toArabicDigits(state.nominations.length)}</span>
-            <span class="stat-label">ترشيحات ٧.٠+</span>
-          </div>
-        </div>
-
-        <div class="badge-row" style="justify-content:space-between;margin-bottom:4px;">
-          <span class="helper-text" style="margin:0;">الرتبة الحالية: <strong>${rankLabel}</strong></span>
-          <span class="helper-text" style="margin:0;">التقدّم: ${toArabicDigits(answeredCount)} من ${toArabicDigits(scopedTitles.length)}</span>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <div class="progress-fill" style="width:${progressPct}%;"></div>
-        </div>
-
-        <!-- Primary Action Bar: Story Image Card + WhatsApp + Taste Twin Compare Link -->
-        <div class="wa-bar">
-          <button type="button" class="btn btn-primary" id="btn-story-card">
-            ${icon("imageCard", "ico-sm")} بطاقة ستوري بالبوسترات
-          </button>
-          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="wa-share-top">
-            ${icon("share", "ico-sm")} شارك على واتساب
-          </a>
-          <button type="button" class="btn btn-secondary" id="btn-copy-compare">
-            ${icon("radar", "ico-sm")} رابط توأم الذوق
-          </button>
-          <button type="button" class="btn btn-ghost" id="wa-copy-top">
-            ${icon("copy", "ico-sm")} نسخ النص
-          </button>
-        </div>
-      </section>
-
-      ${
-        leaguePicks.length > 0
-          ? `
-        <!-- Friday League («دوري الجمعة») -->
-        <section class="section-block">
-          <details class="foldable">
-            <summary>
-              <span>${icon("trophy", "ico-sm")} ${escapeHtml(meta.friday_league?.label_ar || "دوري الجمعة الأسبوعي")}</span>
-              <span class="badge badge-gold">${toArabicDigits(myLeagueScore)} / ${toArabicDigits(leaguePicks.length)}</span>
-            </summary>
-            <div class="form-stack" style="margin-top:12px;">
-              <p class="helper-text" style="margin:0;">
-                ٣ أعمال مختارة لهذا الأسبوع — من يشاهدها ويقيّمها يبعت رابطه ويتصدر ترتيب الشلّة محلياً!
-              </p>
-              <div class="league-picks-row">
-                ${leaguePicks
-                  .map((p) => {
-                    const done = state.entries[p.slug]?.status === "seen";
-                    return `
-                      <a href="#/title/${encodeURIComponent(p.slug)}" class="league-pick-chip ${done ? "is-done" : ""}">
-                        <img src="${escapeHtml(resolvePosterUrl(p, "w342"))}" alt="" loading="lazy" decoding="async" />
-                        <div>
-                          <strong>${escapeHtml(p.title_ar)}</strong>
-                          <span>${done ? `✓ ${formatScoreAr(state.entries[p.slug].rating)}` : `★ ${formatScoreAr(p.imdb_rating)}`}</span>
-                        </div>
-                      </a>
-                    `;
-                  })
-                  .join("")}
-              </div>
-
-              <div class="simple-list" style="margin-top:6px;">
-                ${leagueBoard
-                  .map(
-                    (row, i) => `
-                  <div class="simple-list-item">
-                    <span><strong>#${toArabicDigits(i + 1)} ${escapeHtml(row.name)}</strong> ${i === 0 && row.count > 0 ? `<span class="badge badge-gold">ناقد الأسبوع</span>` : ""}</span>
-                    <span>${toArabicDigits(row.count)} / ${toArabicDigits(leaguePicks.length)} أعمال</span>
-                  </div>
-                `
-                  )
-                  .join("")}
-              </div>
-
-              <div class="search-bar" style="margin:6px 0 0;">
-                <input id="league-friend-link" type="text" class="input-field" placeholder="الصق رابط توأم الذوق بتاع صاحبك لإضافته لترتيب الدوري..." />
-                <button type="button" class="btn btn-secondary" id="btn-add-league-friend">إضافة</button>
-              </div>
+      <!-- Luxury 3D Popcorn Cinema Challenge Hero Banner -->
+      <section class="popcorn-hero-card" aria-label="تحدّي قعدة الفشار">
+        <div class="popcorn-hero-media">
+          <img src="./assets/art/popcorn-banner.webp" alt="فشار وتذاكر ذهبية لتحدّي قعدة الفشار السينمائي" />
+          <div class="popcorn-hero-scrim"></div>
+          <div class="popcorn-hero-overlay">
+            <div class="badge-row" style="margin-bottom:6px;">
+              <span class="badge badge-gold">${icon("trophy", "ico-xs")} تحدّي قعدة الفشار</span>
+              <span class="badge badge-shield">${icon("shield", "ico-xs")} قاعدة IMDb ٧.٠+</span>
             </div>
-          </details>
-        </section>
-      `
-          : ""
-      }
-
-      <!-- In-page Personalized Link Builder (No real names stored in code) -->
-      <section class="section-block">
-        <details class="foldable">
-          <summary>
-            <span>اصنع رابط تحدّي باسم أي شخص</span>
-            <span class="badge badge-gold">خصوصية ١٠٠٪</span>
-          </summary>
-          <div class="form-stack" style="margin-top:12px;">
-            <p class="helper-text" style="margin:0;">
-              الاسم بيظهر بس في الرابط ومش بيتخزن في كود الموقع العام.
+            <h1 class="page-title" style="color:#f4ede1;margin:0;">
+              ${displayName ? `أهلاً ${escapeHtml(displayName)} في قعدة الفشار!` : "تحدّي قعدة الفشار — ٥ في السهرة"}
+            </h1>
+            <p class="section-sub" style="color:#dfd2c0;margin-top:4px;">
+              ٥ جواهر بس (٢ ميني سيريز + ٣ أفلام) — قيّمهم في دقيقة، ارسم تذكرة VIP بتاعتك بالبوسترات، وابعتها على واتساب!
             </p>
-            <div class="form-row-2">
-              <div>
-                <label for="builder-name" class="label-text">اسم الشخص</label>
-                <input id="builder-name" type="text" class="input-field" placeholder="اكتب الاسم هنا..." />
-              </div>
-              <div>
-                <label for="builder-focus" class="label-text">نطاق التحدّي</label>
-                <select id="builder-focus" class="select-field">
-                  <option value="all">المكتبة كلها (${toArabicDigits(eligibleTitles.length)})</option>
-                  <option value="series">مسلسلات قصيرة فقط (${toArabicDigits(seriesCount)})</option>
-                  <option value="movies">أفلام فقط (${toArabicDigits(moviesCount)})</option>
-                </select>
-              </div>
-            </div>
-            <div id="builder-url-preview" class="code-preview">${escapeHtml(buildChallengeUrl(window.location.href, "", "all"))}</div>
-            <div class="wa-bar">
-              <button type="button" class="btn btn-primary" id="builder-copy-link">نسخ الرابط المخصّص</button>
-              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="builder-send-wa">ابعت الرابط على واتساب</a>
+          </div>
+        </div>
+
+        <div class="popcorn-hero-body">
+          <!-- Playful Cinema Nickname Input for the WhatsApp VIP Card -->
+          <div class="nickname-bar">
+            <label for="card-nickname-input" class="label-text" style="margin-bottom:4px;">اسمك أو لقبك اللطيف على كارت الواتساب (اختياري)</label>
+            <input
+              id="card-nickname-input"
+              type="text"
+              class="input-field"
+              placeholder="اكتب اسمك أو اختار لقب لطيف تحت..."
+              value="${escapeHtml(displayName)}"
+              maxlength="24"
+            />
+            <div class="chip-scroll" style="margin-top:8px;">
+              ${FUN_NICKNAMES.map(
+                (nick) =>
+                  `<button type="button" class="mini-pill ${displayName === nick ? "is-active" : ""}" data-pick-nick="${escapeHtml(nick)}">${escapeHtml(nick)}</button>`
+              ).join("")}
             </div>
           </div>
-        </details>
+
+          <!-- Scope Tabs (5 Gems Edition is Default!) -->
+          <div class="chip-scroll" role="tablist" aria-label="نطاق التحدّي" style="margin:12px 0 10px;">
+            <button type="button" role="tab" aria-selected="${activeFocus === "five"}" class="chip ${activeFocus === "five" ? "is-active" : ""}" data-scope="five">
+              قعدة الفشار (${toArabicDigits(fiveTitles.length)} أعمال)
+            </button>
+            <button type="button" role="tab" aria-selected="${activeFocus === "series"}" class="chip ${activeFocus === "series" ? "is-active" : ""}" data-scope="series">
+              مسلسلات قصيرة (${toArabicDigits(seriesCount)})
+            </button>
+            <button type="button" role="tab" aria-selected="${activeFocus === "movies"}" class="chip ${activeFocus === "movies" ? "is-active" : ""}" data-scope="movies">
+              أفلام (${toArabicDigits(moviesCount)})
+            </button>
+            <button type="button" role="tab" aria-selected="${activeFocus === "all"}" class="chip ${activeFocus === "all" ? "is-active" : ""}" data-scope="all">
+              المكتبة كلها (${toArabicDigits(eligibleTitles.length)})
+            </button>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-tile">
+              <span class="stat-num">${toArabicDigits(seenCount)} / ${toArabicDigits(scopedTitles.length)}</span>
+              <span class="stat-label">شفته (${toArabicDigits(seenPct)}٪)</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">${toArabicDigits(strongCount)}</span>
+              <span class="stat-label">ترشيح قوي (٧.٠+)</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">${toArabicDigits(interestedCount)}</span>
+              <span class="stat-label">يشدّني</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num">${toArabicDigits(state.nominations.length)}</span>
+              <span class="stat-label">ترشيحات إضافية</span>
+            </div>
+          </div>
+
+          <div class="badge-row" style="justify-content:space-between;margin-bottom:4px;">
+            <span class="helper-text" style="margin:0;">لقبك الحالي: <strong>${rankLabel}</strong></span>
+            <span class="helper-text" style="margin:0;">التقدّم: ${toArabicDigits(answeredCount)} من ${toArabicDigits(scopedTitles.length)}</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" style="width:${progressPct}%;"></div>
+          </div>
+
+          <!-- Primary Action Bar: Live VIP Ticket Preview + Direct Share + WhatsApp Text + Compare -->
+          <div class="wa-bar">
+            <button type="button" class="btn btn-primary" id="btn-preview-card">
+              ${icon("imageCard", "ico-sm")} معاينة وإرسال كارت VIP بالبوسترات
+            </button>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="wa-share-top">
+              ${icon("share", "ico-sm")} ابعت النتيجة على واتساب
+            </a>
+            <button type="button" class="btn btn-secondary" id="btn-copy-compare">
+              ${icon("radar", "ico-sm")} رابط توأم الذوق
+            </button>
+          </div>
+        </div>
       </section>
 
-      <!-- Challenge Title List with Real 2:3 Posters -->
-      <section class="section-block" aria-label="قائمة أعمال التحدّي">
+      <!-- Challenge Title List with Real 2:3 Posters (Only 5 items by default!) -->
+      <section class="section-block" aria-label="قائمة أعمال تحدّي قعدة الفشار">
         <div class="challenge-list">
           ${scopedTitles
             .map((item, idx) => {
@@ -311,11 +327,11 @@ export async function renderChallengeView(container, titles, urlParams) {
                 <article class="challenge-item ${st ? `status-${st}` : ""}" data-slug="${escapeHtml(item.slug)}">
                   <div class="challenge-item-top">
                     <a href="#/title/${encodeURIComponent(item.slug)}" class="challenge-thumb" aria-label="${escapeHtml(item.title_ar)}">
-                      <img src="${escapeHtml(resolvePosterUrl(item, "w342"))}" alt="" loading="lazy" decoding="async" />
+                      <img src="${escapeHtml(resolvePosterUrl(item, "w342"))}" alt="" loading="eager" decoding="async" />
                     </a>
                     <div class="challenge-item-info">
                       <div class="badge-row" style="margin-bottom:4px;">
-                        <span class="badge badge-muted">${toArabicDigits(idx + 1)}</span>
+                        <span class="badge badge-muted">${toArabicDigits(idx + 1)} / ${toArabicDigits(scopedTitles.length)}</span>
                         <span class="badge badge-burgundy">${formatTypeBadgeAr(item)}</span>
                         <span class="badge badge-imdb">${icon("star", "ico-xs")} ${formatScoreAr(item.imdb_rating)}</span>
                       </div>
@@ -379,19 +395,19 @@ export async function renderChallengeView(container, titles, urlParams) {
         </div>
       </section>
 
-      <!-- IMDb >= 7.0 Autocomplete Nomination Box (P0 #4) -->
+      <!-- IMDb >= 7.0 Autocomplete Nomination Box -->
       <section class="section-block panel" aria-labelledby="nom-heading">
         <div class="badge-row" style="margin-bottom:6px;">
           <span class="badge badge-shield">${icon("shield", "ico-xs")} حد أدنى IMDb ٧.٠+ (١٠٠٠+ صوت)</span>
         </div>
-        <h2 id="nom-heading" class="section-title" style="margin-bottom:6px;">رشّح فيلم أو ميني سيريز مش في القائمة</h2>
+        <h2 id="nom-heading" class="section-title" style="margin-bottom:6px;">رشّح فيلم أو ميني سيريز من عندك</h2>
         <p class="section-sub" style="margin-bottom:14px;">
-          ابحث بالاسم الإنجليزي من فهرس <bdi dir="ltr">IMDb</bdi> الأوفلاين (أكتر من ١٦ ألف فيلم وميني سيريز بتقييم ٧.٠ فأعلى) واختار العمل عشان يدخل التحدّي ورسالة الواتساب!
+          عندك تحفة مش في الـ ٥ دول؟ اختارها من فهرس <bdi dir="ltr">IMDb</bdi> وهتنطبع تلقائياً على تذكرة قعدة الفشار ورسالة الواتساب!
         </p>
 
         <form id="nomination-form" class="form-stack" autocomplete="off">
           <div class="autocomplete-wrap">
-            <label for="nom-search" class="label-text">ابحث واختر من فهرس <bdi dir="ltr">IMDb</bdi> (٧.٠ فأعلى)</label>
+            <label for="nom-search" class="label-text">ابحث بالاسم الإنجليزي في فهرس <bdi dir="ltr">IMDb</bdi> (٧.٠ فأعلى)</label>
             <input
               id="nom-search"
               type="search"
@@ -430,7 +446,7 @@ export async function renderChallengeView(container, titles, urlParams) {
             <input id="nom-note" type="text" class="input-field" placeholder="كلمة سريعة تحمّسهم..." />
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block" id="btn-submit-nom">إضافة الترشيح المُتحقَّق للتحدّي</button>
+          <button type="submit" class="btn btn-primary btn-block" id="btn-submit-nom">إضافة الترشيح للتذكرة والتحدّي</button>
         </form>
 
         ${
@@ -461,21 +477,116 @@ export async function renderChallengeView(container, titles, urlParams) {
         }
       </section>
 
-      <!-- BOTTOM Prominent Action Bar -->
-      <section class="section-block panel" aria-label="إرسال نتيجة التحدّي">
+      <!-- BOTTOM Prominent VIP Card & WhatsApp Bar -->
+      <section class="section-block panel" aria-label="إرسال كارت قعدة الفشار">
         <div class="wa-bar">
           <button type="button" class="btn btn-primary" id="btn-story-card-bottom">
-            ${icon("imageCard", "ico-sm")} بطاقة ستوري بالبوسترات
+            ${icon("imageCard", "ico-sm")} معاينة وإرسال كارت قعدة الفشار VIP
           </button>
           <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="wa-share-bottom">
-            ${icon("share", "ico-sm")} ابعت النتيجة على واتساب
+            ${icon("share", "ico-sm")} ابعت الرسالة على واتساب
           </a>
           <button type="button" class="btn btn-secondary" id="wa-copy-bottom">
-            ${icon("copy", "ico-sm")} نسخ النتيجة
+            ${icon("copy", "ico-sm")} نسخ النص
           </button>
         </div>
       </section>
+
+      <!-- Personalized Link Builder + Friday League (Compact Foldables) -->
+      <section class="section-block form-stack">
+        <details class="foldable">
+          <summary>
+            <span>اصنع رابط دعوة «قعدة الفشار» باسم أي صاحب</span>
+            <span class="badge badge-gold">خصوصية ١٠٠٪</span>
+          </summary>
+          <div class="form-stack" style="margin-top:12px;">
+            <p class="helper-text" style="margin:0;">
+              الاسم بيظهر بس في الرابط وكارت الواتساب ومش بيتخزن في كود الموقع العام.
+            </p>
+            <div class="form-row-2">
+              <div>
+                <label for="builder-name" class="label-text">اسم أو لقب صاحبك</label>
+                <input id="builder-name" type="text" class="input-field" placeholder="مثال: سلطان الفشار أو اسم صاحبك..." />
+              </div>
+              <div>
+                <label for="builder-focus" class="label-text">عدد الأعمال</label>
+                <select id="builder-focus" class="select-field">
+                  <option value="five">قعدة الفشار السريعة (٥ أعمال — الأفضل!)</option>
+                  <option value="series">مسلسلات قصيرة فقط (${toArabicDigits(seriesCount)})</option>
+                  <option value="movies">أفلام فقط (${toArabicDigits(moviesCount)})</option>
+                  <option value="all">المكتبة كلها (${toArabicDigits(eligibleTitles.length)})</option>
+                </select>
+              </div>
+            </div>
+            <div id="builder-url-preview" class="code-preview">${escapeHtml(buildChallengeUrl(window.location.href, "", "five"))}</div>
+            <div class="wa-bar">
+              <button type="button" class="btn btn-primary" id="builder-copy-link">نسخ الرابط</button>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="builder-send-wa">ابعت الدعوة على واتساب</a>
+            </div>
+          </div>
+        </details>
+
+        ${
+          leaguePicks.length > 0
+            ? `
+          <details class="foldable">
+            <summary>
+              <span>${icon("trophy", "ico-sm")} ${escapeHtml(meta.friday_league?.label_ar || "دوري الجمعة الأسبوعي")}</span>
+              <span class="badge badge-gold">${toArabicDigits(myLeagueScore)} / ${toArabicDigits(leaguePicks.length)}</span>
+            </summary>
+            <div class="form-stack" style="margin-top:12px;">
+              <div class="league-picks-row">
+                ${leaguePicks
+                  .map((p) => {
+                    const done = state.entries[p.slug]?.status === "seen";
+                    return `
+                      <a href="#/title/${encodeURIComponent(p.slug)}" class="league-pick-chip ${done ? "is-done" : ""}">
+                        <img src="${escapeHtml(resolvePosterUrl(p, "w342"))}" alt="" loading="lazy" decoding="async" />
+                        <div>
+                          <strong>${escapeHtml(p.title_ar)}</strong>
+                          <span>${done ? `✓ ${formatScoreAr(state.entries[p.slug].rating)}` : `★ ${formatScoreAr(p.imdb_rating)}`}</span>
+                        </div>
+                      </a>
+                    `;
+                  })
+                  .join("")}
+              </div>
+              <div class="simple-list" style="margin-top:4px;">
+                ${leagueBoard
+                  .map(
+                    (row, i) => `
+                  <div class="simple-list-item">
+                    <span><strong>#${toArabicDigits(i + 1)} ${escapeHtml(row.name)}</strong> ${i === 0 && row.count > 0 ? `<span class="badge badge-gold">ناقد الأسبوع</span>` : ""}</span>
+                    <span>${toArabicDigits(row.count)} / ${toArabicDigits(leaguePicks.length)}</span>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+              <div class="search-bar" style="margin:4px 0 0;">
+                <input id="league-friend-link" type="text" class="input-field" placeholder="الصق رابط توأم الذوق بتاع صاحبك..." />
+                <button type="button" class="btn btn-secondary" id="btn-add-league-friend">إضافة</button>
+              </div>
+            </div>
+          </details>
+        `
+            : ""
+        }
+      </section>
     `;
+
+    // Bind playful nickname input & presets
+    const nickInp = container.querySelector("#card-nickname-input");
+    nickInp?.addEventListener("change", (e) => {
+      customNickname = e.target.value.trim();
+      renderInner();
+    });
+    container.querySelectorAll("[data-pick-nick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        customNickname = btn.dataset.pickNick;
+        renderInner();
+      });
+    });
 
     // Bind scope tabs
     container.querySelectorAll("[data-scope]").forEach((btn) => {
@@ -493,7 +604,7 @@ export async function renderChallengeView(container, titles, urlParams) {
       });
     });
 
-    // Bind decimal rating sliders & steppers
+    // Bind decimal rating controls
     const applyRating = (slug, val) => {
       updateTitleEntry(slug, { status: "seen", rating: clampRating(val) });
       renderInner();
@@ -512,29 +623,35 @@ export async function renderChallengeView(container, titles, urlParams) {
       btn.addEventListener("click", () => applyRating(btn.dataset.slug, btn.dataset.quick));
     });
 
-    // Story Card Generator (1080x1920 Canvas PNG)
-    const runStory = async (btnEl) => {
+    // Live VIP Cinema Ticket Card Preview + Share/Download
+    const openVipPreview = async (btnEl) => {
       if (btnEl) btnEl.disabled = true;
-      showToast("جاري رسم بطاقة الستوري بالبوسترات...");
+      showToast("جاري رسم تذكرة قعدة الفشار VIP بالبوسترات...");
       try {
-        const res = await shareOrDownloadStoryCard({
-          titleLabel: recipientName ? `تحدّي سهرة — ${recipientName}` : "تحدّي سهرة السينمائي",
-          rankLabel,
-          seenCount,
-          totalCount: scopedTitles.length,
-          catalog: eligibleTitles,
-          entries: state.entries,
-        });
-        if (res.method === "share") showToast("تم فتح المشاركة كصورة!");
-        else if (res.method === "download") showToast("تم تنزيل بطاقة الستوري PNG — جاهزة لواتساب وإنستجرام!");
+        const liveNick = container.querySelector("#card-nickname-input")?.value.trim() || displayName;
+        const opts = { ...cardOptions, nickname: liveNick };
+        const blob = await generateStoryCardBlob(opts);
+        if (!blob) throw new Error("تعذّر توليد الكارت");
+        const blobUrl = URL.createObjectURL(blob);
+        openVipCardModal(
+          blobUrl,
+          async () => {
+            const res = await shareOrDownloadStoryCard(opts);
+            showToast(res.method === "share" ? "تم فتح المشاركة على واتساب!" : "تم حفظ صورة الكارت — ابعتها على واتساب!");
+          },
+          async () => {
+            await shareOrDownloadStoryCard({ ...opts, forceDownload: true });
+            showToast("تم حفظ كارت قعدة الفشار PNG!");
+          }
+        );
       } catch (err) {
-        showToast(err?.message || "تعذّر توليد البطاقة");
+        showToast(err?.message || "تعذّر توليد الكارت");
       } finally {
         if (btnEl) btnEl.disabled = false;
       }
     };
-    container.querySelector("#btn-story-card")?.addEventListener("click", (e) => runStory(e.currentTarget));
-    container.querySelector("#btn-story-card-bottom")?.addEventListener("click", (e) => runStory(e.currentTarget));
+    container.querySelector("#btn-preview-card")?.addEventListener("click", (e) => openVipPreview(e.currentTarget));
+    container.querySelector("#btn-story-card-bottom")?.addEventListener("click", (e) => openVipPreview(e.currentTarget));
 
     // Copy Taste Twin Compare Link
     container.querySelector("#btn-copy-compare")?.addEventListener("click", async () => {
@@ -546,15 +663,12 @@ export async function renderChallengeView(container, titles, urlParams) {
       showToast("تم نسخ رابط «توأم الذوق» — ابعته لصاحبك يشوف نسبة التوافق والرادار!");
     });
 
-    // Copy WhatsApp text
-    const copyWa = async () => {
+    container.querySelector("#wa-copy-bottom")?.addEventListener("click", async () => {
       await copyToClipboard(waMessage);
-      showToast("تم نسخ نتيجة التحدّي والتقييمات — الصقها في واتساب");
-    };
-    container.querySelector("#wa-copy-top")?.addEventListener("click", copyWa);
-    container.querySelector("#wa-copy-bottom")?.addEventListener("click", copyWa);
+      showToast("تم نسخ نتيجة التحدّي — الصقها في واتساب");
+    });
 
-    // Friday League: add friend link locally
+    // Friday League add friend link
     container.querySelector("#btn-add-league-friend")?.addEventListener("click", () => {
       const inp = container.querySelector("#league-friend-link");
       const raw = String(inp?.value || "").trim();
@@ -578,12 +692,12 @@ export async function renderChallengeView(container, titles, urlParams) {
     const bWa = container.querySelector("#builder-send-wa");
     const syncBuilder = () => {
       const nameVal = bName?.value.trim() || "";
-      const focusVal = bFocus?.value || "all";
+      const focusVal = bFocus?.value || "five";
       const url = buildChallengeUrl(window.location.href, nameVal, focusVal);
       if (bPreview) bPreview.textContent = url;
       const inviteText = nameVal
-        ? `أهلاً ${nameVal}! ده رابط تحدّي «سهرة» — قيّمي اللي شفتيه من ١٠ بكسور وابعتي بطاقة الستوري ورابط توأم الذوق:\n${url}`
-        : `جرب تحدّي «سهرة» للأفلام والمسلسلات القصيرة وابعت لي رابط توأم الذوق:\n${url}`;
+        ? `🍿 يا ${nameVal}، جهّز الفشار! ده رابط «تحدّي قعدة الفشار» (٥ أفلام وميني سيريز بس في دقيقة) — قيّم اللي شفته ورشّح تحفة من عندك وابعتلي كارت VIP بتاعك على واتساب:\n${url}`
+        : `🍿 جهّز الفشار! جرب «تحدّي قعدة الفشار» (٥ أفلام وميني سيريز بس في دقيقة) وابعتلي كارت VIP بتاعك على واتساب:\n${url}`;
       if (bWa) bWa.href = buildWhatsAppUrl(inviteText);
     };
     bName?.addEventListener("input", syncBuilder);
@@ -592,7 +706,7 @@ export async function renderChallengeView(container, titles, urlParams) {
     bCopy?.addEventListener("click", async () => {
       if (bPreview?.textContent) {
         await copyToClipboard(bPreview.textContent);
-        showToast("تم نسخ الرابط المخصّص");
+        showToast("تم نسخ رابط دعوة قعدة الفشار");
       }
     });
 
@@ -687,7 +801,7 @@ export async function renderChallengeView(container, titles, urlParams) {
           note: noteInput?.value || "",
         });
         selectedNomCandidate = null;
-        showToast("تمت إضافة الترشيح المُتحقَّق لقائمة التحدّي!");
+        showToast("تمت إضافة الترشيح على تذكرة قعدة الفشار!");
         renderInner();
       } catch (err) {
         showToast(err.message);
