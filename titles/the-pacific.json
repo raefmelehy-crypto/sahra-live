@@ -1,0 +1,79 @@
+{
+  "slug": "the-pacific",
+  "title_en": "The Pacific",
+  "title_ar": "المحيط الهادئ",
+  "original_title": "The Pacific",
+  "type": "limited_series",
+  "year": 2010,
+  "seasons": 1,
+  "episodes": 10,
+  "runtime_mins": 56,
+  "total_hours": 9.3,
+  "director_or_creator": "Steven Spielberg, Tom Hanks & Gary Goetzman",
+  "country_ar": "الولايات المتحدة",
+  "school": "أمريكي/منصات",
+  "network": "HBO",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "دراما تاريخية",
+    "حرب",
+    "دراما نفسية"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_id": "tt0374463",
+  "imdb_rating": 8.3,
+  "imdb_votes": 168000,
+  "tmdb_id": 16997,
+  "tmdb_kind": "tv",
+  "trailer_youtube": "wgh3GFE9OT0",
+  "awards_badge": "٨ جوائز إيمي (منهم أفضل ميني سيريز)",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "gem",
+  "why_worth_your_night": "الشقيق الروحي لـ Band of Brothers لكن بنبرة أعمق نفسياً وأكثر واقعية! بيروي قصص حقيقية لتلات جنود من مشاة البحرية في جزر المحيط الهادئ، وبيركز على أثر المعارك على الإنسان نفسه لما يرجع بيته، بأداء رائع لرامي مالك وجوزيف مازيلو.",
+  "vibe_and_pace": "إنتاج ضخم وموسيقى هانز زيمر المؤثرة، دراما ثقيلة وصادقة مش بتجمل قسوة التاريخ.",
+  "if_you_liked": [
+    {
+      "title": "Band of Brothers",
+      "note": "نفس صناع العمل ونفس المستوى الإنتاجي الفخم من HBO"
+    },
+    {
+      "title": "Dunkirk",
+      "note": "نفس الإحساس بالانغماس الواقعي وسط الأحداث"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "سهرة هادية بتركيز — يفضّل حلقة أو اتنين في الليلة عشان تستوعب ثقلها",
+    "with_whom_ar": "لوحدك أو مع صديق بيحب التاريخ والسينما الحربية الواقعية",
+    "tonight_verdict_ar": "تحفة إنتاجية فازت بـ ٨ إيمي — وأداء رامي مالك فيها لوحده سبب كافي للفرجة."
+  },
+  "providers_eg": {
+    "flatrate": [
+      "OSN+"
+    ],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": true
+  },
+  "where_to_watch": [
+    "OSN+"
+  ],
+  "discussion_questions": [
+    "إيه الفرق اللي حسّيت بيه بين معالجة القصة الفردية هنا ومعالجة المجموعة في الأعمال المشابهة؟",
+    "أكتر قصة من القصص التلاتة لمستك إنسانياً؟",
+    "إزاي شفت أداء رامي مالك في المسلسل ده قبل شهرته العالمية الكبيرة؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/the-pacific.webp",
+  "backdrop": "assets/backdrops/the-pacific.webp",
+  "palette": {
+    "dominant": "#33331c",
+    "vibrant": "#a48355",
+    "muted": "#5b5b43"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

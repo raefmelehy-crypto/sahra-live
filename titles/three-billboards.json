@@ -1,0 +1,79 @@
+{
+  "slug": "three-billboards",
+  "title_en": "Three Billboards Outside Ebbing, Missouri",
+  "title_ar": "ثلاث لوحات خارج إيبينغ، ميزوري",
+  "original_title": "Three Billboards Outside Ebbing, Missouri",
+  "type": "movie",
+  "year": 2017,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 115,
+  "total_hours": 1.9,
+  "director_or_creator": "Martin McDonagh",
+  "country_ar": "المملكة المتحدة / الولايات المتحدة",
+  "school": "بريطاني",
+  "network": "سينما عالمية",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "دراما",
+    "كوميديا سوداء",
+    "جريمة"
+  ],
+  "mood": "comedy",
+  "artwork": "assets/art/comedy.webp",
+  "imdb_id": "tt5027774",
+  "imdb_rating": 8.1,
+  "imdb_votes": 584000,
+  "tmdb_id": 359940,
+  "tmdb_kind": "movie",
+  "trailer_youtube": "Jit3YhGx5pU",
+  "awards_badge": "جائزتا أوسكار (فرانسيس مكدورماند + سام روكويل)",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "gem",
+  "why_worth_your_night": "من مخرج In Bruges! أم عنيدة في بلدة أمريكية صغيرة بتأجّر ٣ لوحات إعلانية ضخمة على الطريق السريع عشان تحرج رئيس الشرطة وتفكّر البلدة كلها بقضية بنتها اللي لسه ما اتحلتش. كتابة مارتن ماكدونا هنا سحر خالص: بتضحكك من حدة الحوار وبعدها بثانية تخطف قلبك بصدق إنساني نادر.",
+  "vibe_and_pace": "إيقاع رشيق وحوارات لاذعة وممتعة جداً، مزيج عبقري بين الغضب والكوميديا السوداء والرحمة.",
+  "if_you_liked": [
+    {
+      "title": "In Bruges",
+      "note": "نفس الكاتب والمخرج مارتن ماكدونا ونفس الحوار الذكي الساخر"
+    },
+    {
+      "title": "Fargo",
+      "note": "نفس روح البلدة الصغيرة والشخصيات الغريبة والحادة"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "أي ليلة عايز فيها فيلم حواراته ذكية ومليان طاقة وتمثيل أسطوري",
+    "with_whom_ar": "مع أصحابك أو شريكك — ممتع جداً للفرجة الجماعية والنقاش",
+    "tonight_verdict_ar": "أوسكارين مستحقين عن جدارة (IMDb ٨.١) — فيلم متكامل وممتع من أول دقيقة لآخر لقطة."
+  },
+  "providers_eg": {
+    "flatrate": [
+      "Disney+"
+    ],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": true
+  },
+  "where_to_watch": [
+    "Disney+"
+  ],
+  "discussion_questions": [
+    "شخصية رئيس الشرطة ويلوبي (وودي هارلسون) — إزاي الفيلم خلاك تفهمه وتتعاطف معاه رغم إنك واقف في صف الأم؟",
+    "إيه أكتر مشهد تحوّل في شخصية ديكسون (سام روكويل) عجبك؟",
+    "شايف إن اللوحات الإعلانية كانت وسيلة عادلة للضغط ولا فتحت جروح تانية في البلدة؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/three-billboards.webp",
+  "backdrop": "assets/backdrops/three-billboards.webp",
+  "palette": {
+    "dominant": "#262d39",
+    "vibrant": "#34348c",
+    "muted": "#49515b"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

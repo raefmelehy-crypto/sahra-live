@@ -16,7 +16,9 @@ import { icon } from "../icons.js";
 import {
   addLeagueFriend,
   addNomination,
+  clearTitleRating,
   loadState,
+  markTitleWatchedWithReplacement,
   removeNomination,
   updateTitleEntry,
 } from "../storage.js";
@@ -106,7 +108,12 @@ function openVipCardModal(blobUrl, onShare, onDownload) {
   overlay.querySelector("#btn-vip-download")?.addEventListener("click", () => onDownload());
 }
 
-export async function renderChallengeView(container, titles, urlParams) {
+export async function renderChallengeView(
+  container,
+  titles,
+  urlParams,
+  { reservePool = [], onCatalogMutated = null } = {}
+) {
   const urlName = (urlParams?.get("to") || "").trim();
   if (urlName && !customNickname) {
     customNickname = urlName;
@@ -148,6 +155,7 @@ export async function renderChallengeView(container, titles, urlParams) {
           });
 
     let seenCount = 0;
+    let ratedCount = 0;
     let strongCount = 0;
     let interestedCount = 0;
     let answeredCount = 0;
@@ -158,7 +166,10 @@ export async function renderChallengeView(container, titles, urlParams) {
       answeredCount += 1;
       if (e.status === "seen") {
         seenCount += 1;
-        if (clampRating(e.rating ?? 7.5) >= 7.0) strongCount += 1;
+        if (e.rating != null) {
+          ratedCount += 1;
+          if (clampRating(e.rating) >= 7.0) strongCount += 1;
+        }
       } else if (e.status === "interested") {
         interestedCount += 1;
       }
@@ -176,7 +187,7 @@ export async function renderChallengeView(container, titles, urlParams) {
       catalog: eligibleTitles,
     });
     const compareUrl =
-      seenCount > 0 ? buildCompareUrl(window.location.href, encodedShare) : "";
+      ratedCount > 0 ? buildCompareUrl(window.location.href, encodedShare) : "";
 
     const waMessage = buildChallengeWhatsAppText({
       recipientName: displayName,
@@ -320,8 +331,9 @@ export async function renderChallengeView(container, titles, urlParams) {
             .map((item, idx) => {
               const entry = state.entries[item.slug] || {};
               const st = entry.status || "";
-              const r = clampRating(entry.rating ?? 7.5);
-              const strong = st === "seen" && r >= 7.0;
+              const hasRating = entry.rating != null;
+              const r = hasRating ? clampRating(entry.rating) : 7.5;
+              const strong = st === "seen" && hasRating && r >= 7.0;
 
               return `
                 <article class="challenge-item ${st ? `status-${st}` : ""}" data-slug="${escapeHtml(item.slug)}">
@@ -343,7 +355,7 @@ export async function renderChallengeView(container, titles, urlParams) {
                   </div>
 
                   <div class="challenge-actions" role="group" aria-label="حالة مشاهدة ${escapeHtml(item.title_ar)}">
-                    <button type="button" class="status-btn ${st === "seen" ? "is-seen" : ""}" data-ch-action="seen" data-slug="${escapeHtml(item.slug)}">
+                    <button type="button" class="status-btn ${st === "seen" ? "is-seen" : ""}" data-ch-action="seen" data-slug="${escapeHtml(item.slug)}" data-type="${escapeHtml(item.type)}" data-title="${escapeHtml(item.title_ar)}">
                       ✓ شفته
                     </button>
                     <button type="button" class="status-btn ${st === "interested" ? "is-interested" : ""}" data-ch-action="interested" data-slug="${escapeHtml(item.slug)}">
@@ -359,8 +371,16 @@ export async function renderChallengeView(container, titles, urlParams) {
                       ? `
                     <div class="rating-box" data-rating-box="${escapeHtml(item.slug)}">
                       <div class="rating-top-row">
-                        <span class="rating-value-display" data-rating-label="${escapeHtml(item.slug)}">${formatScoreAr(r)} / ١٠</span>
-                        ${strong ? `<span class="rating-strong-badge">ترشيح قوي للسهرة!</span>` : `<span class="badge badge-muted">أقل من ٧.٠</span>`}
+                        <span class="rating-value-display" data-rating-label="${escapeHtml(item.slug)}">
+                          ${hasRating ? `${formatScoreAr(r)} / ١٠` : "✓ شفته (بدون تقييم — اختياري)"}
+                        </span>
+                        ${
+                          hasRating
+                            ? strong
+                              ? `<span class="rating-strong-badge">ترشيح قوي للسهرة!</span>`
+                              : `<span class="badge badge-muted">أقل من ٧.٠</span>`
+                            : `<span class="badge badge-muted">اختياري</span>`
+                        }
                       </div>
                       <div class="rating-stepper-row">
                         <button type="button" class="step-btn" data-step="-0.1" data-slug="${escapeHtml(item.slug)}" aria-label="إنقاص التقييم 0.1">-٠.١</button>
@@ -380,9 +400,14 @@ export async function renderChallengeView(container, titles, urlParams) {
                         ${[5.5, 6.7, 7.0, 7.5, 8.4, 9.2]
                           .map(
                             (q) =>
-                              `<button type="button" class="quick-score-btn ${Math.abs(r - q) < 0.05 ? "is-active" : ""}" data-quick="${q}" data-slug="${escapeHtml(item.slug)}">${formatScoreAr(q)}</button>`
+                              `<button type="button" class="quick-score-btn ${hasRating && Math.abs(r - q) < 0.05 ? "is-active" : ""}" data-quick="${q}" data-slug="${escapeHtml(item.slug)}">${formatScoreAr(q)}</button>`
                           )
                           .join("")}
+                        ${
+                          hasRating
+                            ? `<button type="button" class="quick-score-btn" data-clear-rating="${escapeHtml(item.slug)}">بدون تقييم</button>`
+                            : ""
+                        }
                       </div>
                     </div>
                   `
@@ -544,7 +569,7 @@ export async function renderChallengeView(container, titles, urlParams) {
                         <img src="${escapeHtml(resolvePosterUrl(p, "w342"))}" alt="" loading="lazy" decoding="async" />
                         <div>
                           <strong>${escapeHtml(p.title_ar)}</strong>
-                          <span>${done ? `✓ ${formatScoreAr(state.entries[p.slug].rating)}` : `★ ${formatScoreAr(p.imdb_rating)}`}</span>
+                          <span>${done ? (state.entries[p.slug].rating != null ? `✓ ${formatScoreAr(state.entries[p.slug].rating)}` : "✓ شفته") : `★ ${formatScoreAr(p.imdb_rating)}`}</span>
                         </div>
                       </a>
                     `;
@@ -596,15 +621,27 @@ export async function renderChallengeView(container, titles, urlParams) {
       });
     });
 
-    // Bind status actions
+    // Bind status actions (with strict 1-for-1 replacement when marked "seen"!)
     container.querySelectorAll("[data-ch-action]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        updateTitleEntry(btn.dataset.slug, { status: btn.dataset.chAction });
+      btn.addEventListener("click", async () => {
+        const action = btn.dataset.chAction;
+        const slug = btn.dataset.slug;
+        if (action === "seen") {
+          const itemType = btn.dataset.type || eligibleTitles.find((t) => t.slug === slug)?.type || "movie";
+          const titleAr = btn.dataset.title || "";
+          const res = markTitleWatchedWithReplacement(slug, itemType, reservePool);
+          if (res.unlocked) {
+            if (onCatalogMutated) await onCatalogMutated();
+            showToast(`✓ خلاص شفت «${titleAr}»! بدّلناهولك بـ «${res.unlocked.title_ar}» في المخزون`);
+          }
+        } else {
+          updateTitleEntry(slug, { status: action });
+        }
         renderInner();
       });
     });
 
-    // Bind decimal rating controls
+    // Bind decimal rating controls (optional!)
     const applyRating = (slug, val) => {
       updateTitleEntry(slug, { status: "seen", rating: clampRating(val) });
       renderInner();
@@ -621,6 +658,12 @@ export async function renderChallengeView(container, titles, urlParams) {
     });
     container.querySelectorAll("[data-quick]").forEach((btn) => {
       btn.addEventListener("click", () => applyRating(btn.dataset.slug, btn.dataset.quick));
+    });
+    container.querySelectorAll("[data-clear-rating]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearTitleRating(btn.dataset.clearRating);
+        renderInner();
+      });
     });
 
     // Live VIP Cinema Ticket Card Preview + Share/Download

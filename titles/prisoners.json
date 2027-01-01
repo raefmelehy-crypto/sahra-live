@@ -1,0 +1,78 @@
+{
+  "slug": "prisoners",
+  "title_en": "Prisoners",
+  "title_ar": "سجناء",
+  "original_title": "Prisoners",
+  "type": "movie",
+  "year": 2013,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 153,
+  "total_hours": 2.5,
+  "director_or_creator": "Denis Villeneuve",
+  "country_ar": "الولايات المتحدة",
+  "school": "أمريكي/منصات",
+  "network": "سينما عالمية",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "جريمة",
+    "غموض",
+    "تشويق نفسي"
+  ],
+  "mood": "mystery",
+  "artwork": "assets/art/mystery.webp",
+  "imdb_id": "tt1392214",
+  "imdb_rating": 8.2,
+  "imdb_votes": 872000,
+  "tmdb_id": 146233,
+  "tmdb_kind": "movie",
+  "trailer_youtube": "bpXfcTF6iVk",
+  "awards_badge": "ترشيح أوسكار للتصوير (روجر ديكنز)",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "anchor",
+  "why_worth_your_night": "ديني فيلنوف (مخرج Sicario وIncendies) في فيلم تحقيقات بوليسي خانق ومطر بارد يخليك تنسى الوقت! لما طفلتين بيختفوا في يوم عيد الشكر في بلدة أمريكية رمادية، المحقق الذكي (جيك جيلنهال) بيسابق الزمن بينما الأب المكسور (هيو جاكمان) بيقرر ياخد المسألة بإيده.",
+  "vibe_and_pace": "ساعتين ونص من التوتر النقي بدون ذرة تراخي، وتصوير روجر ديكنز المطير بيغمرك في الجو.",
+  "if_you_liked": [
+    {
+      "title": "Sicario",
+      "note": "نفس المخرج ديني فيلنوف ونفس المصور العبقري روجر ديكنز"
+    },
+    {
+      "title": "Memories of Murder",
+      "note": "نفس الهوس بالتحقيق في قضية غامضة وسط أجواء ممطرة"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "ليلة ويكند صافية — فيلم ثقيل ومشدود من أول ١٠ دقايق",
+    "with_whom_ar": "لوحدك أو مع شريك بيحب أفلام التحقيقات والغموض الجاد",
+    "tonight_verdict_ar": "من أقوى أفلام التشويق البوليسي في القرن الـ ٢١ (IMDb ٨.٢) — أداء هيو جاكمان وجيك جيلنهال لا يُنسى."
+  },
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV"
+    ],
+    "checked": "2027-01-01",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+  },
+  "where_to_watch": [],
+  "discussion_questions": [
+    "هل تعاطفت مع تصرفات الأب (هيو جاكمان) رغم خطورتها، ولا كنت شايف إن المحقق لوكي هو اللي صح؟",
+    "تفاصيل لغة الجسد الصغيرة عند جيك جيلنهال (زي رمش العين والتاتو) — لفتت نظرك إزاي؟",
+    "إيه أكتر مشهد تحقيق في الفيلم حسّيت فيه بقلق حقيقي؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/prisoners.webp",
+  "backdrop": "assets/backdrops/prisoners.webp",
+  "palette": {
+    "dominant": "#374251",
+    "vibrant": "#10298c",
+    "muted": "#54575b"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

@@ -35,8 +35,8 @@ export function encodeShareRatings({ name = "", entries = {}, nominations = [], 
   );
   const r = {};
   for (const [slug, e] of Object.entries(entries || {})) {
-    if (e?.status === "seen" && validSlugs.has(slug)) {
-      r[slug] = clampRating(e.rating ?? 7.5);
+    if (e?.status === "seen" && e.rating != null && validSlugs.has(slug)) {
+      r[slug] = clampRating(e.rating);
     }
   }
   const m = [];
@@ -117,8 +117,8 @@ export function computeTasteCompatibility(myEntries = {}, friendRatings = {}, ca
     const myE = myEntries[slug];
     const item = bySlug.get(slug);
     if (!item || Number(item.imdb_rating || 0) < 7.0) continue;
-    if (myE?.status === "seen") {
-      const myScore = clampRating(myE.rating ?? 7.5);
+    if (myE?.status === "seen" && myE.rating != null) {
+      const myScore = clampRating(myE.rating);
       const diff = Math.abs(myScore - fScore);
       common.push({ item, myScore, friendScore: fScore, diff });
     }
@@ -174,8 +174,11 @@ export function computeTasteRadar(ratingsOrEntries = {}, catalog = []) {
     if (typeof val === "number") {
       scores[slug] = clampRating(val);
     } else if (val && typeof val === "object") {
-      if (val.status === "seen") scores[slug] = clampRating(val.rating ?? 7.5);
-      else if (val.status === "interested") scores[slug] = 7.4; // soft positive weight
+      if (val.status === "seen") {
+        scores[slug] = val.rating != null ? clampRating(val.rating) : 7.2;
+      } else if (val.status === "interested") {
+        scores[slug] = 7.4; // soft positive weight
+      }
     }
   }
 

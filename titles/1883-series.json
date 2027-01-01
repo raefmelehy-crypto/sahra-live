@@ -1,0 +1,79 @@
+{
+  "slug": "1883-series",
+  "title_en": "1883",
+  "title_ar": "رحلة ١٨٨٣",
+  "original_title": "1883",
+  "type": "limited_series",
+  "year": 2021,
+  "seasons": 1,
+  "episodes": 10,
+  "runtime_mins": 58,
+  "total_hours": 9.7,
+  "director_or_creator": "Taylor Sheridan",
+  "country_ar": "الولايات المتحدة",
+  "school": "أمريكي/منصات",
+  "network": "Paramount+",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "دراما ويسترن",
+    "مغامرة",
+    "رحلة بقاء"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_id": "tt13991232",
+  "imdb_rating": 8.6,
+  "imdb_votes": 146000,
+  "tmdb_id": 118357,
+  "tmdb_kind": "tv",
+  "trailer_youtube": "dbyxdYKhC7U",
+  "awards_badge": "ترشيحات إيمي + أداء سام إليوت المذهل",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "gem",
+  "why_worth_your_night": "ملحمة ويسترن مستقلة تماماً بموسم واحد مقفول، حتى لو عمرك ما شفت Yellowstone! قافلة مهاجرين بتعبر السهول الأمريكية القاسية بحثاً عن حياة جديدة، مع تصوير طبيعي يخطف الأنفاس وحوارات شاعرية وحضور طاغي لسام إليوت وتيم ماكجرو.",
+  "vibe_and_pace": "سفر بري مهيب وشاعري، مزيج متوازن بين قسوة الطريق ودفء العلاقات الإنسانية.",
+  "if_you_liked": [
+    {
+      "title": "American Primeval",
+      "note": "نفس قسوة الغرب الأمريكي القديم بس بروح شاعرية وأكثر إنسانية"
+    },
+    {
+      "title": "The English",
+      "note": "نفس اللوحات البصرية الواسعة والرحلة المصيرية"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "سهرة شتوية هادية على شاشة كبيرة عشان تستمتع بالمناظر الطبيعية",
+    "with_whom_ar": "لوحدك أو مع شريك بيحب الدراما الملحمية الهادية والعميقة",
+    "tonight_verdict_ar": "من أجمل وأصدق مسلسلات الموسم الواحد في السنوات الأخيرة — الحلقة الأولى هتاخدك جوه الرحلة فوراً."
+  },
+  "providers_eg": {
+    "flatrate": [
+      "OSN+"
+    ],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": true
+  },
+  "where_to_watch": [
+    "OSN+"
+  ],
+  "discussion_questions": [
+    "هل حسّيت إن السرد الصوتي في المسلسل أضاف روح شاعرية للرحلة ولا كنت تفضّل صمت أكتر؟",
+    "أكتر قرار صعب في الرحلة حسّيت إنه كان الأصدق إنسانياً؟",
+    "شخصية الكابتن شيا (سام إليوت) — إيه اللي خلاها قريبة للقلب كده؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/1883-series.webp",
+  "backdrop": "assets/backdrops/1883-series.webp",
+  "palette": {
+    "dominant": "#514c36",
+    "vibrant": "#798c48",
+    "muted": "#5b5849"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

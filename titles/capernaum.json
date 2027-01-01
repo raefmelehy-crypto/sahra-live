@@ -1,0 +1,78 @@
+{
+  "slug": "capernaum",
+  "title_en": "Capernaum",
+  "title_ar": "كفر ناحوم",
+  "original_title": "كفر ناحوم",
+  "type": "movie",
+  "year": 2018,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 126,
+  "total_hours": 2.1,
+  "director_or_creator": "نادين لبكي (Nadine Labaki)",
+  "country_ar": "لبنان",
+  "school": "عربي/مصري",
+  "network": "سينما عربية",
+  "language_ar": "العربية",
+  "genres_ar": [
+    "دراما إنسانية",
+    "سينما عربية",
+    "محاكمة"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_id": "tt8267604",
+  "imdb_rating": 8.4,
+  "imdb_votes": 116000,
+  "tmdb_id": 517814,
+  "tmdb_kind": "movie",
+  "trailer_youtube": "ULUo0048xZE",
+  "awards_badge": "جائزة لجنة التحكيم في كان + ترشيح أوسكار",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "anchor",
+  "why_worth_your_night": "فخر السينما العربية المعاصرة وتقييم ٨.٤ على IMDb! طفل لبناني ذكي وشجاع عمره ١٢ سنة بيقف قدام القاضي عشان يرفع قضية على أهله في شوارع بيروت القاسية. نادين لبكي قدّمت فيلماً صادقاً لحد الوجع، بتمثيل طبيعي مذهل للطفل زين الرفيع هيخلي قلبك يتعلّق بكل مشهد.",
+  "vibe_and_pace": "واقعية نابضة بالحياة، مزيج من خفة ظل طفولية وبراءة وسط ظروف صعبة جداً.",
+  "if_you_liked": [
+    {
+      "title": "The Insult",
+      "note": "نفس الصدق اللبناني والعمق الإنساني في قاعة المحكمة"
+    },
+    {
+      "title": "A Separation",
+      "note": "نفس الدراما الاجتماعية القريبة من واقعنا وقوة الأداء الطبيعي"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "سهرة هادية لما تكون في مود لفيلم إنساني عظيم يسيب أثر حقيقي",
+    "with_whom_ar": "مع العيلة أو شريك أو لوحدك — فيلم إنساني عالمي",
+    "tonight_verdict_ar": "أعلى فيلم عربي حديث تقييماً على IMDb — تجربة إنسانية عظيمة تستاهل سهرتك فعلاً."
+  },
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV"
+    ],
+    "checked": "2027-01-01",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+  },
+  "where_to_watch": [],
+  "discussion_questions": [
+    "إيه أكتر مشهد للطفل زين حسّيت فيه إن عنده حكمة أكبر من سنه بكتير؟",
+    "إزاي شفت علاقة زين بالطفل الصغير يونس وسط فوضى المدينة؟",
+    "لو كنت مكان القاضي في المحكمة، كنت هتحكم بإيه في القضية دي؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/capernaum.webp",
+  "backdrop": "assets/backdrops/capernaum.webp",
+  "palette": {
+    "dominant": "#72594e",
+    "vibrant": "#357f93",
+    "muted": "#5b5451"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

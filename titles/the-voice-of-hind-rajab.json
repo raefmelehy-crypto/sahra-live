@@ -1,0 +1,76 @@
+{
+  "slug": "the-voice-of-hind-rajab",
+  "title_en": "The Voice of Hind Rajab",
+  "title_ar": "صوت هند رجب",
+  "original_title": "The Voice of Hind Rajab",
+  "type": "movie",
+  "year": 2025,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 95,
+  "total_hours": 1.6,
+  "director_or_creator": "كوثر بن هنية (Kaouther Ben Hania)",
+  "country_ar": "تونس / إنتاج عربي",
+  "school": "عربي/مصري",
+  "network": "سينما عربية عالمية",
+  "language_ar": "العربية",
+  "genres_ar": [
+    "دراما واقعية",
+    "سينما عربية",
+    "إنساني"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_id": "tt36943034",
+  "imdb_rating": 8.2,
+  "imdb_votes": 12000,
+  "tmdb_id": 1445102,
+  "tmdb_kind": "movie",
+  "trailer_youtube": "JkeKrG0YONQ",
+  "awards_badge": "إشادة المهرجانات العالمية ٢٠٢٥ (كوثر بن هنية)",
+  "rarity_tier": "جديد ٢٠٢٥",
+  "challenge_tier": "gem",
+  "is_new": true,
+  "why_worth_your_night": "عمل سينمائي عربي مؤثر ومهيب للمخرجة التونسية المرشحة للأوسكار كوثر بن هنية (٢٠٢٥)! بيتتبع ساعات الانتظار العصيبة داخل غرفة عمليات الهلال الأحمر وهم بيحاولوا بكل ما يملكون إبقاء الاتصال والوصول للطفلة هند رجب، بلغة سينمائية محترمة ومشدودة الأعصاب بتركز على إنسانية المسعفين وشجاعتهم.",
+  "vibe_and_pace": "ساعة ونص مركزة ومحبوسة الأنفاس في مكان واحد، بصدق إنساني عالي جداً بعيد عن أي استعراض.",
+  "if_you_liked": [
+    {
+      "title": "Capernaum",
+      "note": "نفس الصدق العربي الإنساني العميق اللي بيهز الضمير"
+    },
+    {
+      "title": "The Guilty",
+      "note": "نفس التوتر السينمائي المكثّف داخل غرفة اتصالات الطوارئ"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "وقت هادي تكون مستعد فيه لعمل إنساني واقعي ومؤثر جداً",
+    "with_whom_ar": "لوحدك أو مع شخص قريب تشاركوا التأمل والحديث بعده",
+    "tonight_verdict_ar": "أهم عمل عربي في ٢٠٢٥ (IMDb ٨.٢) — شهادة سينمائية وإنسانية رفيعة المستوى."
+  },
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": false,
+    "note_ar": "عرض مهرجانات ٢٠٢٥–٢٠٢٦ — التوفّر على المنصات في مصر غير مؤكد حالياً."
+  },
+  "where_to_watch": [],
+  "discussion_questions": [
+    "إزاي نجحت كوثر بن هنية في نقل حجم التوتر والإنسانية من داخل غرفة الاتصالات فقط؟",
+    "أكتر لحظة في أداء فريق الهلال الأحمر أثرت فيك؟",
+    "برأيك، إيه الدور اللي تقدر السينما الصادقة تلعبه في حفظ القصص الإنسانية؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/the-voice-of-hind-rajab.webp",
+  "backdrop": "assets/backdrops/the-voice-of-hind-rajab.webp",
+  "palette": {
+    "dominant": "#525237",
+    "vibrant": "#10638c",
+    "muted": "#5b5b4f"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01"
+}

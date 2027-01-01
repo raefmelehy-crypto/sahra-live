@@ -133,16 +133,17 @@ export function buildChallengeWhatsAppText({
         title_ar: t.title_ar,
         title_en: t.title_en,
         type: t.type,
-        rating: clampRating(entry.rating ?? 7.5),
+        rating: entry.rating != null ? clampRating(entry.rating) : null,
       });
     } else if (entry.status === "interested") {
       interested.push(t);
     }
   }
 
-  seen.sort((a, b) => b.rating - a.rating);
-  const strongPicks = seen.filter((s) => s.rating >= 7.0);
-  const otherSeen = seen.filter((s) => s.rating < 7.0);
+  seen.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1));
+  const strongPicks = seen.filter((s) => s.rating != null && s.rating >= 7.0);
+  const otherSeen = seen.filter((s) => s.rating != null && s.rating < 7.0);
+  const unratedSeen = seen.filter((s) => s.rating == null);
 
   // Filter out any nomination below IMDb 7.0
   const validNominations = (nominations || []).filter(
@@ -182,6 +183,14 @@ export function buildChallengeWhatsAppText({
     lines.push(`✓ أعمال تانية شفتها (أقل من ٧.٠):`);
     for (const item of otherSeen) {
       lines.push(`• ${item.title_ar} (${item.title_en}) — ${formatScoreAr(item.rating)} / ١٠`);
+    }
+  }
+
+  if (unratedSeen.length > 0) {
+    lines.push("");
+    lines.push(`✓ أعمال شفتها (بدون تقييم):`);
+    for (const item of unratedSeen) {
+      lines.push(`• ${item.title_ar} (${item.title_en})`);
     }
   }
 
@@ -250,6 +259,7 @@ export async function copyToClipboard(text) {
 export function showToast(message) {
   const region = document.getElementById("toast-region");
   if (!region) return;
+  region.innerHTML = "";
   const el = document.createElement("div");
   el.className = "toast";
   el.textContent = message;

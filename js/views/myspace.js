@@ -7,6 +7,7 @@
  * - «عن سهرة والمصادر» with mandatory TMDB disclaimer + JustWatch + IMDb attribution (P0 #5)
  */
 
+import { getReserveStats } from "../catalog.js";
 import { generateTitleWithGemini } from "../gemini.js";
 import { icon } from "../icons.js";
 import {
@@ -30,11 +31,14 @@ import {
   toArabicDigits,
 } from "../utils.js";
 
-export function renderMySpaceView(container, titles, onCatalogMutated) {
+export function renderMySpaceView(container, titles, onCatalogMutated, { reservePool = [] } = {}) {
   const renderInner = () => {
     const state = loadState();
     const hasKey = Boolean(getGeminiApiKey());
     const showBackupNudge = needsMonthlyBackupNudge();
+    const reserveStats = getReserveStats(reservePool, state);
+    const activeStockCount = titles.filter((t) => state.entries[t.slug]?.status !== "seen").length;
+    const seenArchiveCount = titles.filter((t) => state.entries[t.slug]?.status === "seen").length;
 
     const notedTitles = titles
       .map((t) => ({ title: t, entry: state.entries[t.slug] }))
@@ -53,7 +57,39 @@ export function renderMySpaceView(container, titles, onCatalogMutated) {
     container.innerHTML = `
       <section class="section-block">
         <h1 class="page-title">مساحتي الخاصة</h1>
-        <p class="section-sub">أضف أعمال جديدة لمكتبتك، احفظ ملاحظاتك، وخد نسخة احتياطية كاملة في أي وقت (كل بياناتك على جهازك فقط).</p>
+        <p class="section-sub">أضف أعمال جديدة لمكتبتك، تابع مخزونك النشط والبدائل الاحتياطية، وخد نسخة احتياطية كاملة في أي وقت (كل بياناتك على جهازك فقط).</p>
+      </section>
+
+      <!-- Stock Cap & Reserve Vault Status Panel -->
+      <section class="section-block panel" aria-labelledby="stock-vault-heading">
+        <div class="badge-row" style="margin-bottom:6px;">
+          <span class="badge badge-replacement">قاعدة المخزون الثابت (١ قصاد ١)</span>
+        </div>
+        <h2 id="stock-vault-heading" class="section-title" style="margin-bottom:6px;">مخزونك النشط والاحتياطي</h2>
+        <p class="section-sub" style="margin-bottom:12px;">
+          طول ما ما قلتش «شفته»، المخزون النشط بيفضل ثابت بدون زحمة اقتراحات جديدة. وأول ما تقول «شفته» (بتقييم أو بدون تقييم)، بيتشال من المقترحات وبيتفتحلك فوراً بديل جديد من نفس النوع!
+        </p>
+        <div class="stats-strip">
+          <div class="stat-tile">
+            <span class="stat-num">${toArabicDigits(activeStockCount)}</span>
+            <span class="stat-label">مقترح نشط حالياً</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num">${toArabicDigits(seenArchiveCount)}</span>
+            <span class="stat-label">أرشيف اللي شفته</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num">${toArabicDigits(reserveStats.unlockedCount)}</span>
+            <span class="stat-label">بدائل انفتحتلك</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num">${toArabicDigits(reserveStats.remaining)}</span>
+            <span class="stat-label">متبقي في الاحتياطي</span>
+          </div>
+        </div>
+        <p class="helper-text" style="margin:6px 0 0;">
+          الاحتياطي المتبقي: <strong>${toArabicDigits(reserveStats.remainingMovies)}</strong> فيلم + <strong>${toArabicDigits(reserveStats.remainingSeries)}</strong> ميني سيريز جاهزين للتبديل الفوري أوفلاين.
+        </p>
       </section>
 
       ${
@@ -177,29 +213,38 @@ export function renderMySpaceView(container, titles, onCatalogMutated) {
         }
       </section>
 
-      <!-- Private Notes & Ratings Overview -->
+      <!-- Private Notes, Watched Archive & Replacements Overview -->
       <section class="section-block panel" aria-labelledby="notes-heading">
-        <h2 id="notes-heading" class="section-title" style="margin-bottom:6px;">ملاحظاتي وتقييماتي الخاصة</h2>
+        <h2 id="notes-heading" class="section-title" style="margin-bottom:6px;">أرشيف اللي شفته وملاحظاتي الخاصة</h2>
         ${
           notedTitles.length === 0
-            ? `<p class="helper-text">لسه ما كتبتش ملاحظات أو تقييمات — افتح أي عمل من المكتبة أو التحدّي وسجّل رأيك.</p>`
+            ? `<p class="helper-text">لسه ما سجّلتش أعمال شفتها أو ملاحظات — افتح أي عمل من المكتبة أو التحدّي وسجّل رأيك.</p>`
             : `
           <div class="simple-list">
             ${notedTitles
-              .map(
-                ({ title, entry }) => `
+              .map(({ title, entry }) => {
+                const repSlug = state.replacements?.[title.slug];
+                const repTitle = repSlug ? titles.find((x) => x.slug === repSlug) : null;
+                return `
               <a href="#/title/${encodeURIComponent(title.slug)}" class="simple-list-item">
                 <div>
                   <strong>${escapeHtml(title.title_ar)}</strong> (${bdi(title.title_en)})
                   <div class="helper-text" style="margin:2px 0 0;">
-                    ${entry.status === "seen" ? `تقييمك: ${formatScoreAr(entry.rating ?? 7.5)} / ١٠` : ""}
+                    ${
+                      entry.status === "seen"
+                        ? entry.rating != null
+                          ? `✓ شفته · تقييمك: ${formatScoreAr(entry.rating)} / ١٠`
+                          : "✓ شفته (بدون تقييم)"
+                        : ""
+                    }
+                    ${repTitle ? ` · اتبدّل بـ «${escapeHtml(repTitle.title_ar)}»` : ""}
                     ${entry.note ? ` · ${escapeHtml(entry.note)}` : ""}
                   </div>
                 </div>
                 <span class="badge badge-gold">فتح ←</span>
               </a>
-            `
-              )
+            `;
+              })
               .join("")}
           </div>
         `

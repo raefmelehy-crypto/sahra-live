@@ -1,0 +1,79 @@
+{
+  "slug": "half-man",
+  "title_en": "Half Man",
+  "title_ar": "نصف رجل",
+  "original_title": "Half Man",
+  "type": "limited_series",
+  "year": 2026,
+  "seasons": 1,
+  "episodes": 6,
+  "runtime_mins": 52,
+  "total_hours": 5.2,
+  "director_or_creator": "Richard Gadd",
+  "country_ar": "المملكة المتحدة",
+  "school": "بريطاني",
+  "network": "BBC / HBO",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "دراما نفسية",
+    "دراما عائلية",
+    "كوميديا سوداء"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_id": "tt32767294",
+  "imdb_rating": 8.0,
+  "imdb_votes": 14000,
+  "tmdb_id": 259820,
+  "tmdb_kind": "tv",
+  "trailer_youtube": "egkRy1U94tA",
+  "awards_badge": "أحدث أعمال مبدع Baby Reindeer (٢٠٢٦)",
+  "rarity_tier": "جديد ٢٠٢٦",
+  "challenge_tier": "gem",
+  "is_new": true,
+  "why_worth_your_night": "عمل بريطاني جديد لعام ٢٠٢٦ من ريتشارد جاد (مبدع Baby Reindeer) وبطولة جيمي بيل! لما شقيقين منفصلين من سنين بيتقابلوا فجأة يوم فرح أحدهما، بنرجع معاهم عبر أربعين سنة في اسكتلندا نشوف إزاي الأخوّة والغيرة والظروف شكّلت كل واحد فيهم بصدق جارح وذكاء كتابي نادر.",
+  "vibe_and_pace": "دراما بريطانية جريئة وحميمة، بتتنقل بسلاسة بين الماضي والحاضر وبإيقاع سريع ومشحون بالمشاعر.",
+  "if_you_liked": [
+    {
+      "title": "Baby Reindeer",
+      "note": "نفس الصراحة النفسية الحادة والكتابة الجريئة لريتشارد جاد"
+    },
+    {
+      "title": "Normal People",
+      "note": "نفس التشريح الدقيق لعلاقة طويلة بتتغير مع الزمن"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "سهرة نص الأسبوع — ٦ حلقات قصيرة ومركزة جداً",
+    "with_whom_ar": "لوحدك أو مع شخص بيحب الدراما البريطانية العميقة والحوارات القوية",
+    "tonight_verdict_ar": "من أبرز المسلسلات القصيرة الجديدة في ٢٠٢٦ — تمثيل مذهل وكتابة تمسكك من أول حلقة."
+  },
+  "providers_eg": {
+    "flatrate": [
+      "OSN+"
+    ],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": true
+  },
+  "where_to_watch": [
+    "OSN+"
+  ],
+  "discussion_questions": [
+    "مين من الأخين تعاطفت معاه أكتر، وهل نظرتك اتغيرت مع الرجوع لذكريات الطفولة؟",
+    "إيه أكتر مشهد مواجهة بين ريتشارد جاد وجيمي بيل حسّيت بصدقه؟",
+    "تفتكر المسافة بين الإخوة بتيجي من موقف واحد كبير ولا من تراكمات صغيرة على سنين؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/half-man.webp",
+  "backdrop": "assets/backdrops/half-man.webp",
+  "palette": {
+    "dominant": "#263931",
+    "vibrant": "#bf8563",
+    "muted": "#555b58"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01"
+}

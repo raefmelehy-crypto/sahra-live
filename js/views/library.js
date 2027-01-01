@@ -23,7 +23,7 @@ const libraryFilters = {
   mood: "all",
   school: "all",
   duration: "all",
-  status: "all",
+  status: "active", // Default: active unwatched recommendations (retires watched & swaps in 1-for-1 replacements!)
   availableEg: false,
 };
 
@@ -49,16 +49,23 @@ function countActiveFilters() {
   if (libraryFilters.mood !== "all") n++;
   if (libraryFilters.school !== "all") n++;
   if (libraryFilters.duration !== "all") n++;
-  if (libraryFilters.status !== "all") n++;
+  if (libraryFilters.status !== "active") n++;
   if (libraryFilters.availableEg) n++;
   return n;
 }
 
-export function renderLibraryView(container, titles) {
+export function renderLibraryView(container, titles, { reservePool = [] } = {}) {
   const state = loadState();
   const filtered = filterCatalog(titles, libraryFilters, state.entries);
   const activeCount = countActiveFilters();
-  const egCount = titles.filter((t) => isAvailableInEgypt(t)).length;
+
+  const activePool = titles.filter((t) => state.entries[t.slug]?.status !== "seen");
+  const seenArchiveCount = titles.filter((t) => state.entries[t.slug]?.status === "seen").length;
+  const egCount = activePool.filter((t) => isAvailableInEgypt(t)).length;
+
+  const lastRep = state.lastReplacement || null;
+  const lastRepNew = lastRep ? titles.find((t) => t.slug === lastRep.replacementSlug) : null;
+  const lastRepOld = lastRep ? titles.find((t) => t.slug === lastRep.replacedSlug) : null;
 
   container.innerHTML = `
     <!-- Ultra-compact Search + Filter Button bar so 3-column poster grid starts above the fold! -->
@@ -91,15 +98,26 @@ export function renderLibraryView(container, titles) {
 
       <div class="library-status-row">
         <span class="library-count-text">
-          <strong>${toArabicDigits(filtered.length)}</strong> من ${toArabicDigits(titles.length)} عمل · بدون حرق
+          ${
+            libraryFilters.status === "seen"
+              ? `أرشيف اللي شفته: <strong>${toArabicDigits(filtered.length)}</strong> عمل`
+              : `<strong>${toArabicDigits(filtered.length)}</strong> من ${toArabicDigits(activePool.length)} عمل نشط · بدون حرق`
+          }
         </span>
         <div class="library-quick-pills">
+          <button
+            type="button"
+            class="mini-pill ${libraryFilters.status === "seen" ? "is-active" : ""}"
+            id="btn-quick-archive"
+          >
+            أرشيف اللي شفته (${toArabicDigits(seenArchiveCount)})
+          </button>
           <button
             type="button"
             class="mini-pill ${libraryFilters.availableEg ? "is-active" : ""}"
             id="btn-quick-eg"
           >
-            متاح الآن في مصر (${toArabicDigits(egCount)})
+            متاح بمصر (${toArabicDigits(egCount)})
           </button>
           ${
             activeCount > 0 || libraryFilters.query
@@ -108,6 +126,24 @@ export function renderLibraryView(container, titles) {
           }
         </div>
       </div>
+
+      ${
+        lastRepNew && libraryFilters.status === "active"
+          ? `
+        <div class="library-swap-note">
+          <span class="badge badge-replacement">بديل جديد</span>
+          <span>
+            ${
+              lastRepOld
+                ? `اتبدّل «${escapeHtml(lastRepOld.title_ar)}» بـ `
+                : "انفتحلك من الاحتياطي: "
+            }
+            <a href="#/title/${encodeURIComponent(lastRepNew.slug)}"><strong>${escapeHtml(lastRepNew.title_ar)}</strong> ←</a>
+          </span>
+        </div>
+      `
+          : ""
+      }
     </section>
 
     <!-- Poster-First 3-Column 2:3 Grid -->
@@ -115,8 +151,8 @@ export function renderLibraryView(container, titles) {
       ${
         filtered.length === 0
           ? `<div class="empty-state">
-              <p>مفيش أعمال مطابقة للفلاتر الحالية.</p>
-              <button type="button" class="btn btn-primary" id="btn-empty-reset">اعرض المكتبة كلها</button>
+              <p>${libraryFilters.status === "seen" ? "لسه ما سجّلتش أعمال في أرشيف اللي شفته." : "مفيش أعمال مطابقة للفلاتر الحالية."}</p>
+              <button type="button" class="btn btn-primary" id="btn-empty-reset">اعرض المقترحات النشطة</button>
             </div>`
           : `<div class="poster-grid" role="list">
               ${filtered
@@ -124,19 +160,21 @@ export function renderLibraryView(container, titles) {
                   const entry = state.entries[item.slug];
                   const userBadge =
                     entry?.status === "seen"
-                      ? `<span class="poster-user-dot is-seen" title="شفته">✓ ${formatScoreAr(entry.rating ?? 7.5)}</span>`
+                      ? `<span class="poster-user-dot is-seen" title="شفته">${entry.rating != null ? `✓ ${formatScoreAr(entry.rating)}` : "✓ شفته"}</span>`
                       : entry?.status === "interested"
                         ? `<span class="poster-user-dot is-interested" title="يشدّني">يشدّني</span>`
                         : "";
 
-                  // Single clear badge rule: «اختيار سهرة» for top 10, OR «جديد» for fresh, OR unverified AI badge
+                  // Single clear badge rule: «بديل جديد» OR «اختيار سهرة» OR «جديد» OR unverified AI badge
                   const cornerBadge = item.is_unverified_ai
                     ? `<span class="poster-corner-pill is-ai">مُولّدة</span>`
-                    : item.is_sahra_pick
-                      ? `<span class="poster-corner-pill is-pick">اختيار سهرة</span>`
-                      : item.is_new
-                        ? `<span class="poster-corner-pill is-new">جديد</span>`
-                        : "";
+                    : item.is_replacement
+                      ? `<span class="poster-corner-pill is-replacement">بديل جديد</span>`
+                      : item.is_sahra_pick
+                        ? `<span class="poster-corner-pill is-pick">اختيار سهرة</span>`
+                        : item.is_new
+                          ? `<span class="poster-corner-pill is-new">جديد</span>`
+                          : "";
 
                   return `
                     <a
@@ -249,11 +287,12 @@ export function renderLibraryView(container, titles) {
           <div>
             <label for="filter-status" class="label-text">حالة المشاهدة</label>
             <select id="filter-status" class="select-field">
-              <option value="all" ${libraryFilters.status === "all" ? "selected" : ""}>كل الحالات</option>
-              <option value="unseen" ${libraryFilters.status === "unseen" ? "selected" : ""}>لسه ما شفتوش</option>
-              <option value="seen" ${libraryFilters.status === "seen" ? "selected" : ""}>شفته قبل كده</option>
+              <option value="active" ${libraryFilters.status === "active" ? "selected" : ""}>المقترحات النشطة (بدون اللي شفته)</option>
+              <option value="unseen" ${libraryFilters.status === "unseen" ? "selected" : ""}>لسه ما اخترتش فيه</option>
+              <option value="seen" ${libraryFilters.status === "seen" ? "selected" : ""}>أرشيف اللي شفته (${toArabicDigits(seenArchiveCount)})</option>
               <option value="interested" ${libraryFilters.status === "interested" ? "selected" : ""}>يشدّني للسهرة</option>
               <option value="skip" ${libraryFilters.status === "skip" ? "selected" : ""}>مش جوّي</option>
+              <option value="all" ${libraryFilters.status === "all" ? "selected" : ""}>الكل (النشط + الأرشيف)</option>
             </select>
           </div>
         </div>
@@ -270,12 +309,14 @@ export function renderLibraryView(container, titles) {
 
   attachPointerTilt(container);
 
+  const rerender = () => renderLibraryView(container, titles, { reservePool });
+
   const searchInput = container.querySelector("#library-search");
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       const pos = e.target.selectionStart;
       libraryFilters.query = e.target.value;
-      renderLibraryView(container, titles);
+      rerender();
       const nextInput = container.querySelector("#library-search");
       if (nextInput) {
         nextInput.focus();
@@ -286,7 +327,7 @@ export function renderLibraryView(container, titles) {
 
   const toggleSheet = (open) => {
     sheetOpen = open;
-    renderLibraryView(container, titles);
+    rerender();
   };
 
   container.querySelector("#btn-open-filters")?.addEventListener("click", () => toggleSheet(true));
@@ -294,34 +335,39 @@ export function renderLibraryView(container, titles) {
   container.querySelector("#btn-apply-sheet")?.addEventListener("click", () => toggleSheet(false));
   container.querySelector("#filter-sheet-backdrop")?.addEventListener("click", () => toggleSheet(false));
 
+  container.querySelector("#btn-quick-archive")?.addEventListener("click", () => {
+    libraryFilters.status = libraryFilters.status === "seen" ? "active" : "seen";
+    rerender();
+  });
+
   container.querySelector("#btn-quick-eg")?.addEventListener("click", () => {
     libraryFilters.availableEg = !libraryFilters.availableEg;
-    renderLibraryView(container, titles);
+    rerender();
   });
 
   container.querySelector("#filter-available-eg")?.addEventListener("change", (e) => {
     libraryFilters.availableEg = e.target.checked;
-    renderLibraryView(container, titles);
+    rerender();
   });
 
   container.querySelectorAll("[data-filter-type]").forEach((btn) => {
     btn.addEventListener("click", () => {
       libraryFilters.type = btn.dataset.filterType;
-      renderLibraryView(container, titles);
+      rerender();
     });
   });
 
   container.querySelectorAll("[data-filter-mood]").forEach((btn) => {
     btn.addEventListener("click", () => {
       libraryFilters.mood = btn.dataset.filterMood;
-      renderLibraryView(container, titles);
+      rerender();
     });
   });
 
   const bindSelect = (id, key) => {
     container.querySelector(`#${id}`)?.addEventListener("change", (e) => {
       libraryFilters[key] = e.target.value;
-      renderLibraryView(container, titles);
+      rerender();
     });
   };
   bindSelect("filter-school", "school");
@@ -334,10 +380,10 @@ export function renderLibraryView(container, titles) {
     libraryFilters.mood = "all";
     libraryFilters.school = "all";
     libraryFilters.duration = "all";
-    libraryFilters.status = "all";
+    libraryFilters.status = "active";
     libraryFilters.availableEg = false;
     sheetOpen = false;
-    renderLibraryView(container, titles);
+    rerender();
   };
   container.querySelector("#btn-reset-filters")?.addEventListener("click", resetAction);
   container.querySelector("#btn-empty-reset")?.addEventListener("click", resetAction);

@@ -1,0 +1,79 @@
+{
+  "slug": "godless",
+  "title_en": "Godless",
+  "title_ar": "بلا رحمة",
+  "original_title": "Godless",
+  "type": "limited_series",
+  "year": 2017,
+  "seasons": 1,
+  "episodes": 7,
+  "runtime_mins": 65,
+  "total_hours": 7.6,
+  "director_or_creator": "Scott Frank",
+  "country_ar": "الولايات المتحدة",
+  "school": "أمريكي/منصات",
+  "network": "Netflix",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "ويسترن",
+    "دراما",
+    "تشويق"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_id": "tt5516154",
+  "imdb_rating": 8.2,
+  "imdb_votes": 80000,
+  "tmdb_id": 71769,
+  "tmdb_kind": "tv",
+  "trailer_youtube": "4u98XY52Rbk",
+  "awards_badge": "٣ جوائز إيمي (من مبتكر The Queen's Gambit)",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "gem",
+  "why_worth_your_night": "من نفس مؤلف ومخرج The Queen's Gambit! مجرم هارب بيلجأ لبلدة تعدين صغيرة في نيو مكسيكو بتديرها النساء بالكامل بعد حادثة منجم، بينما زعيم عصابته القديم بيدوّر عليه في كل مكان. ٧ حلقات مكتوبة ببراعة وتمثيل جبار من جيف دانييلز وميشيل دوكري.",
+  "vibe_and_pace": "إيقاع متمهل وواثق بيطبخ التوتر على نار هادية لحد مواجهة أخيرة مهيبة.",
+  "if_you_liked": [
+    {
+      "title": "The Queen's Gambit",
+      "note": "نفس المبدع سكوت فرانك ونفس أناقة الإخراج والكتابة"
+    },
+    {
+      "title": "Deadwood",
+      "note": "نفس ثراء الشخصيات وحوارات الغرب الأمريكي الحادة"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "ويكند رايق — ٧ حلقات بس بتخلص في سهرة أو اتنين",
+    "with_whom_ar": "لوحدك أو مع أصحابك اللي بيحبوا الويسترن العصري المتقن",
+    "tonight_verdict_ar": "واحد من أفضل ميني سيريز نتفليكس على الإطلاق — فخامة بصرية وتمثيل من العيار الثقيل."
+  },
+  "providers_eg": {
+    "flatrate": [
+      "Netflix"
+    ],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": true
+  },
+  "where_to_watch": [
+    "Netflix"
+  ],
+  "discussion_questions": [
+    "أداء جيف دانييلز في دور فرانك جريفين — إيه اللي خلاه واحد من أهيَب الأشرار في التلفزيون؟",
+    "إزاي شفت ديناميكية نساء بلدة لا بيل وهما بيحموا مدينتهم بنفسهم؟",
+    "أكتر مشهد بصري حسّيت إنه مرسوم كأنه لوحة سينمائية؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/godless.webp",
+  "backdrop": "assets/backdrops/godless.webp",
+  "palette": {
+    "dominant": "#4e7072",
+    "vibrant": "#d1b36c",
+    "muted": "#4d5a5b"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

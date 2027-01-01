@@ -3,7 +3,7 @@
  * - Precaches core app shell, all 34 real posters, and cinema icons for instant offline cold boot
  */
 
-const CACHE_NAME = "sahra-pwa-v3";
+const CACHE_NAME = "sahra-pwa-v4";
 
 const CORE_ASSETS = [
   "./",
@@ -27,6 +27,7 @@ const CORE_ASSETS = [
   "./js/views/swipe.js",
   "./js/views/myspace.js",
   "./data/catalog.json",
+  "./data/reserve.json",
   "./data/ratings-index.json",
   "./titles/index.json",
   "./assets/icons/favicon.png",
@@ -78,6 +79,22 @@ const CORE_ASSETS = [
   "./assets/posters/the-insult.webp",
   "./assets/posters/sentimental-value.webp",
   "./assets/posters/wild-horse-nine.webp",
+  "./assets/posters/band-of-brothers.webp",
+  "./assets/posters/1883-series.webp",
+  "./assets/posters/godless.webp",
+  "./assets/posters/half-man.webp",
+  "./assets/posters/the-pacific.webp",
+  "./assets/posters/we-own-this-city.webp",
+  "./assets/posters/the-serpent.webp",
+  "./assets/posters/midnight-mass.webp",
+  "./assets/posters/the-hunt-2012.webp",
+  "./assets/posters/capernaum.webp",
+  "./assets/posters/the-prestige.webp",
+  "./assets/posters/prisoners.webp",
+  "./assets/posters/three-billboards.webp",
+  "./assets/posters/the-intouchables.webp",
+  "./assets/posters/hamnet.webp",
+  "./assets/posters/the-voice-of-hind-rajab.webp",
 ];
 
 self.addEventListener("install", (event) => {

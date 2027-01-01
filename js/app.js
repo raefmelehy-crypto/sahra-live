@@ -2,7 +2,7 @@
  * Sahra (سهرة) v2.0 — Main App Controller, View Transitions Router, Theme Manager, & Offline SW
  */
 
-import { getCatalogMeta, loadCatalog } from "./catalog.js";
+import { getCatalogMeta, loadCatalog, loadReservePool } from "./catalog.js";
 import { runWithViewTransition } from "./effects.js";
 import { ICONS } from "./icons.js";
 import {
@@ -21,6 +21,12 @@ import { renderSwipeView } from "./views/swipe.js";
 import { renderTonightView } from "./views/tonight.js";
 
 let catalogTitles = [];
+let reservePool = [];
+
+async function refreshCatalog() {
+  catalogTitles = await loadCatalog();
+  return catalogTitles;
+}
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -95,6 +101,13 @@ async function renderCurrentRoute(useTransition = true) {
   const main = document.getElementById("app-main");
   if (!main) return;
 
+  // Always sync active stock with any newly unlocked 1-for-1 replacements
+  try {
+    catalogTitles = await loadCatalog();
+  } catch {
+    // Keep last loaded catalog
+  }
+
   // Clean up any leftover Lights-Out overlay when navigating
   document.querySelector(".lights-out-overlay")?.remove();
   document.body.classList.remove("no-scroll");
@@ -105,24 +118,36 @@ async function renderCurrentRoute(useTransition = true) {
   const performRender = async () => {
     try {
       if (route === "library") {
-        renderLibraryView(main, catalogTitles);
+        renderLibraryView(main, catalogTitles, { reservePool });
       } else if (route === "challenge") {
-        await renderChallengeView(main, catalogTitles, params);
+        await renderChallengeView(main, catalogTitles, params, {
+          reservePool,
+          onCatalogMutated: refreshCatalog,
+        });
       } else if (route === "compare") {
         await renderCompareView(main, catalogTitles, params);
       } else if (route === "swipe") {
-        renderSwipeView(main, catalogTitles, params);
-      } else if (route === "myspace") {
-        renderMySpaceView(main, catalogTitles, async () => {
-          catalogTitles = await loadCatalog();
+        renderSwipeView(main, catalogTitles, params, {
+          reservePool,
+          onCatalogMutated: refreshCatalog,
         });
+      } else if (route === "myspace") {
+        renderMySpaceView(main, catalogTitles, refreshCatalog, { reservePool });
       } else if (route === "title" && param) {
-        await renderDetailView(main, param);
+        await renderDetailView(main, param, {
+          reservePool,
+          onCatalogMutated: refreshCatalog,
+        });
       } else {
         syncNavActive("tonight");
         const meta = getCatalogMeta();
         const isFreshUpdate = hasUnseenCatalogUpdate(meta.version);
-        renderTonightView(main, catalogTitles, { meta, isFreshUpdate });
+        renderTonightView(main, catalogTitles, {
+          meta,
+          isFreshUpdate,
+          reservePool,
+          onCatalogMutated: refreshCatalog,
+        });
         if (isFreshUpdate) {
           markCatalogVersionSeen(meta.version);
           setTimeout(syncUpdateDot, 4000);
@@ -172,6 +197,7 @@ async function boot() {
   });
 
   try {
+    reservePool = await loadReservePool();
     catalogTitles = await loadCatalog();
   } catch {
     catalogTitles = [];

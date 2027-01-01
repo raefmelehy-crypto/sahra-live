@@ -12,8 +12,10 @@ const META_KEY = "sahra_client_meta_v2";
 
 function defaultState() {
   return {
-    version: 2,
-    entries: {}, // slug -> { status: 'seen'|'interested'|'skip', rating: 1.0..10.0, note: '' }
+    version: 3,
+    entries: {}, // slug -> { status: 'seen'|'interested'|'skip', rating: 1.0..10.0|null, note: '' }
+    replacements: {}, // watchedSlug -> unlockedReserveSlug (strict 1-for-1 replacement)
+    lastReplacement: null, // { replacedSlug, replacementSlug, at }
     nominations: [], // { id, imdb_id, imdb_rating, year, title, type, rating, note, createdAt }
     watchlist: [], // { id, title, type, note, createdAt }
     customTitles: [], // AI-generated titles matching Sahra schema (badged unverified)
@@ -30,6 +32,12 @@ export function loadState(storage = globalThis.localStorage) {
       ...defaultState(),
       ...parsed,
       entries: parsed.entries && typeof parsed.entries === "object" ? parsed.entries : {},
+      replacements:
+        parsed.replacements && typeof parsed.replacements === "object" ? parsed.replacements : {},
+      lastReplacement:
+        parsed.lastReplacement && typeof parsed.lastReplacement === "object"
+          ? parsed.lastReplacement
+          : null,
       nominations: Array.isArray(parsed.nominations) ? parsed.nominations : [],
       watchlist: Array.isArray(parsed.watchlist) ? parsed.watchlist : [],
       customTitles: Array.isArray(parsed.customTitles) ? parsed.customTitles : [],
@@ -87,15 +95,39 @@ export function needsMonthlyBackupNudge(storage = globalThis.localStorage) {
   return !Number.isFinite(elapsed) || elapsed > 30 * 86400000;
 }
 
+/**
+ * Update a title's local entry.
+ * NOTE (v2.2): Rating is strictly OPTIONAL even when status === "seen".
+ * Marking a work as "seen" without supplying a rating keeps rating === null.
+ */
 export function updateTitleEntry(slug, patch, storage = globalThis.localStorage) {
   const state = loadState(storage);
   const prev = state.entries[slug] || {};
   const next = { ...prev, ...patch, updatedAt: new Date().toISOString() };
-  if (next.status === "seen") {
-    next.rating = clampRating(next.rating ?? 7.5);
+
+  if (Object.prototype.hasOwnProperty.call(patch || {}, "rating")) {
+    next.rating = patch.rating === null || patch.rating === "" ? null : clampRating(patch.rating);
+  } else if (prev.rating !== undefined && prev.rating !== null) {
+    next.rating = clampRating(prev.rating);
+  } else {
+    next.rating = null;
   }
+
   state.entries[slug] = next;
   saveState(state, storage);
+  return state;
+}
+
+export function clearTitleRating(slug, storage = globalThis.localStorage) {
+  const state = loadState(storage);
+  if (state.entries[slug]) {
+    state.entries[slug] = {
+      ...state.entries[slug],
+      rating: null,
+      updatedAt: new Date().toISOString(),
+    };
+    saveState(state, storage);
+  }
   return state;
 }
 
@@ -106,6 +138,73 @@ export function clearTitleStatus(slug, storage = globalThis.localStorage) {
     saveState(state, storage);
   }
   return state;
+}
+
+/**
+ * Strict 1-for-1 Replacement Rule (v2.2):
+ * - Marks `slug` as watched (`status: "seen"`) with OPTIONAL rating (null if omitted).
+ * - If `slug` has NOT yet unlocked a replacement, immediately unlocks 1 unseen replacement
+ *   of the SAME type (`movie -> movie`, `limited_series -> limited_series`) from `reservePool`.
+ * - Never double-unlocks if the user edits rating/notes or re-clicks "seen" on the same title.
+ * - Never unlocks anything for "interested" or "skip" — active stock stays constant!
+ */
+export function markTitleWatchedWithReplacement(
+  slug,
+  itemType,
+  reservePool = [],
+  patch = {},
+  storage = globalThis.localStorage
+) {
+  const state = updateTitleEntry(slug, { ...patch, status: "seen" }, storage);
+  if (!state.replacements || typeof state.replacements !== "object") {
+    state.replacements = {};
+  }
+
+  // Already replaced earlier -> do NOT unlock another title
+  if (state.replacements[slug]) {
+    return {
+      state,
+      unlocked: null,
+      alreadyReplaced: true,
+      reserveExhausted: false,
+      existingReplacementSlug: state.replacements[slug],
+    };
+  }
+
+  const alreadyUnlocked = new Set(Object.values(state.replacements));
+  const candidate = (reservePool || []).find(
+    (r) =>
+      r &&
+      r.slug &&
+      r.slug !== slug &&
+      r.type === itemType &&
+      !alreadyUnlocked.has(r.slug) &&
+      state.entries[r.slug]?.status !== "seen"
+  );
+
+  if (!candidate) {
+    return {
+      state,
+      unlocked: null,
+      alreadyReplaced: false,
+      reserveExhausted: true,
+    };
+  }
+
+  state.replacements[slug] = candidate.slug;
+  state.lastReplacement = {
+    replacedSlug: slug,
+    replacementSlug: candidate.slug,
+    at: new Date().toISOString(),
+  };
+  saveState(state, storage);
+
+  return {
+    state,
+    unlocked: candidate,
+    alreadyReplaced: false,
+    reserveExhausted: false,
+  };
 }
 
 /**
@@ -225,9 +324,11 @@ export function exportBackupJson(storage = globalThis.localStorage) {
   saveClientMeta({ lastBackupAt: new Date().toISOString() }, storage);
   const safePayload = {
     app: "Sahra",
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     entries: state.entries,
+    replacements: state.replacements || {},
+    lastReplacement: state.lastReplacement || null,
     nominations: state.nominations,
     watchlist: state.watchlist,
     customTitles: state.customTitles,
@@ -245,8 +346,14 @@ export function importBackupJson(jsonText, storage = globalThis.localStorage) {
     throw new Error("ملف النسخة الاحتياطية غير صالح");
   }
   const clean = {
-    version: 2,
+    version: 3,
     entries: parsed.entries && typeof parsed.entries === "object" ? parsed.entries : {},
+    replacements:
+      parsed.replacements && typeof parsed.replacements === "object" ? parsed.replacements : {},
+    lastReplacement:
+      parsed.lastReplacement && typeof parsed.lastReplacement === "object"
+        ? parsed.lastReplacement
+        : null,
     nominations: Array.isArray(parsed.nominations) ? parsed.nominations : [],
     watchlist: Array.isArray(parsed.watchlist) ? parsed.watchlist : [],
     customTitles: Array.isArray(parsed.customTitles) ? parsed.customTitles : [],

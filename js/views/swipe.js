@@ -12,7 +12,11 @@ import {
 } from "../compare-codec.js";
 import { paletteStyleAttr, resolvePosterUrl } from "../effects.js";
 import { icon } from "../icons.js";
-import { loadState, updateTitleEntry } from "../storage.js";
+import {
+  loadState,
+  markTitleWatchedWithReplacement,
+  updateTitleEntry,
+} from "../storage.js";
 import {
   bdi,
   buildWhatsAppUrl,
@@ -25,7 +29,12 @@ import {
   toArabicDigits,
 } from "../utils.js";
 
-export function renderSwipeView(container, titles, urlParams) {
+export function renderSwipeView(
+  container,
+  titles,
+  urlParams,
+  { reservePool = [], onCatalogMutated = null } = {}
+) {
   let seed = (urlParams?.get("seed") || "").trim();
   const isGroupMode = Boolean(seed);
   const deck = isGroupMode
@@ -33,8 +42,9 @@ export function renderSwipeView(container, titles, urlParams) {
     : (() => {
         const st = loadState().entries;
         const unseen = titles.filter((t) => !st[t.slug]?.status);
-        const pool = unseen.length >= 4 ? unseen : titles;
-        return seededPickDeck(pool, `solo-${new Date().toISOString().slice(0, 10)}`, 10);
+        const pool = unseen.length >= 4 ? unseen : titles.filter((t) => st[t.slug]?.status !== "seen");
+        const finalPool = pool.length ? pool : titles;
+        return seededPickDeck(finalPool, `solo-${new Date().toISOString().slice(0, 10)}`, 10);
       })();
 
   let currentIdx = 0;
@@ -48,7 +58,7 @@ export function renderSwipeView(container, titles, urlParams) {
     if (dec) groupFriends.push(dec);
   }
 
-  const recordDecision = (item, action) => {
+  const recordDecision = async (item, action) => {
     if (action === "interested") {
       sessionResult.likes.push(item.slug);
       updateTitleEntry(item.slug, { status: "interested" });
@@ -57,7 +67,11 @@ export function renderSwipeView(container, titles, urlParams) {
       updateTitleEntry(item.slug, { status: "skip" });
     } else if (action === "seen") {
       sessionResult.seen.push(item.slug);
-      updateTitleEntry(item.slug, { status: "seen" });
+      const res = markTitleWatchedWithReplacement(item.slug, item.type, reservePool);
+      if (res.unlocked) {
+        if (onCatalogMutated) await onCatalogMutated();
+        showToast(`✓ شفت «${item.title_ar}» ← بدّلناهولك بـ «${res.unlocked.title_ar}»`);
+      }
     }
     currentIdx += 1;
     renderInner();

@@ -1,0 +1,78 @@
+{
+  "slug": "the-intouchables",
+  "title_en": "The Intouchables",
+  "title_ar": "المنبوذون",
+  "original_title": "Intouchables",
+  "type": "movie",
+  "year": 2011,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 112,
+  "total_hours": 1.9,
+  "director_or_creator": "Olivier Nakache & Éric Toledano",
+  "country_ar": "فرنسا",
+  "school": "فرنسي",
+  "network": "سينما فرنسية",
+  "language_ar": "الفرنسية",
+  "genres_ar": [
+    "كوميديا دافئة",
+    "دراما إنسانية",
+    "قصة حقيقية"
+  ],
+  "mood": "comedy",
+  "artwork": "assets/art/comedy.webp",
+  "imdb_id": "tt1675434",
+  "imdb_rating": 8.5,
+  "imdb_votes": 975000,
+  "tmdb_id": 77338,
+  "tmdb_kind": "movie",
+  "trailer_youtube": "34WIbmXkewU",
+  "awards_badge": "جائزة سيزار أفضل ممثل (عمر سي) · IMDb Top 50",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "anchor",
+  "why_worth_your_night": "أدفأ وألطف فيلم كوميدي-إنساني فرنسي ممكن تشوفه لما تكون عايز تفصل وتبتسم من قلبك! مبني على قصة حقيقية عن صداقة غير متوقعة بين مليونير فرنسي مثقف بيعاني من الشلل، وشاب عفوي خفيف الدم من ضواحي باريس بيشتغل معاه كمساعد شخصي — كيمياء عمر سي وفرانسوا كلوزيه هنا دهب صافي وموسيقى لودوفيكو إينودي تسحر الروح.",
+  "vibe_and_pace": "ساعتين إلا تلت من الضحك الصادق والدفء والبهجة بدون ابتذال أو ميلودراما مصطنعة.",
+  "if_you_liked": [
+    {
+      "title": "The Holdovers",
+      "note": "نفس الصداقة الإنسانية الدافئة بين شخصيتين من عالمين مختلفين"
+    },
+    {
+      "title": "Green Book",
+      "note": "نفس الكيمياء المبهجة والكوميديا الراقية المستوحاة من قصة حقيقية"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "بعد يوم شغل طويل لما تكون عايز فيلم يرفع معنوياتك ويملاك طاقة حلوة",
+    "with_whom_ar": "مع العيلة، شريكك، أو أصحابك — مضمون يعجب الكل ١٠٠٪",
+    "tonight_verdict_ar": "من أعلى ٥٠ فيلم في تاريخ IMDb (٨.٥) — جرعة سعادة ودفء سينمائي لا تُقاوَم."
+  },
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV"
+    ],
+    "checked": "2027-01-01",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+  },
+  "where_to_watch": [],
+  "discussion_questions": [
+    "ليه فيليب اختار إدريس تحديداً رغم إن سيرته الذاتية كانت أبعد ما يكون عن الوظيفة؟",
+    "إيه أكتر مشهد ضحكت فيه من قلبك بين عمر سي وفرانسوا كلوزيه؟",
+    "مشهد الأوبرا ولا مشهد الفن الحديث — مين فيهم كان أطرف؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/the-intouchables.webp",
+  "backdrop": "assets/backdrops/the-intouchables.webp",
+  "palette": {
+    "dominant": "#725f4e",
+    "vibrant": "#2e178c",
+    "muted": "#5b544e"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

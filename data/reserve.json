@@ -1,0 +1,1264 @@
+{
+  "version": "2027-01-01",
+  "schema_version": 2,
+  "rule": "1-for-1 same-type replacement unlocked ONLY when user marks an active recommendation as watched (with or without rating).",
+  "count": 16,
+  "series_count": 8,
+  "movies_count": 8,
+  "items": [
+    {
+      "slug": "band-of-brothers",
+      "title_en": "Band of Brothers",
+      "title_ar": "عصبة الإخوة",
+      "original_title": "Band of Brothers",
+      "type": "limited_series",
+      "year": 2001,
+      "seasons": 1,
+      "episodes": 10,
+      "runtime_mins": 60,
+      "total_hours": 10.0,
+      "director_or_creator": "Steven Spielberg & Tom Hanks",
+      "country_ar": "الولايات المتحدة",
+      "school": "أمريكي/منصات",
+      "network": "HBO",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "دراما تاريخية",
+        "حرب",
+        "بطولة إنسانية"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_id": "tt0185906",
+      "imdb_rating": 9.4,
+      "imdb_votes": 555000,
+      "tmdb_id": 4613,
+      "tmdb_kind": "tv",
+      "trailer_youtube": "KKRBAFlN5ww",
+      "awards_badge": "٦ جوائز إيمي + جولدن جلوب",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "anchor",
+      "why_worth_your_night": "واحد من أعظم المسلسلات القصيرة في تاريخ التلفزيون كله! بيتتبع رحلة سرية إيزي من التدريب الشاق لحد قلب أوروبا في الحرب العالمية التانية، بتصوير سينمائي ضخم وإنسانية صادقة بتخليك تحفظ اسم وملامح كل جندي وتعيش معاهم لحظة بلحظة.",
+      "vibe_and_pace": "إنتاج HBO أسطوري، إيقاع متماسك، وكل حلقة بتاخدك لزاوية إنسانية مختلفة بقوة فيلم سينمائي كامل.",
+      "if_you_liked": [
+        {
+          "title": "Chernobyl",
+          "note": "نفس الدقة التاريخية والهيبة الإنتاجية من HBO"
+        },
+        {
+          "title": "Saving Private Ryan",
+          "note": "نفس فريق سبيلبرج وهانكس ونفس الواقعية المذهلة"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "ويكند طويل أو حلقتين كل ليلة بصوت عالي عشان تفاصيل الصوت والموسيقى",
+        "with_whom_ar": "لوحدك بتركيز أو مع أي حد بيعشق الأعمال التاريخية الثقيلة",
+        "tonight_verdict_ar": "لو لسه ما شفتوش، ده من الأعمال اللي لازم تشوفها مرة في العمر — يستاهل سهرتك بامتياز."
+      },
+      "providers_eg": {
+        "flatrate": [
+          "OSN+"
+        ],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": true
+      },
+      "where_to_watch": [
+        "OSN+"
+      ],
+      "discussion_questions": [
+        "مين أكتر شخصية من سرية إيزي حسّيت إنها بتعبر عن القيادة الحقيقية؟",
+        "إيه أكتر حلقة فضلت معلّقة في دماغك من ناحية التصوير أو المشاعر؟",
+        "هل شفت إن شهادات المحاربين الحقيقيين في بداية الحلقات زودت ثقل العمل؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/band-of-brothers.webp",
+      "backdrop": "assets/backdrops/band-of-brothers.webp",
+      "palette": {
+        "dominant": "#4a4464",
+        "vibrant": "#488c48",
+        "muted": "#57565b"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "1883-series",
+      "title_en": "1883",
+      "title_ar": "رحلة ١٨٨٣",
+      "original_title": "1883",
+      "type": "limited_series",
+      "year": 2021,
+      "seasons": 1,
+      "episodes": 10,
+      "runtime_mins": 58,
+      "total_hours": 9.7,
+      "director_or_creator": "Taylor Sheridan",
+      "country_ar": "الولايات المتحدة",
+      "school": "أمريكي/منصات",
+      "network": "Paramount+",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "دراما ويسترن",
+        "مغامرة",
+        "رحلة بقاء"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_id": "tt13991232",
+      "imdb_rating": 8.6,
+      "imdb_votes": 146000,
+      "tmdb_id": 118357,
+      "tmdb_kind": "tv",
+      "trailer_youtube": "dbyxdYKhC7U",
+      "awards_badge": "ترشيحات إيمي + أداء سام إليوت المذهل",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "gem",
+      "why_worth_your_night": "ملحمة ويسترن مستقلة تماماً بموسم واحد مقفول، حتى لو عمرك ما شفت Yellowstone! قافلة مهاجرين بتعبر السهول الأمريكية القاسية بحثاً عن حياة جديدة، مع تصوير طبيعي يخطف الأنفاس وحوارات شاعرية وحضور طاغي لسام إليوت وتيم ماكجرو.",
+      "vibe_and_pace": "سفر بري مهيب وشاعري، مزيج متوازن بين قسوة الطريق ودفء العلاقات الإنسانية.",
+      "if_you_liked": [
+        {
+          "title": "American Primeval",
+          "note": "نفس قسوة الغرب الأمريكي القديم بس بروح شاعرية وأكثر إنسانية"
+        },
+        {
+          "title": "The English",
+          "note": "نفس اللوحات البصرية الواسعة والرحلة المصيرية"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "سهرة شتوية هادية على شاشة كبيرة عشان تستمتع بالمناظر الطبيعية",
+        "with_whom_ar": "لوحدك أو مع شريك بيحب الدراما الملحمية الهادية والعميقة",
+        "tonight_verdict_ar": "من أجمل وأصدق مسلسلات الموسم الواحد في السنوات الأخيرة — الحلقة الأولى هتاخدك جوه الرحلة فوراً."
+      },
+      "providers_eg": {
+        "flatrate": [
+          "OSN+"
+        ],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": true
+      },
+      "where_to_watch": [
+        "OSN+"
+      ],
+      "discussion_questions": [
+        "هل حسّيت إن السرد الصوتي في المسلسل أضاف روح شاعرية للرحلة ولا كنت تفضّل صمت أكتر؟",
+        "أكتر قرار صعب في الرحلة حسّيت إنه كان الأصدق إنسانياً؟",
+        "شخصية الكابتن شيا (سام إليوت) — إيه اللي خلاها قريبة للقلب كده؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/1883-series.webp",
+      "backdrop": "assets/backdrops/1883-series.webp",
+      "palette": {
+        "dominant": "#514c36",
+        "vibrant": "#798c48",
+        "muted": "#5b5849"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "godless",
+      "title_en": "Godless",
+      "title_ar": "بلا رحمة",
+      "original_title": "Godless",
+      "type": "limited_series",
+      "year": 2017,
+      "seasons": 1,
+      "episodes": 7,
+      "runtime_mins": 65,
+      "total_hours": 7.6,
+      "director_or_creator": "Scott Frank",
+      "country_ar": "الولايات المتحدة",
+      "school": "أمريكي/منصات",
+      "network": "Netflix",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "ويسترن",
+        "دراما",
+        "تشويق"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_id": "tt5516154",
+      "imdb_rating": 8.2,
+      "imdb_votes": 80000,
+      "tmdb_id": 71769,
+      "tmdb_kind": "tv",
+      "trailer_youtube": "4u98XY52Rbk",
+      "awards_badge": "٣ جوائز إيمي (من مبتكر The Queen's Gambit)",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "gem",
+      "why_worth_your_night": "من نفس مؤلف ومخرج The Queen's Gambit! مجرم هارب بيلجأ لبلدة تعدين صغيرة في نيو مكسيكو بتديرها النساء بالكامل بعد حادثة منجم، بينما زعيم عصابته القديم بيدوّر عليه في كل مكان. ٧ حلقات مكتوبة ببراعة وتمثيل جبار من جيف دانييلز وميشيل دوكري.",
+      "vibe_and_pace": "إيقاع متمهل وواثق بيطبخ التوتر على نار هادية لحد مواجهة أخيرة مهيبة.",
+      "if_you_liked": [
+        {
+          "title": "The Queen's Gambit",
+          "note": "نفس المبدع سكوت فرانك ونفس أناقة الإخراج والكتابة"
+        },
+        {
+          "title": "Deadwood",
+          "note": "نفس ثراء الشخصيات وحوارات الغرب الأمريكي الحادة"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "ويكند رايق — ٧ حلقات بس بتخلص في سهرة أو اتنين",
+        "with_whom_ar": "لوحدك أو مع أصحابك اللي بيحبوا الويسترن العصري المتقن",
+        "tonight_verdict_ar": "واحد من أفضل ميني سيريز نتفليكس على الإطلاق — فخامة بصرية وتمثيل من العيار الثقيل."
+      },
+      "providers_eg": {
+        "flatrate": [
+          "Netflix"
+        ],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": true
+      },
+      "where_to_watch": [
+        "Netflix"
+      ],
+      "discussion_questions": [
+        "أداء جيف دانييلز في دور فرانك جريفين — إيه اللي خلاه واحد من أهيَب الأشرار في التلفزيون؟",
+        "إزاي شفت ديناميكية نساء بلدة لا بيل وهما بيحموا مدينتهم بنفسهم؟",
+        "أكتر مشهد بصري حسّيت إنه مرسوم كأنه لوحة سينمائية؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/godless.webp",
+      "backdrop": "assets/backdrops/godless.webp",
+      "palette": {
+        "dominant": "#4e7072",
+        "vibrant": "#d1b36c",
+        "muted": "#4d5a5b"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "half-man",
+      "title_en": "Half Man",
+      "title_ar": "نصف رجل",
+      "original_title": "Half Man",
+      "type": "limited_series",
+      "year": 2026,
+      "seasons": 1,
+      "episodes": 6,
+      "runtime_mins": 52,
+      "total_hours": 5.2,
+      "director_or_creator": "Richard Gadd",
+      "country_ar": "المملكة المتحدة",
+      "school": "بريطاني",
+      "network": "BBC / HBO",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "دراما نفسية",
+        "دراما عائلية",
+        "كوميديا سوداء"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_id": "tt32767294",
+      "imdb_rating": 8.0,
+      "imdb_votes": 14000,
+      "tmdb_id": 259820,
+      "tmdb_kind": "tv",
+      "trailer_youtube": "egkRy1U94tA",
+      "awards_badge": "أحدث أعمال مبدع Baby Reindeer (٢٠٢٦)",
+      "rarity_tier": "جديد ٢٠٢٦",
+      "challenge_tier": "gem",
+      "is_new": true,
+      "why_worth_your_night": "عمل بريطاني جديد لعام ٢٠٢٦ من ريتشارد جاد (مبدع Baby Reindeer) وبطولة جيمي بيل! لما شقيقين منفصلين من سنين بيتقابلوا فجأة يوم فرح أحدهما، بنرجع معاهم عبر أربعين سنة في اسكتلندا نشوف إزاي الأخوّة والغيرة والظروف شكّلت كل واحد فيهم بصدق جارح وذكاء كتابي نادر.",
+      "vibe_and_pace": "دراما بريطانية جريئة وحميمة، بتتنقل بسلاسة بين الماضي والحاضر وبإيقاع سريع ومشحون بالمشاعر.",
+      "if_you_liked": [
+        {
+          "title": "Baby Reindeer",
+          "note": "نفس الصراحة النفسية الحادة والكتابة الجريئة لريتشارد جاد"
+        },
+        {
+          "title": "Normal People",
+          "note": "نفس التشريح الدقيق لعلاقة طويلة بتتغير مع الزمن"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "سهرة نص الأسبوع — ٦ حلقات قصيرة ومركزة جداً",
+        "with_whom_ar": "لوحدك أو مع شخص بيحب الدراما البريطانية العميقة والحوارات القوية",
+        "tonight_verdict_ar": "من أبرز المسلسلات القصيرة الجديدة في ٢٠٢٦ — تمثيل مذهل وكتابة تمسكك من أول حلقة."
+      },
+      "providers_eg": {
+        "flatrate": [
+          "OSN+"
+        ],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": true
+      },
+      "where_to_watch": [
+        "OSN+"
+      ],
+      "discussion_questions": [
+        "مين من الأخين تعاطفت معاه أكتر، وهل نظرتك اتغيرت مع الرجوع لذكريات الطفولة؟",
+        "إيه أكتر مشهد مواجهة بين ريتشارد جاد وجيمي بيل حسّيت بصدقه؟",
+        "تفتكر المسافة بين الإخوة بتيجي من موقف واحد كبير ولا من تراكمات صغيرة على سنين؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/half-man.webp",
+      "backdrop": "assets/backdrops/half-man.webp",
+      "palette": {
+        "dominant": "#263931",
+        "vibrant": "#bf8563",
+        "muted": "#555b58"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01"
+    },
+    {
+      "slug": "the-pacific",
+      "title_en": "The Pacific",
+      "title_ar": "المحيط الهادئ",
+      "original_title": "The Pacific",
+      "type": "limited_series",
+      "year": 2010,
+      "seasons": 1,
+      "episodes": 10,
+      "runtime_mins": 56,
+      "total_hours": 9.3,
+      "director_or_creator": "Steven Spielberg, Tom Hanks & Gary Goetzman",
+      "country_ar": "الولايات المتحدة",
+      "school": "أمريكي/منصات",
+      "network": "HBO",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "دراما تاريخية",
+        "حرب",
+        "دراما نفسية"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_id": "tt0374463",
+      "imdb_rating": 8.3,
+      "imdb_votes": 168000,
+      "tmdb_id": 16997,
+      "tmdb_kind": "tv",
+      "trailer_youtube": "wgh3GFE9OT0",
+      "awards_badge": "٨ جوائز إيمي (منهم أفضل ميني سيريز)",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "gem",
+      "why_worth_your_night": "الشقيق الروحي لـ Band of Brothers لكن بنبرة أعمق نفسياً وأكثر واقعية! بيروي قصص حقيقية لتلات جنود من مشاة البحرية في جزر المحيط الهادئ، وبيركز على أثر المعارك على الإنسان نفسه لما يرجع بيته، بأداء رائع لرامي مالك وجوزيف مازيلو.",
+      "vibe_and_pace": "إنتاج ضخم وموسيقى هانز زيمر المؤثرة، دراما ثقيلة وصادقة مش بتجمل قسوة التاريخ.",
+      "if_you_liked": [
+        {
+          "title": "Band of Brothers",
+          "note": "نفس صناع العمل ونفس المستوى الإنتاجي الفخم من HBO"
+        },
+        {
+          "title": "Dunkirk",
+          "note": "نفس الإحساس بالانغماس الواقعي وسط الأحداث"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "سهرة هادية بتركيز — يفضّل حلقة أو اتنين في الليلة عشان تستوعب ثقلها",
+        "with_whom_ar": "لوحدك أو مع صديق بيحب التاريخ والسينما الحربية الواقعية",
+        "tonight_verdict_ar": "تحفة إنتاجية فازت بـ ٨ إيمي — وأداء رامي مالك فيها لوحده سبب كافي للفرجة."
+      },
+      "providers_eg": {
+        "flatrate": [
+          "OSN+"
+        ],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": true
+      },
+      "where_to_watch": [
+        "OSN+"
+      ],
+      "discussion_questions": [
+        "إيه الفرق اللي حسّيت بيه بين معالجة القصة الفردية هنا ومعالجة المجموعة في الأعمال المشابهة؟",
+        "أكتر قصة من القصص التلاتة لمستك إنسانياً؟",
+        "إزاي شفت أداء رامي مالك في المسلسل ده قبل شهرته العالمية الكبيرة؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/the-pacific.webp",
+      "backdrop": "assets/backdrops/the-pacific.webp",
+      "palette": {
+        "dominant": "#33331c",
+        "vibrant": "#a48355",
+        "muted": "#5b5b43"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "we-own-this-city",
+      "title_en": "We Own This City",
+      "title_ar": "نحن نملك هذه المدينة",
+      "original_title": "We Own This City",
+      "type": "limited_series",
+      "year": 2022,
+      "seasons": 1,
+      "episodes": 6,
+      "runtime_mins": 58,
+      "total_hours": 5.8,
+      "director_or_creator": "George Pelecanos & David Simon",
+      "country_ar": "الولايات المتحدة",
+      "school": "أمريكي/منصات",
+      "network": "HBO",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "جريمة واقعية",
+        "تحقيقات",
+        "دراما بوليسية"
+      ],
+      "mood": "mystery",
+      "artwork": "assets/art/mystery.webp",
+      "imdb_id": "tt14192504",
+      "imdb_rating": 7.6,
+      "imdb_votes": 44000,
+      "tmdb_id": 125949,
+      "tmdb_kind": "tv",
+      "trailer_youtube": "Ig9BcW7gXvE",
+      "awards_badge": "من مبدع The Wire + أداء جبار لجون بيرنثال",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "gem",
+      "why_worth_your_night": "ديفيد سايمون (مبتكر The Wire) بيرجع لمدينة بالتيمور في ٦ حلقات مبنية على ملفات تحقيق حقيقية! بتتابع صعود وسقوط وحدة خاصة داخل الشرطة تحوّلت من مطاردة السلاح لسلطة مطلقة فوق القانون، مع واحد من أعظم أدوار جون بيرنثال في مسيرته.",
+      "vibe_and_pace": "إيقاع تحقيقي حاد ومشحون، حوارات سريعة وواقعية مذهلة زي وثائقي درامي فاخر.",
+      "if_you_liked": [
+        {
+          "title": "The Wire",
+          "note": "نفس المؤلف ديفيد سايمون ونفس التشريح العميق لمدينة بالتيمور"
+        },
+        {
+          "title": "Dopesick",
+          "note": "نفس أسلوب التحقيق الواقعي في أزمة مؤسسية حقيقية"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "سهرة نص الأسبوع — ٦ حلقات مركزة مفيهاش دقيقة حشو",
+        "with_whom_ar": "لوحدك أو مع حد بيحب قصص الجريمة الواقعية والتحقيقات الذكية",
+        "tonight_verdict_ar": "لو وحشك طعم The Wire في كبسولة مركزة من ٦ حلقات — ده اختيارك المثالي الليلة."
+      },
+      "providers_eg": {
+        "flatrate": [
+          "OSN+"
+        ],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": true
+      },
+      "where_to_watch": [
+        "OSN+"
+      ],
+      "discussion_questions": [
+        "أداء جون بيرنثال في دور واين جينكينز — إزاي قدر يجمع بين الكاريزما والخطورة في نفس اللحظة؟",
+        "هل شفت إن المشكلة كانت في أفراد بعينهم ولا في النظام اللي كافأ الأرقام على حساب الحقيقة؟",
+        "أكتر مشهد استجواب أو تحقيق شدّك في الحلقات الستة؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/we-own-this-city.webp",
+      "backdrop": "assets/backdrops/we-own-this-city.webp",
+      "palette": {
+        "dominant": "#4e6072",
+        "vibrant": "#476c8c",
+        "muted": "#4c545b"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "the-serpent",
+      "title_en": "The Serpent",
+      "title_ar": "الثعبان",
+      "original_title": "The Serpent",
+      "type": "limited_series",
+      "year": 2021,
+      "seasons": 1,
+      "episodes": 8,
+      "runtime_mins": 58,
+      "total_hours": 7.7,
+      "director_or_creator": "Richard Warlow & Toby Finlay",
+      "country_ar": "المملكة المتحدة",
+      "school": "بريطاني",
+      "network": "BBC / Netflix",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "جريمة واقعية",
+        "مطاردة",
+        "غموض"
+      ],
+      "mood": "espionage",
+      "artwork": "assets/art/espionage.webp",
+      "imdb_id": "tt7985576",
+      "imdb_rating": 7.6,
+      "imdb_votes": 68000,
+      "tmdb_id": 92826,
+      "tmdb_kind": "tv",
+      "trailer_youtube": "TgB7rMuxY-s",
+      "awards_badge": "ترشيح جولدن جلوب لطاهر رحيم",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "gem",
+      "why_worth_your_night": "مطاردة بوليسية ودبلوماسية مبنية على قصة حقيقية في بانكوك ونيبال في السبعينيات! دبلوماسي هولندي شاب بيلتقط خيطاً صغيراً عن اختفاء سياح، وبيلاقي نفسه في لعبة قط وفأر مع محتال بارد الأعصاب بيغيّر هويته وجواز سفره زي ما بيغيّر هدومه — بأجواء سبعينياتية فاتنة وأداء مرعب في هدوئه لطاهر رحيم.",
+      "vibe_and_pace": "أجواء بانكوك في السبعينيات بألوان دافئة وموسيقى ساحرة، مع توتر متصاعد في لعبة مطاردة دولية.",
+      "if_you_liked": [
+        {
+          "title": "Catch Me If You Can",
+          "note": "نفس مطاردة جوازات السفر والهويات المزورة بس بطابع أغمق وأكثر توتراً"
+        },
+        {
+          "title": "Ripley",
+          "note": "نفس البرود النفسي والمحتال الأنيق في عواصم عالمية"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "سهرة ويكند — المسلسل بيشدك بجمال ألوانه وتشويق المطاردة",
+        "with_whom_ar": "مع شريك أو أصحاب بيحبوا الجريمة الواقعية والمطاردات الدولية",
+        "tonight_verdict_ar": "جرعة تشويق أنيقة بطعم السبعينيات، وأداء طاهر رحيم وجينا كولمان هيخليك تخلصه بسرعة."
+      },
+      "providers_eg": {
+        "flatrate": [
+          "Netflix"
+        ],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": true
+      },
+      "where_to_watch": [
+        "Netflix"
+      ],
+      "discussion_questions": [
+        "شخصية الدبلوماسي هيرمان كنيبنبرج — إيه اللي خلاه يكمّل التحقيق رغم إن الكل قاله يسيب الموضوع؟",
+        "إزاي شفت استغلال المجرم لثقة الناس الطيبين وأجواء السفر في السبعينيات؟",
+        "أكتر مشهد هروب أو تفتيش حسّيت فيه بتوتر عالي؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/the-serpent.webp",
+      "backdrop": "assets/backdrops/the-serpent.webp",
+      "palette": {
+        "dominant": "#331c14",
+        "vibrant": "#8c4340",
+        "muted": "#5b443b"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "midnight-mass",
+      "title_en": "Midnight Mass",
+      "title_ar": "قدّاس منتصف الليل",
+      "original_title": "Midnight Mass",
+      "type": "limited_series",
+      "year": 2021,
+      "seasons": 1,
+      "episodes": 7,
+      "runtime_mins": 62,
+      "total_hours": 7.2,
+      "director_or_creator": "Mike Flanagan",
+      "country_ar": "الولايات المتحدة",
+      "school": "أمريكي/منصات",
+      "network": "Netflix",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "غموض",
+        "دراما نفسية",
+        "أجواء غامضة"
+      ],
+      "mood": "mystery",
+      "artwork": "assets/art/mystery.webp",
+      "imdb_id": "tt10574558",
+      "imdb_rating": 7.7,
+      "imdb_votes": 165000,
+      "tmdb_id": 97400,
+      "tmdb_kind": "tv",
+      "trailer_youtube": "89UV8vmWXlY",
+      "awards_badge": "أعلى أعمال مايك فلاناجان إشادة نقدية",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "gem",
+      "why_worth_your_night": "جزيرة صيادين معزولة وهادئة بتتغيّر حياتها مع وصول قس شاب غامض وكاريزمي في نفس وقت عودة شاب من أبناء الجزيرة بعد غياب طويل، لتبدأ أحداث غريبة بتختبر إيمان وخوف كل أهل البلدة. ٧ حلقات بحوارات فلسفية بديعة وأجواء ضبابية ساحرة.",
+      "vibe_and_pace": "بطيء ومخدر في أول حلقتين عشان يبني عالم الجزيرة، وبعدين الإيقاع بيتصاعد بقوة غير عادية.",
+      "if_you_liked": [
+        {
+          "title": "Sharp Objects",
+          "note": "نفس جو البلدة الصغيرة المعزولة اللي كل بيت فيها شايل سر"
+        },
+        {
+          "title": "True Detective",
+          "note": "نفس الحوارات الفلسفية العميقة والجو الغامض الثقيل"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "بالليل والأنوار مطفية مع كوباية شاي أو قهوة — الجو الليلي جزء من التجربة",
+        "with_whom_ar": "لوحدك أو مع شخص بيحب الغموض النفسي والحوارات العميقة",
+        "tonight_verdict_ar": "جوهرة نادرة على نتفليكس — ٧ حلقات بتجمع بين الغموض والتأمل الإنساني بشكل نادر."
+      },
+      "providers_eg": {
+        "flatrate": [
+          "Netflix"
+        ],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": true
+      },
+      "where_to_watch": [
+        "Netflix"
+      ],
+      "discussion_questions": [
+        "شخصية الأب بول (هاميش لينكلاتر) — إيه اللي خلاه مقنع جداً لأهل الجزيرة؟",
+        "أكتر حوار فلسفي في المسلسل فضِل في دماغك بعد ما خلصت الحلقات؟",
+        "إزاي شفت موقف الشريف حسن في مواجهة تعصّب وخوف أهل الجزيرة؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/midnight-mass.webp",
+      "backdrop": "assets/backdrops/midnight-mass.webp",
+      "palette": {
+        "dominant": "#332822",
+        "vibrant": "#8c4848",
+        "muted": "#5b5754"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "the-hunt-2012",
+      "title_en": "The Hunt",
+      "title_ar": "الصيد",
+      "original_title": "Jagten",
+      "type": "movie",
+      "year": 2012,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 115,
+      "total_hours": 1.9,
+      "director_or_creator": "Thomas Vinterberg",
+      "country_ar": "الدنمارك",
+      "school": "إسكندنافي",
+      "network": "سينما دنماركية",
+      "language_ar": "الدنماركية",
+      "genres_ar": [
+        "دراما نفسية",
+        "تشويق اجتماعي"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_id": "tt2106476",
+      "imdb_rating": 8.3,
+      "imdb_votes": 388000,
+      "tmdb_id": 103663,
+      "tmdb_kind": "movie",
+      "trailer_youtube": "ieLIOBkMgAQ",
+      "awards_badge": "أفضل ممثل في كان (مادس ميكلسن) + ترشيح أوسكار",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "anchor",
+      "why_worth_your_night": "من مخرج Another Round وببطولة مادس ميكلسن في أعظم دور في حياته! مدرّس حضانة محبوب في بلدة دنماركية هادئة بتتقلب حياته تماماً بسبب كذبة بريئة صغيرة بتنتشر زي النار في الهشيم بين الجيران والأصدقاء. فيلم بيحبس أنفاسك بدون طلقة رصاص واحدة!",
+      "vibe_and_pace": "توتر نفسي واجتماعي خانق ومصنوع ببراعة، يخليك متعاطف وغاضب ومشدود لحد آخر ثانية.",
+      "if_you_liked": [
+        {
+          "title": "Another Round",
+          "note": "نفس المخرج توماس فينتربرج ونفس البطل مادس ميكلسن"
+        },
+        {
+          "title": "Anatomy of a Fall",
+          "note": "نفس الاختبار القاسي للثقة وأحكام المجتمع السريعة"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "سهرة بتركيز كامل — ساعتين هيمرّوا زي البرق",
+        "with_whom_ar": "مع شريك أو صديق عشان هتحتاجوا تتكلموا فيه ساعة بعد ما يخلص",
+        "tonight_verdict_ar": "تحفة دنماركية عالمية (IMDb ٨.٣) — فيلم بيهزك من جوه ومش هتنسى أداء مادس ميكلسن فيه أبداً."
+      },
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV"
+        ],
+        "checked": "2027-01-01",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+      },
+      "where_to_watch": [],
+      "discussion_questions": [
+        "ليه أصدقاء لوكاس القريبين صدّقوا الإشاعة بالسرعة دي رغم إنهم عارفينه من سنين؟",
+        "مشهد السوبرماركت ومشهد الكنيسة — أي واحد فيهم كان أقوى تأثير عليك؟",
+        "تفتكر المجتمع يقدر يرجّع الثقة تاني بعد ما يكسرها، ولا الأثر بيفضل موجود؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/the-hunt-2012.webp",
+      "backdrop": "assets/backdrops/the-hunt-2012.webp",
+      "palette": {
+        "dominant": "#53361f",
+        "vibrant": "#8c1010",
+        "muted": "#5b493b"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "capernaum",
+      "title_en": "Capernaum",
+      "title_ar": "كفر ناحوم",
+      "original_title": "كفر ناحوم",
+      "type": "movie",
+      "year": 2018,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 126,
+      "total_hours": 2.1,
+      "director_or_creator": "نادين لبكي (Nadine Labaki)",
+      "country_ar": "لبنان",
+      "school": "عربي/مصري",
+      "network": "سينما عربية",
+      "language_ar": "العربية",
+      "genres_ar": [
+        "دراما إنسانية",
+        "سينما عربية",
+        "محاكمة"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_id": "tt8267604",
+      "imdb_rating": 8.4,
+      "imdb_votes": 116000,
+      "tmdb_id": 517814,
+      "tmdb_kind": "movie",
+      "trailer_youtube": "ULUo0048xZE",
+      "awards_badge": "جائزة لجنة التحكيم في كان + ترشيح أوسكار",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "anchor",
+      "why_worth_your_night": "فخر السينما العربية المعاصرة وتقييم ٨.٤ على IMDb! طفل لبناني ذكي وشجاع عمره ١٢ سنة بيقف قدام القاضي عشان يرفع قضية على أهله في شوارع بيروت القاسية. نادين لبكي قدّمت فيلماً صادقاً لحد الوجع، بتمثيل طبيعي مذهل للطفل زين الرفيع هيخلي قلبك يتعلّق بكل مشهد.",
+      "vibe_and_pace": "واقعية نابضة بالحياة، مزيج من خفة ظل طفولية وبراءة وسط ظروف صعبة جداً.",
+      "if_you_liked": [
+        {
+          "title": "The Insult",
+          "note": "نفس الصدق اللبناني والعمق الإنساني في قاعة المحكمة"
+        },
+        {
+          "title": "A Separation",
+          "note": "نفس الدراما الاجتماعية القريبة من واقعنا وقوة الأداء الطبيعي"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "سهرة هادية لما تكون في مود لفيلم إنساني عظيم يسيب أثر حقيقي",
+        "with_whom_ar": "مع العيلة أو شريك أو لوحدك — فيلم إنساني عالمي",
+        "tonight_verdict_ar": "أعلى فيلم عربي حديث تقييماً على IMDb — تجربة إنسانية عظيمة تستاهل سهرتك فعلاً."
+      },
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV"
+        ],
+        "checked": "2027-01-01",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+      },
+      "where_to_watch": [],
+      "discussion_questions": [
+        "إيه أكتر مشهد للطفل زين حسّيت فيه إن عنده حكمة أكبر من سنه بكتير؟",
+        "إزاي شفت علاقة زين بالطفل الصغير يونس وسط فوضى المدينة؟",
+        "لو كنت مكان القاضي في المحكمة، كنت هتحكم بإيه في القضية دي؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/capernaum.webp",
+      "backdrop": "assets/backdrops/capernaum.webp",
+      "palette": {
+        "dominant": "#72594e",
+        "vibrant": "#357f93",
+        "muted": "#5b5451"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "the-prestige",
+      "title_en": "The Prestige",
+      "title_ar": "العظمة",
+      "original_title": "The Prestige",
+      "type": "movie",
+      "year": 2006,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 130,
+      "total_hours": 2.2,
+      "director_or_creator": "Christopher Nolan",
+      "country_ar": "المملكة المتحدة / الولايات المتحدة",
+      "school": "بريطاني",
+      "network": "سينما عالمية",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "غموض",
+        "تشويق",
+        "دراما"
+      ],
+      "mood": "mystery",
+      "artwork": "assets/art/mystery.webp",
+      "imdb_id": "tt0482571",
+      "imdb_rating": 8.5,
+      "imdb_votes": 1520000,
+      "tmdb_id": 1124,
+      "tmdb_kind": "movie",
+      "trailer_youtube": "RLtaA9fFNXU",
+      "awards_badge": "ترشيحان أوسكار · من أعلى ٥٠ فيلم في تاريخ IMDb",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "anchor",
+      "why_worth_your_night": "كريستوفر نولان في أوج ذكائه السينمائي مع هيو جاكمان وكريستيان بيل ومايكل كين وسكارليت جوهانسون! في لندن نهاية القرن التاسع عشر، اتنين من أبرع السحرة المسرحيين بيدخلوا في منافسة مهووسة لتقديم أعظم خدعة سحرية في التاريخ، وكل واحد مستعد يدفع أي ثمن عشان يتفوق على التاني.",
+      "vibe_and_pace": "ساحر ومشحون بالغموض والإبهار البصري، مفيش فيه ثانية ملل وكل تفصيلة صغيرة لها قيمة.",
+      "if_you_liked": [
+        {
+          "title": "Shutter Island",
+          "note": "نفس التركيز البصري والغموض الذكي اللي بيكافئ انتباهك"
+        },
+        {
+          "title": "The Illusionist",
+          "note": "نفس عالم السحر المسرحي في أوروبا القديمة بس بأعصاب أشد"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "النهاردة بالليل وانت فايق ومركز في كل تفصيلة",
+        "with_whom_ar": "مع أي حد بيحب أفلام الألغاز الذكية والمنافسات الحادة",
+        "tonight_verdict_ar": "تحفة نولان الأمتع على الإطلاق (IMDb ٨.٥) — ساعتين من المتعة الذهنية الخالصة."
+      },
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV"
+        ],
+        "checked": "2027-01-01",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+      },
+      "where_to_watch": [],
+      "discussion_questions": [
+        "مين من الساحرين حسّيت إن طموحه كان مبرّر أكتر، ومين فيهم تخطى الحدود؟",
+        "وجود شخصية نيكولا تسلا (ديفيد بوي) أضاف إيه لأجواء الفيلم؟",
+        "إيه أكتر جملة من شرح مايكل كين لفن الخداع علّقت معاك؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/the-prestige.webp",
+      "backdrop": "assets/backdrops/the-prestige.webp",
+      "palette": {
+        "dominant": "#2a3947",
+        "vibrant": "#8c1010",
+        "muted": "#45505b"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "prisoners",
+      "title_en": "Prisoners",
+      "title_ar": "سجناء",
+      "original_title": "Prisoners",
+      "type": "movie",
+      "year": 2013,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 153,
+      "total_hours": 2.5,
+      "director_or_creator": "Denis Villeneuve",
+      "country_ar": "الولايات المتحدة",
+      "school": "أمريكي/منصات",
+      "network": "سينما عالمية",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "جريمة",
+        "غموض",
+        "تشويق نفسي"
+      ],
+      "mood": "mystery",
+      "artwork": "assets/art/mystery.webp",
+      "imdb_id": "tt1392214",
+      "imdb_rating": 8.2,
+      "imdb_votes": 872000,
+      "tmdb_id": 146233,
+      "tmdb_kind": "movie",
+      "trailer_youtube": "bpXfcTF6iVk",
+      "awards_badge": "ترشيح أوسكار للتصوير (روجر ديكنز)",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "anchor",
+      "why_worth_your_night": "ديني فيلنوف (مخرج Sicario وIncendies) في فيلم تحقيقات بوليسي خانق ومطر بارد يخليك تنسى الوقت! لما طفلتين بيختفوا في يوم عيد الشكر في بلدة أمريكية رمادية، المحقق الذكي (جيك جيلنهال) بيسابق الزمن بينما الأب المكسور (هيو جاكمان) بيقرر ياخد المسألة بإيده.",
+      "vibe_and_pace": "ساعتين ونص من التوتر النقي بدون ذرة تراخي، وتصوير روجر ديكنز المطير بيغمرك في الجو.",
+      "if_you_liked": [
+        {
+          "title": "Sicario",
+          "note": "نفس المخرج ديني فيلنوف ونفس المصور العبقري روجر ديكنز"
+        },
+        {
+          "title": "Memories of Murder",
+          "note": "نفس الهوس بالتحقيق في قضية غامضة وسط أجواء ممطرة"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "ليلة ويكند صافية — فيلم ثقيل ومشدود من أول ١٠ دقايق",
+        "with_whom_ar": "لوحدك أو مع شريك بيحب أفلام التحقيقات والغموض الجاد",
+        "tonight_verdict_ar": "من أقوى أفلام التشويق البوليسي في القرن الـ ٢١ (IMDb ٨.٢) — أداء هيو جاكمان وجيك جيلنهال لا يُنسى."
+      },
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV"
+        ],
+        "checked": "2027-01-01",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+      },
+      "where_to_watch": [],
+      "discussion_questions": [
+        "هل تعاطفت مع تصرفات الأب (هيو جاكمان) رغم خطورتها، ولا كنت شايف إن المحقق لوكي هو اللي صح؟",
+        "تفاصيل لغة الجسد الصغيرة عند جيك جيلنهال (زي رمش العين والتاتو) — لفتت نظرك إزاي؟",
+        "إيه أكتر مشهد تحقيق في الفيلم حسّيت فيه بقلق حقيقي؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/prisoners.webp",
+      "backdrop": "assets/backdrops/prisoners.webp",
+      "palette": {
+        "dominant": "#374251",
+        "vibrant": "#10298c",
+        "muted": "#54575b"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "three-billboards",
+      "title_en": "Three Billboards Outside Ebbing, Missouri",
+      "title_ar": "ثلاث لوحات خارج إيبينغ، ميزوري",
+      "original_title": "Three Billboards Outside Ebbing, Missouri",
+      "type": "movie",
+      "year": 2017,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 115,
+      "total_hours": 1.9,
+      "director_or_creator": "Martin McDonagh",
+      "country_ar": "المملكة المتحدة / الولايات المتحدة",
+      "school": "بريطاني",
+      "network": "سينما عالمية",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "دراما",
+        "كوميديا سوداء",
+        "جريمة"
+      ],
+      "mood": "comedy",
+      "artwork": "assets/art/comedy.webp",
+      "imdb_id": "tt5027774",
+      "imdb_rating": 8.1,
+      "imdb_votes": 584000,
+      "tmdb_id": 359940,
+      "tmdb_kind": "movie",
+      "trailer_youtube": "Jit3YhGx5pU",
+      "awards_badge": "جائزتا أوسكار (فرانسيس مكدورماند + سام روكويل)",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "gem",
+      "why_worth_your_night": "من مخرج In Bruges! أم عنيدة في بلدة أمريكية صغيرة بتأجّر ٣ لوحات إعلانية ضخمة على الطريق السريع عشان تحرج رئيس الشرطة وتفكّر البلدة كلها بقضية بنتها اللي لسه ما اتحلتش. كتابة مارتن ماكدونا هنا سحر خالص: بتضحكك من حدة الحوار وبعدها بثانية تخطف قلبك بصدق إنساني نادر.",
+      "vibe_and_pace": "إيقاع رشيق وحوارات لاذعة وممتعة جداً، مزيج عبقري بين الغضب والكوميديا السوداء والرحمة.",
+      "if_you_liked": [
+        {
+          "title": "In Bruges",
+          "note": "نفس الكاتب والمخرج مارتن ماكدونا ونفس الحوار الذكي الساخر"
+        },
+        {
+          "title": "Fargo",
+          "note": "نفس روح البلدة الصغيرة والشخصيات الغريبة والحادة"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "أي ليلة عايز فيها فيلم حواراته ذكية ومليان طاقة وتمثيل أسطوري",
+        "with_whom_ar": "مع أصحابك أو شريكك — ممتع جداً للفرجة الجماعية والنقاش",
+        "tonight_verdict_ar": "أوسكارين مستحقين عن جدارة (IMDb ٨.١) — فيلم متكامل وممتع من أول دقيقة لآخر لقطة."
+      },
+      "providers_eg": {
+        "flatrate": [
+          "Disney+"
+        ],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": true
+      },
+      "where_to_watch": [
+        "Disney+"
+      ],
+      "discussion_questions": [
+        "شخصية رئيس الشرطة ويلوبي (وودي هارلسون) — إزاي الفيلم خلاك تفهمه وتتعاطف معاه رغم إنك واقف في صف الأم؟",
+        "إيه أكتر مشهد تحوّل في شخصية ديكسون (سام روكويل) عجبك؟",
+        "شايف إن اللوحات الإعلانية كانت وسيلة عادلة للضغط ولا فتحت جروح تانية في البلدة؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/three-billboards.webp",
+      "backdrop": "assets/backdrops/three-billboards.webp",
+      "palette": {
+        "dominant": "#262d39",
+        "vibrant": "#34348c",
+        "muted": "#49515b"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "the-intouchables",
+      "title_en": "The Intouchables",
+      "title_ar": "المنبوذون",
+      "original_title": "Intouchables",
+      "type": "movie",
+      "year": 2011,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 112,
+      "total_hours": 1.9,
+      "director_or_creator": "Olivier Nakache & Éric Toledano",
+      "country_ar": "فرنسا",
+      "school": "فرنسي",
+      "network": "سينما فرنسية",
+      "language_ar": "الفرنسية",
+      "genres_ar": [
+        "كوميديا دافئة",
+        "دراما إنسانية",
+        "قصة حقيقية"
+      ],
+      "mood": "comedy",
+      "artwork": "assets/art/comedy.webp",
+      "imdb_id": "tt1675434",
+      "imdb_rating": 8.5,
+      "imdb_votes": 975000,
+      "tmdb_id": 77338,
+      "tmdb_kind": "movie",
+      "trailer_youtube": "34WIbmXkewU",
+      "awards_badge": "جائزة سيزار أفضل ممثل (عمر سي) · IMDb Top 50",
+      "rarity_tier": "بديل ذهبي",
+      "challenge_tier": "anchor",
+      "why_worth_your_night": "أدفأ وألطف فيلم كوميدي-إنساني فرنسي ممكن تشوفه لما تكون عايز تفصل وتبتسم من قلبك! مبني على قصة حقيقية عن صداقة غير متوقعة بين مليونير فرنسي مثقف بيعاني من الشلل، وشاب عفوي خفيف الدم من ضواحي باريس بيشتغل معاه كمساعد شخصي — كيمياء عمر سي وفرانسوا كلوزيه هنا دهب صافي وموسيقى لودوفيكو إينودي تسحر الروح.",
+      "vibe_and_pace": "ساعتين إلا تلت من الضحك الصادق والدفء والبهجة بدون ابتذال أو ميلودراما مصطنعة.",
+      "if_you_liked": [
+        {
+          "title": "The Holdovers",
+          "note": "نفس الصداقة الإنسانية الدافئة بين شخصيتين من عالمين مختلفين"
+        },
+        {
+          "title": "Green Book",
+          "note": "نفس الكيمياء المبهجة والكوميديا الراقية المستوحاة من قصة حقيقية"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "بعد يوم شغل طويل لما تكون عايز فيلم يرفع معنوياتك ويملاك طاقة حلوة",
+        "with_whom_ar": "مع العيلة، شريكك، أو أصحابك — مضمون يعجب الكل ١٠٠٪",
+        "tonight_verdict_ar": "من أعلى ٥٠ فيلم في تاريخ IMDb (٨.٥) — جرعة سعادة ودفء سينمائي لا تُقاوَم."
+      },
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV"
+        ],
+        "checked": "2027-01-01",
+        "verified_eg": false,
+        "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+      },
+      "where_to_watch": [],
+      "discussion_questions": [
+        "ليه فيليب اختار إدريس تحديداً رغم إن سيرته الذاتية كانت أبعد ما يكون عن الوظيفة؟",
+        "إيه أكتر مشهد ضحكت فيه من قلبك بين عمر سي وفرانسوا كلوزيه؟",
+        "مشهد الأوبرا ولا مشهد الفن الحديث — مين فيهم كان أطرف؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/the-intouchables.webp",
+      "backdrop": "assets/backdrops/the-intouchables.webp",
+      "palette": {
+        "dominant": "#725f4e",
+        "vibrant": "#2e178c",
+        "muted": "#5b544e"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01",
+      "is_new": false
+    },
+    {
+      "slug": "hamnet",
+      "title_en": "Hamnet",
+      "title_ar": "هامنت",
+      "original_title": "Hamnet",
+      "type": "movie",
+      "year": 2025,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 125,
+      "total_hours": 2.1,
+      "director_or_creator": "Chloé Zhao",
+      "country_ar": "المملكة المتحدة",
+      "school": "بريطاني",
+      "network": "سينما عالمية",
+      "language_ar": "الإنجليزية",
+      "genres_ar": [
+        "دراما تاريخية",
+        "رومانسية أدبية",
+        "سيرة"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_id": "tt14905854",
+      "imdb_rating": 7.8,
+      "imdb_votes": 28000,
+      "tmdb_id": 858024,
+      "tmdb_kind": "movie",
+      "trailer_youtube": "xYcgQMxQwmk",
+      "awards_badge": "موسم جوائز ٢٠٢٥–٢٠٢٦ (جيسي باكلي وبول ميسكال)",
+      "rarity_tier": "جديد ٢٠٢٥",
+      "challenge_tier": "gem",
+      "is_new": true,
+      "why_worth_your_night": "واحد من أرقى أفلام ٢٠٢٥–٢٠٢٦ للمخرجة الحائزة على الأوسكار كلوي تشاو، ومن بطولة جيسي باكلي وبول ميسكال! مستوحى من الرواية الشهيرة التي تتأمل حياة زوجة ويليام شكسبير في الريف الإنجليزي وعلاقتها بأطفالها وبالطبيعة، وإزاي الفن بيكون طريقة لشفاء الروح وحفظ ذكرى من نحب.",
+      "vibe_and_pace": "شاعري، هادئ، وتصويره الطبيعي الساحر بيخلي كل إطار كأنه لوحة كلاسيكية دافئة.",
+      "if_you_liked": [
+        {
+          "title": "Sentimental Value",
+          "note": "نفس الحساسية العائلية والفنية الراقية في سينما ٢٠٢٥"
+        },
+        {
+          "title": "Past Lives",
+          "note": "نفس الرقة الشعرية وجمال المشاعر غير المنطوقة"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "سهرة هادية آخر الأسبوع بدون أي تشتيت عشان تستمتع بجمال الصورة والأداء",
+        "with_whom_ar": "لوحدك أو مع شخص بيحب السينما الأدبية والشاعرية الراقية",
+        "tonight_verdict_ar": "تحفة فنية جديدة (٢٠٢٥) بتمثيل استثنائي من جيسي باكلي وبول ميسكال."
+      },
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [
+          "Apple TV"
+        ],
+        "checked": "2027-01-01",
+        "verified_eg": false,
+        "note_ar": "فيلم حديث لموسم الجوائز — التوفّر بالاشتراك في مصر غير مؤكد حالياً."
+      },
+      "where_to_watch": [],
+      "discussion_questions": [
+        "إزاي شفت تقديم شخصية أجنيس (جيسي باكلي) كقلب القصة الحقيقي بدل التركيز التقليدي على شكسبير؟",
+        "أكتر مشهد بصري في الريف الإنجليزي حسّيت بجماله وصدقه؟",
+        "هل شفت إن الفن فعلاً قادر يحوّل الفقد لذكرى خالدة؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/hamnet.webp",
+      "backdrop": "assets/backdrops/hamnet.webp",
+      "palette": {
+        "dominant": "#2e331e",
+        "vibrant": "#8c4e35",
+        "muted": "#565b45"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01"
+    },
+    {
+      "slug": "the-voice-of-hind-rajab",
+      "title_en": "The Voice of Hind Rajab",
+      "title_ar": "صوت هند رجب",
+      "original_title": "The Voice of Hind Rajab",
+      "type": "movie",
+      "year": 2025,
+      "seasons": null,
+      "episodes": null,
+      "runtime_mins": 95,
+      "total_hours": 1.6,
+      "director_or_creator": "كوثر بن هنية (Kaouther Ben Hania)",
+      "country_ar": "تونس / إنتاج عربي",
+      "school": "عربي/مصري",
+      "network": "سينما عربية عالمية",
+      "language_ar": "العربية",
+      "genres_ar": [
+        "دراما واقعية",
+        "سينما عربية",
+        "إنساني"
+      ],
+      "mood": "drama",
+      "artwork": "assets/art/drama.webp",
+      "imdb_id": "tt36943034",
+      "imdb_rating": 8.2,
+      "imdb_votes": 12000,
+      "tmdb_id": 1445102,
+      "tmdb_kind": "movie",
+      "trailer_youtube": "JkeKrG0YONQ",
+      "awards_badge": "إشادة المهرجانات العالمية ٢٠٢٥ (كوثر بن هنية)",
+      "rarity_tier": "جديد ٢٠٢٥",
+      "challenge_tier": "gem",
+      "is_new": true,
+      "why_worth_your_night": "عمل سينمائي عربي مؤثر ومهيب للمخرجة التونسية المرشحة للأوسكار كوثر بن هنية (٢٠٢٥)! بيتتبع ساعات الانتظار العصيبة داخل غرفة عمليات الهلال الأحمر وهم بيحاولوا بكل ما يملكون إبقاء الاتصال والوصول للطفلة هند رجب، بلغة سينمائية محترمة ومشدودة الأعصاب بتركز على إنسانية المسعفين وشجاعتهم.",
+      "vibe_and_pace": "ساعة ونص مركزة ومحبوسة الأنفاس في مكان واحد، بصدق إنساني عالي جداً بعيد عن أي استعراض.",
+      "if_you_liked": [
+        {
+          "title": "Capernaum",
+          "note": "نفس الصدق العربي الإنساني العميق اللي بيهز الضمير"
+        },
+        {
+          "title": "The Guilty",
+          "note": "نفس التوتر السينمائي المكثّف داخل غرفة اتصالات الطوارئ"
+        }
+      ],
+      "watch_context": {
+        "when_ar": "وقت هادي تكون مستعد فيه لعمل إنساني واقعي ومؤثر جداً",
+        "with_whom_ar": "لوحدك أو مع شخص قريب تشاركوا التأمل والحديث بعده",
+        "tonight_verdict_ar": "أهم عمل عربي في ٢٠٢٥ (IMDb ٨.٢) — شهادة سينمائية وإنسانية رفيعة المستوى."
+      },
+      "providers_eg": {
+        "flatrate": [],
+        "rent": [],
+        "checked": "2027-01-01",
+        "verified_eg": false,
+        "note_ar": "عرض مهرجانات ٢٠٢٥–٢٠٢٦ — التوفّر على المنصات في مصر غير مؤكد حالياً."
+      },
+      "where_to_watch": [],
+      "discussion_questions": [
+        "إزاي نجحت كوثر بن هنية في نقل حجم التوتر والإنسانية من داخل غرفة الاتصالات فقط؟",
+        "أكتر لحظة في أداء فريق الهلال الأحمر أثرت فيك؟",
+        "برأيك، إيه الدور اللي تقدر السينما الصادقة تلعبه في حفظ القصص الإنسانية؟"
+      ],
+      "spoiler_free_shield": true,
+      "imdb_checked": "2027-01-01",
+      "poster": "assets/posters/the-voice-of-hind-rajab.webp",
+      "backdrop": "assets/backdrops/the-voice-of-hind-rajab.webp",
+      "palette": {
+        "dominant": "#525237",
+        "vibrant": "#10638c",
+        "muted": "#5b5b4f"
+      },
+      "is_sahra_pick": false,
+      "is_reserve_gem": true,
+      "added": "2027-01-01"
+    }
+  ]
+}

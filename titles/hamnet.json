@@ -1,0 +1,78 @@
+{
+  "slug": "hamnet",
+  "title_en": "Hamnet",
+  "title_ar": "هامنت",
+  "original_title": "Hamnet",
+  "type": "movie",
+  "year": 2025,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 125,
+  "total_hours": 2.1,
+  "director_or_creator": "Chloé Zhao",
+  "country_ar": "المملكة المتحدة",
+  "school": "بريطاني",
+  "network": "سينما عالمية",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "دراما تاريخية",
+    "رومانسية أدبية",
+    "سيرة"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_id": "tt14905854",
+  "imdb_rating": 7.8,
+  "imdb_votes": 28000,
+  "tmdb_id": 858024,
+  "tmdb_kind": "movie",
+  "trailer_youtube": "xYcgQMxQwmk",
+  "awards_badge": "موسم جوائز ٢٠٢٥–٢٠٢٦ (جيسي باكلي وبول ميسكال)",
+  "rarity_tier": "جديد ٢٠٢٥",
+  "challenge_tier": "gem",
+  "is_new": true,
+  "why_worth_your_night": "واحد من أرقى أفلام ٢٠٢٥–٢٠٢٦ للمخرجة الحائزة على الأوسكار كلوي تشاو، ومن بطولة جيسي باكلي وبول ميسكال! مستوحى من الرواية الشهيرة التي تتأمل حياة زوجة ويليام شكسبير في الريف الإنجليزي وعلاقتها بأطفالها وبالطبيعة، وإزاي الفن بيكون طريقة لشفاء الروح وحفظ ذكرى من نحب.",
+  "vibe_and_pace": "شاعري، هادئ، وتصويره الطبيعي الساحر بيخلي كل إطار كأنه لوحة كلاسيكية دافئة.",
+  "if_you_liked": [
+    {
+      "title": "Sentimental Value",
+      "note": "نفس الحساسية العائلية والفنية الراقية في سينما ٢٠٢٥"
+    },
+    {
+      "title": "Past Lives",
+      "note": "نفس الرقة الشعرية وجمال المشاعر غير المنطوقة"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "سهرة هادية آخر الأسبوع بدون أي تشتيت عشان تستمتع بجمال الصورة والأداء",
+    "with_whom_ar": "لوحدك أو مع شخص بيحب السينما الأدبية والشاعرية الراقية",
+    "tonight_verdict_ar": "تحفة فنية جديدة (٢٠٢٥) بتمثيل استثنائي من جيسي باكلي وبول ميسكال."
+  },
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV"
+    ],
+    "checked": "2027-01-01",
+    "verified_eg": false,
+    "note_ar": "فيلم حديث لموسم الجوائز — التوفّر بالاشتراك في مصر غير مؤكد حالياً."
+  },
+  "where_to_watch": [],
+  "discussion_questions": [
+    "إزاي شفت تقديم شخصية أجنيس (جيسي باكلي) كقلب القصة الحقيقي بدل التركيز التقليدي على شكسبير؟",
+    "أكتر مشهد بصري في الريف الإنجليزي حسّيت بجماله وصدقه؟",
+    "هل شفت إن الفن فعلاً قادر يحوّل الفقد لذكرى خالدة؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/hamnet.webp",
+  "backdrop": "assets/backdrops/hamnet.webp",
+  "palette": {
+    "dominant": "#2e331e",
+    "vibrant": "#8c4e35",
+    "muted": "#565b45"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01"
+}

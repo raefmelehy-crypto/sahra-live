@@ -5,12 +5,79 @@
 import { loadState } from "./storage.js";
 
 let cachedCatalog = null;
-let cachedMeta = { version: "2026-12-31", friday_league: null };
+let cachedReserve = null;
+let cachedMeta = { version: "2027-01-01", friday_league: null };
 let cachedRatingsIndex = null;
 let cachedRatingsMap = null;
 const detailCache = new Map();
 
-export async function loadCatalog() {
+export async function loadReservePool() {
+  if (cachedReserve) return cachedReserve;
+  try {
+    const res = await fetch("./data/reserve.json");
+    if (res.ok) {
+      const data = await res.json();
+      cachedReserve = Array.isArray(data.items) ? data.items : [];
+      return cachedReserve;
+    }
+  } catch {
+    // Graceful offline fallback if reserve.json unavailable
+  }
+  cachedReserve = [];
+  return cachedReserve;
+}
+
+/**
+ * Pure helper: combine base catalog + ONLY unlocked 1-for-1 reserve replacements + custom titles.
+ * Locked reserve titles stay hidden until the user actually marks an active title as "seen".
+ */
+export function composeActiveCatalog(baseItems = [], reserveItems = [], state = {}) {
+  const custom = Array.isArray(state.customTitles) ? state.customTitles : [];
+  const replacements = state.replacements && typeof state.replacements === "object" ? state.replacements : {};
+
+  // Build reverse map reserveSlug -> watchedSlug (preserving insertion order, newest first)
+  const reserveBySlug = new Map((reserveItems || []).map((r) => [r.slug, r]));
+  const unlockedEntries = Object.entries(replacements).reverse();
+  const unlockedReserve = [];
+  for (const [watchedSlug, reserveSlug] of unlockedEntries) {
+    const item = reserveBySlug.get(reserveSlug);
+    if (item) {
+      unlockedReserve.push({
+        ...item,
+        is_replacement: true,
+        replaced_for: watchedSlug,
+      });
+    }
+  }
+
+  const seen = new Set();
+  const combined = [];
+  for (const item of [...custom, ...unlockedReserve, ...(baseItems || [])]) {
+    if (item && item.slug && !seen.has(item.slug)) {
+      seen.add(item.slug);
+      combined.push(item);
+    }
+  }
+  return combined;
+}
+
+export function getReserveStats(reservePool = [], state = {}) {
+  const replacements = state.replacements && typeof state.replacements === "object" ? state.replacements : {};
+  const entries = state.entries && typeof state.entries === "object" ? state.entries : {};
+  const unlockedSet = new Set(Object.values(replacements));
+  const available = (reservePool || []).filter(
+    (r) => r && !unlockedSet.has(r.slug) && entries[r.slug]?.status !== "seen"
+  );
+  return {
+    total: (reservePool || []).length,
+    unlockedCount: unlockedSet.size,
+    remaining: available.length,
+    remainingMovies: available.filter((r) => r.type === "movie").length,
+    remainingSeries: available.filter((r) => r.type === "limited_series").length,
+  };
+}
+
+export async function loadCatalog(storage = globalThis.localStorage) {
   if (!cachedCatalog) {
     let data = null;
     try {
@@ -30,22 +97,28 @@ export async function loadCatalog() {
         ? data.titles
         : [];
     cachedMeta = {
-      version: data.version || "2026-12-31",
+      version: data.version || "2027-01-01",
       friday_league: data.friday_league || null,
     };
   }
 
-  const state = loadState();
-  const custom = Array.isArray(state.customTitles) ? state.customTitles : [];
-  const seen = new Set();
-  const combined = [];
-  for (const item of [...custom, ...cachedCatalog]) {
-    if (!seen.has(item.slug)) {
-      seen.add(item.slug);
-      combined.push(item);
+  const reserve = await loadReservePool();
+  const state = loadState(storage);
+  return composeActiveCatalog(cachedCatalog, reserve, state);
+}
+
+export async function loadAllKnownTitles(storage = globalThis.localStorage) {
+  const active = await loadCatalog(storage);
+  const reserve = await loadReservePool();
+  const seen = new Set(active.map((x) => x.slug));
+  const out = [...active];
+  for (const r of reserve) {
+    if (r && r.slug && !seen.has(r.slug)) {
+      seen.add(r.slug);
+      out.push(r);
     }
   }
-  return combined;
+  return out;
 }
 
 export function getCatalogMeta() {
@@ -122,7 +195,7 @@ export async function loadTitleBySlug(slug) {
     return customHit;
   }
 
-  const all = await loadCatalog();
+  const all = await loadAllKnownTitles();
   const hit = all.find((t) => t.slug === slug);
   if (hit) {
     detailCache.set(slug, hit);
@@ -150,7 +223,7 @@ export function isRecentlyAdded(item, days = 30) {
   if (item?.is_new) return true;
   if (!item?.added) return false;
   const addedMs = Date.parse(item.added);
-  const metaMs = Date.parse(cachedMeta.version || "2026-12-31");
+  const metaMs = Date.parse(cachedMeta.version || "2027-01-01");
   if (!Number.isFinite(addedMs) || !Number.isFinite(metaMs)) return false;
   return metaMs - addedMs <= days * 86400000;
 }
@@ -173,7 +246,12 @@ export function filterCatalog(titles, filters, entries = {}) {
 
     if (filters.status && filters.status !== "all") {
       const st = entries[t.slug]?.status || "unseen";
-      if (filters.status !== st) return false;
+      if (filters.status === "active") {
+        // Active unwatched recommendations: exclude anything marked as watched ("seen")!
+        if (st === "seen") return false;
+      } else if (filters.status !== st) {
+        return false;
+      }
     }
 
     if (q) {
@@ -204,5 +282,11 @@ export function pickTonightCandidates(titles, { format = "movie", mood = "all" }
     const st = entries[t.slug]?.status;
     return st !== "seen" && st !== "skip";
   });
-  return matches.length ? matches : titles.filter((t) => (format === "all" ? true : t.type === format));
+  if (matches.length) return matches;
+  const unwatchedOfFormat = titles.filter(
+    (t) => (format === "all" ? true : t.type === format) && entries[t.slug]?.status !== "seen"
+  );
+  return unwatchedOfFormat.length
+    ? unwatchedOfFormat
+    : titles.filter((t) => (format === "all" ? true : t.type === format));
 }

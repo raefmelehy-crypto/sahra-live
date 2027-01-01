@@ -1,0 +1,79 @@
+{
+  "slug": "the-serpent",
+  "title_en": "The Serpent",
+  "title_ar": "الثعبان",
+  "original_title": "The Serpent",
+  "type": "limited_series",
+  "year": 2021,
+  "seasons": 1,
+  "episodes": 8,
+  "runtime_mins": 58,
+  "total_hours": 7.7,
+  "director_or_creator": "Richard Warlow & Toby Finlay",
+  "country_ar": "المملكة المتحدة",
+  "school": "بريطاني",
+  "network": "BBC / Netflix",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "جريمة واقعية",
+    "مطاردة",
+    "غموض"
+  ],
+  "mood": "espionage",
+  "artwork": "assets/art/espionage.webp",
+  "imdb_id": "tt7985576",
+  "imdb_rating": 7.6,
+  "imdb_votes": 68000,
+  "tmdb_id": 92826,
+  "tmdb_kind": "tv",
+  "trailer_youtube": "TgB7rMuxY-s",
+  "awards_badge": "ترشيح جولدن جلوب لطاهر رحيم",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "gem",
+  "why_worth_your_night": "مطاردة بوليسية ودبلوماسية مبنية على قصة حقيقية في بانكوك ونيبال في السبعينيات! دبلوماسي هولندي شاب بيلتقط خيطاً صغيراً عن اختفاء سياح، وبيلاقي نفسه في لعبة قط وفأر مع محتال بارد الأعصاب بيغيّر هويته وجواز سفره زي ما بيغيّر هدومه — بأجواء سبعينياتية فاتنة وأداء مرعب في هدوئه لطاهر رحيم.",
+  "vibe_and_pace": "أجواء بانكوك في السبعينيات بألوان دافئة وموسيقى ساحرة، مع توتر متصاعد في لعبة مطاردة دولية.",
+  "if_you_liked": [
+    {
+      "title": "Catch Me If You Can",
+      "note": "نفس مطاردة جوازات السفر والهويات المزورة بس بطابع أغمق وأكثر توتراً"
+    },
+    {
+      "title": "Ripley",
+      "note": "نفس البرود النفسي والمحتال الأنيق في عواصم عالمية"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "سهرة ويكند — المسلسل بيشدك بجمال ألوانه وتشويق المطاردة",
+    "with_whom_ar": "مع شريك أو أصحاب بيحبوا الجريمة الواقعية والمطاردات الدولية",
+    "tonight_verdict_ar": "جرعة تشويق أنيقة بطعم السبعينيات، وأداء طاهر رحيم وجينا كولمان هيخليك تخلصه بسرعة."
+  },
+  "providers_eg": {
+    "flatrate": [
+      "Netflix"
+    ],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": true
+  },
+  "where_to_watch": [
+    "Netflix"
+  ],
+  "discussion_questions": [
+    "شخصية الدبلوماسي هيرمان كنيبنبرج — إيه اللي خلاه يكمّل التحقيق رغم إن الكل قاله يسيب الموضوع؟",
+    "إزاي شفت استغلال المجرم لثقة الناس الطيبين وأجواء السفر في السبعينيات؟",
+    "أكتر مشهد هروب أو تفتيش حسّيت فيه بتوتر عالي؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/the-serpent.webp",
+  "backdrop": "assets/backdrops/the-serpent.webp",
+  "palette": {
+    "dominant": "#331c14",
+    "vibrant": "#8c4340",
+    "muted": "#5b443b"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

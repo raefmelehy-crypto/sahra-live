@@ -1,0 +1,78 @@
+{
+  "slug": "the-prestige",
+  "title_en": "The Prestige",
+  "title_ar": "العظمة",
+  "original_title": "The Prestige",
+  "type": "movie",
+  "year": 2006,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 130,
+  "total_hours": 2.2,
+  "director_or_creator": "Christopher Nolan",
+  "country_ar": "المملكة المتحدة / الولايات المتحدة",
+  "school": "بريطاني",
+  "network": "سينما عالمية",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "غموض",
+    "تشويق",
+    "دراما"
+  ],
+  "mood": "mystery",
+  "artwork": "assets/art/mystery.webp",
+  "imdb_id": "tt0482571",
+  "imdb_rating": 8.5,
+  "imdb_votes": 1520000,
+  "tmdb_id": 1124,
+  "tmdb_kind": "movie",
+  "trailer_youtube": "RLtaA9fFNXU",
+  "awards_badge": "ترشيحان أوسكار · من أعلى ٥٠ فيلم في تاريخ IMDb",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "anchor",
+  "why_worth_your_night": "كريستوفر نولان في أوج ذكائه السينمائي مع هيو جاكمان وكريستيان بيل ومايكل كين وسكارليت جوهانسون! في لندن نهاية القرن التاسع عشر، اتنين من أبرع السحرة المسرحيين بيدخلوا في منافسة مهووسة لتقديم أعظم خدعة سحرية في التاريخ، وكل واحد مستعد يدفع أي ثمن عشان يتفوق على التاني.",
+  "vibe_and_pace": "ساحر ومشحون بالغموض والإبهار البصري، مفيش فيه ثانية ملل وكل تفصيلة صغيرة لها قيمة.",
+  "if_you_liked": [
+    {
+      "title": "Shutter Island",
+      "note": "نفس التركيز البصري والغموض الذكي اللي بيكافئ انتباهك"
+    },
+    {
+      "title": "The Illusionist",
+      "note": "نفس عالم السحر المسرحي في أوروبا القديمة بس بأعصاب أشد"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "النهاردة بالليل وانت فايق ومركز في كل تفصيلة",
+    "with_whom_ar": "مع أي حد بيحب أفلام الألغاز الذكية والمنافسات الحادة",
+    "tonight_verdict_ar": "تحفة نولان الأمتع على الإطلاق (IMDb ٨.٥) — ساعتين من المتعة الذهنية الخالصة."
+  },
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV"
+    ],
+    "checked": "2027-01-01",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+  },
+  "where_to_watch": [],
+  "discussion_questions": [
+    "مين من الساحرين حسّيت إن طموحه كان مبرّر أكتر، ومين فيهم تخطى الحدود؟",
+    "وجود شخصية نيكولا تسلا (ديفيد بوي) أضاف إيه لأجواء الفيلم؟",
+    "إيه أكتر جملة من شرح مايكل كين لفن الخداع علّقت معاك؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/the-prestige.webp",
+  "backdrop": "assets/backdrops/the-prestige.webp",
+  "palette": {
+    "dominant": "#2a3947",
+    "vibrant": "#8c1010",
+    "muted": "#45505b"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

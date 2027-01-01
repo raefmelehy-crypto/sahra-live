@@ -40,6 +40,9 @@ export async function renderCompareView(container, titles, urlParams) {
     const state = loadState();
     const myRadar = computeTasteRadar(state.entries, titles);
     const mySeenCount = Object.values(state.entries).filter((e) => e.status === "seen").length;
+    const myRatedCount = Object.values(state.entries).filter(
+      (e) => e.status === "seen" && e.rating != null
+    ).length;
     const myToken = encodeShareRatings({
       entries: state.entries,
       nominations: state.nominations,
@@ -307,8 +310,8 @@ export async function renderCompareView(container, titles, urlParams) {
     });
 
     container.querySelector("#btn-copy-my-compare")?.addEventListener("click", async () => {
-      if (mySeenCount === 0) {
-        showToast("قيّم عمل واحد على الأقل في التحدّي الأول!");
+      if (myRatedCount === 0) {
+        showToast("قيّم عمل واحد على الأقل (برقم) في التحدّي أو التفاصيل الأول!");
         return;
       }
       await copyToClipboard(myCompareUrl);

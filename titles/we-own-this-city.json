@@ -1,0 +1,79 @@
+{
+  "slug": "we-own-this-city",
+  "title_en": "We Own This City",
+  "title_ar": "نحن نملك هذه المدينة",
+  "original_title": "We Own This City",
+  "type": "limited_series",
+  "year": 2022,
+  "seasons": 1,
+  "episodes": 6,
+  "runtime_mins": 58,
+  "total_hours": 5.8,
+  "director_or_creator": "George Pelecanos & David Simon",
+  "country_ar": "الولايات المتحدة",
+  "school": "أمريكي/منصات",
+  "network": "HBO",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "جريمة واقعية",
+    "تحقيقات",
+    "دراما بوليسية"
+  ],
+  "mood": "mystery",
+  "artwork": "assets/art/mystery.webp",
+  "imdb_id": "tt14192504",
+  "imdb_rating": 7.6,
+  "imdb_votes": 44000,
+  "tmdb_id": 125949,
+  "tmdb_kind": "tv",
+  "trailer_youtube": "Ig9BcW7gXvE",
+  "awards_badge": "من مبدع The Wire + أداء جبار لجون بيرنثال",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "gem",
+  "why_worth_your_night": "ديفيد سايمون (مبتكر The Wire) بيرجع لمدينة بالتيمور في ٦ حلقات مبنية على ملفات تحقيق حقيقية! بتتابع صعود وسقوط وحدة خاصة داخل الشرطة تحوّلت من مطاردة السلاح لسلطة مطلقة فوق القانون، مع واحد من أعظم أدوار جون بيرنثال في مسيرته.",
+  "vibe_and_pace": "إيقاع تحقيقي حاد ومشحون، حوارات سريعة وواقعية مذهلة زي وثائقي درامي فاخر.",
+  "if_you_liked": [
+    {
+      "title": "The Wire",
+      "note": "نفس المؤلف ديفيد سايمون ونفس التشريح العميق لمدينة بالتيمور"
+    },
+    {
+      "title": "Dopesick",
+      "note": "نفس أسلوب التحقيق الواقعي في أزمة مؤسسية حقيقية"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "سهرة نص الأسبوع — ٦ حلقات مركزة مفيهاش دقيقة حشو",
+    "with_whom_ar": "لوحدك أو مع حد بيحب قصص الجريمة الواقعية والتحقيقات الذكية",
+    "tonight_verdict_ar": "لو وحشك طعم The Wire في كبسولة مركزة من ٦ حلقات — ده اختيارك المثالي الليلة."
+  },
+  "providers_eg": {
+    "flatrate": [
+      "OSN+"
+    ],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": true
+  },
+  "where_to_watch": [
+    "OSN+"
+  ],
+  "discussion_questions": [
+    "أداء جون بيرنثال في دور واين جينكينز — إزاي قدر يجمع بين الكاريزما والخطورة في نفس اللحظة؟",
+    "هل شفت إن المشكلة كانت في أفراد بعينهم ولا في النظام اللي كافأ الأرقام على حساب الحقيقة؟",
+    "أكتر مشهد استجواب أو تحقيق شدّك في الحلقات الستة؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/we-own-this-city.webp",
+  "backdrop": "assets/backdrops/we-own-this-city.webp",
+  "palette": {
+    "dominant": "#4e6072",
+    "vibrant": "#476c8c",
+    "muted": "#4c545b"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

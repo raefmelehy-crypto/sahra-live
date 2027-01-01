@@ -1,0 +1,77 @@
+{
+  "slug": "the-hunt-2012",
+  "title_en": "The Hunt",
+  "title_ar": "الصيد",
+  "original_title": "Jagten",
+  "type": "movie",
+  "year": 2012,
+  "seasons": null,
+  "episodes": null,
+  "runtime_mins": 115,
+  "total_hours": 1.9,
+  "director_or_creator": "Thomas Vinterberg",
+  "country_ar": "الدنمارك",
+  "school": "إسكندنافي",
+  "network": "سينما دنماركية",
+  "language_ar": "الدنماركية",
+  "genres_ar": [
+    "دراما نفسية",
+    "تشويق اجتماعي"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_id": "tt2106476",
+  "imdb_rating": 8.3,
+  "imdb_votes": 388000,
+  "tmdb_id": 103663,
+  "tmdb_kind": "movie",
+  "trailer_youtube": "ieLIOBkMgAQ",
+  "awards_badge": "أفضل ممثل في كان (مادس ميكلسن) + ترشيح أوسكار",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "anchor",
+  "why_worth_your_night": "من مخرج Another Round وببطولة مادس ميكلسن في أعظم دور في حياته! مدرّس حضانة محبوب في بلدة دنماركية هادئة بتتقلب حياته تماماً بسبب كذبة بريئة صغيرة بتنتشر زي النار في الهشيم بين الجيران والأصدقاء. فيلم بيحبس أنفاسك بدون طلقة رصاص واحدة!",
+  "vibe_and_pace": "توتر نفسي واجتماعي خانق ومصنوع ببراعة، يخليك متعاطف وغاضب ومشدود لحد آخر ثانية.",
+  "if_you_liked": [
+    {
+      "title": "Another Round",
+      "note": "نفس المخرج توماس فينتربرج ونفس البطل مادس ميكلسن"
+    },
+    {
+      "title": "Anatomy of a Fall",
+      "note": "نفس الاختبار القاسي للثقة وأحكام المجتمع السريعة"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "سهرة بتركيز كامل — ساعتين هيمرّوا زي البرق",
+    "with_whom_ar": "مع شريك أو صديق عشان هتحتاجوا تتكلموا فيه ساعة بعد ما يخلص",
+    "tonight_verdict_ar": "تحفة دنماركية عالمية (IMDb ٨.٣) — فيلم بيهزك من جوه ومش هتنسى أداء مادس ميكلسن فيه أبداً."
+  },
+  "providers_eg": {
+    "flatrate": [],
+    "rent": [
+      "Apple TV"
+    ],
+    "checked": "2027-01-01",
+    "verified_eg": false,
+    "note_ar": "التوفّر بالاشتراك في مصر غير مؤكد حالياً — يُراجع دورياً عبر JustWatch/TMDB."
+  },
+  "where_to_watch": [],
+  "discussion_questions": [
+    "ليه أصدقاء لوكاس القريبين صدّقوا الإشاعة بالسرعة دي رغم إنهم عارفينه من سنين؟",
+    "مشهد السوبرماركت ومشهد الكنيسة — أي واحد فيهم كان أقوى تأثير عليك؟",
+    "تفتكر المجتمع يقدر يرجّع الثقة تاني بعد ما يكسرها، ولا الأثر بيفضل موجود؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/the-hunt-2012.webp",
+  "backdrop": "assets/backdrops/the-hunt-2012.webp",
+  "palette": {
+    "dominant": "#53361f",
+    "vibrant": "#8c1010",
+    "muted": "#5b493b"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

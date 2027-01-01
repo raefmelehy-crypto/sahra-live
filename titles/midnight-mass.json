@@ -1,0 +1,79 @@
+{
+  "slug": "midnight-mass",
+  "title_en": "Midnight Mass",
+  "title_ar": "قدّاس منتصف الليل",
+  "original_title": "Midnight Mass",
+  "type": "limited_series",
+  "year": 2021,
+  "seasons": 1,
+  "episodes": 7,
+  "runtime_mins": 62,
+  "total_hours": 7.2,
+  "director_or_creator": "Mike Flanagan",
+  "country_ar": "الولايات المتحدة",
+  "school": "أمريكي/منصات",
+  "network": "Netflix",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "غموض",
+    "دراما نفسية",
+    "أجواء غامضة"
+  ],
+  "mood": "mystery",
+  "artwork": "assets/art/mystery.webp",
+  "imdb_id": "tt10574558",
+  "imdb_rating": 7.7,
+  "imdb_votes": 165000,
+  "tmdb_id": 97400,
+  "tmdb_kind": "tv",
+  "trailer_youtube": "89UV8vmWXlY",
+  "awards_badge": "أعلى أعمال مايك فلاناجان إشادة نقدية",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "gem",
+  "why_worth_your_night": "جزيرة صيادين معزولة وهادئة بتتغيّر حياتها مع وصول قس شاب غامض وكاريزمي في نفس وقت عودة شاب من أبناء الجزيرة بعد غياب طويل، لتبدأ أحداث غريبة بتختبر إيمان وخوف كل أهل البلدة. ٧ حلقات بحوارات فلسفية بديعة وأجواء ضبابية ساحرة.",
+  "vibe_and_pace": "بطيء ومخدر في أول حلقتين عشان يبني عالم الجزيرة، وبعدين الإيقاع بيتصاعد بقوة غير عادية.",
+  "if_you_liked": [
+    {
+      "title": "Sharp Objects",
+      "note": "نفس جو البلدة الصغيرة المعزولة اللي كل بيت فيها شايل سر"
+    },
+    {
+      "title": "True Detective",
+      "note": "نفس الحوارات الفلسفية العميقة والجو الغامض الثقيل"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "بالليل والأنوار مطفية مع كوباية شاي أو قهوة — الجو الليلي جزء من التجربة",
+    "with_whom_ar": "لوحدك أو مع شخص بيحب الغموض النفسي والحوارات العميقة",
+    "tonight_verdict_ar": "جوهرة نادرة على نتفليكس — ٧ حلقات بتجمع بين الغموض والتأمل الإنساني بشكل نادر."
+  },
+  "providers_eg": {
+    "flatrate": [
+      "Netflix"
+    ],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": true
+  },
+  "where_to_watch": [
+    "Netflix"
+  ],
+  "discussion_questions": [
+    "شخصية الأب بول (هاميش لينكلاتر) — إيه اللي خلاه مقنع جداً لأهل الجزيرة؟",
+    "أكتر حوار فلسفي في المسلسل فضِل في دماغك بعد ما خلصت الحلقات؟",
+    "إزاي شفت موقف الشريف حسن في مواجهة تعصّب وخوف أهل الجزيرة؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/midnight-mass.webp",
+  "backdrop": "assets/backdrops/midnight-mass.webp",
+  "palette": {
+    "dominant": "#332822",
+    "vibrant": "#8c4848",
+    "muted": "#5b5754"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

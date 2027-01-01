@@ -1,0 +1,79 @@
+{
+  "slug": "band-of-brothers",
+  "title_en": "Band of Brothers",
+  "title_ar": "عصبة الإخوة",
+  "original_title": "Band of Brothers",
+  "type": "limited_series",
+  "year": 2001,
+  "seasons": 1,
+  "episodes": 10,
+  "runtime_mins": 60,
+  "total_hours": 10.0,
+  "director_or_creator": "Steven Spielberg & Tom Hanks",
+  "country_ar": "الولايات المتحدة",
+  "school": "أمريكي/منصات",
+  "network": "HBO",
+  "language_ar": "الإنجليزية",
+  "genres_ar": [
+    "دراما تاريخية",
+    "حرب",
+    "بطولة إنسانية"
+  ],
+  "mood": "drama",
+  "artwork": "assets/art/drama.webp",
+  "imdb_id": "tt0185906",
+  "imdb_rating": 9.4,
+  "imdb_votes": 555000,
+  "tmdb_id": 4613,
+  "tmdb_kind": "tv",
+  "trailer_youtube": "KKRBAFlN5ww",
+  "awards_badge": "٦ جوائز إيمي + جولدن جلوب",
+  "rarity_tier": "بديل ذهبي",
+  "challenge_tier": "anchor",
+  "why_worth_your_night": "واحد من أعظم المسلسلات القصيرة في تاريخ التلفزيون كله! بيتتبع رحلة سرية إيزي من التدريب الشاق لحد قلب أوروبا في الحرب العالمية التانية، بتصوير سينمائي ضخم وإنسانية صادقة بتخليك تحفظ اسم وملامح كل جندي وتعيش معاهم لحظة بلحظة.",
+  "vibe_and_pace": "إنتاج HBO أسطوري، إيقاع متماسك، وكل حلقة بتاخدك لزاوية إنسانية مختلفة بقوة فيلم سينمائي كامل.",
+  "if_you_liked": [
+    {
+      "title": "Chernobyl",
+      "note": "نفس الدقة التاريخية والهيبة الإنتاجية من HBO"
+    },
+    {
+      "title": "Saving Private Ryan",
+      "note": "نفس فريق سبيلبرج وهانكس ونفس الواقعية المذهلة"
+    }
+  ],
+  "watch_context": {
+    "when_ar": "ويكند طويل أو حلقتين كل ليلة بصوت عالي عشان تفاصيل الصوت والموسيقى",
+    "with_whom_ar": "لوحدك بتركيز أو مع أي حد بيعشق الأعمال التاريخية الثقيلة",
+    "tonight_verdict_ar": "لو لسه ما شفتوش، ده من الأعمال اللي لازم تشوفها مرة في العمر — يستاهل سهرتك بامتياز."
+  },
+  "providers_eg": {
+    "flatrate": [
+      "OSN+"
+    ],
+    "rent": [],
+    "checked": "2027-01-01",
+    "verified_eg": true
+  },
+  "where_to_watch": [
+    "OSN+"
+  ],
+  "discussion_questions": [
+    "مين أكتر شخصية من سرية إيزي حسّيت إنها بتعبر عن القيادة الحقيقية؟",
+    "إيه أكتر حلقة فضلت معلّقة في دماغك من ناحية التصوير أو المشاعر؟",
+    "هل شفت إن شهادات المحاربين الحقيقيين في بداية الحلقات زودت ثقل العمل؟"
+  ],
+  "spoiler_free_shield": true,
+  "imdb_checked": "2027-01-01",
+  "poster": "assets/posters/band-of-brothers.webp",
+  "backdrop": "assets/backdrops/band-of-brothers.webp",
+  "palette": {
+    "dominant": "#4a4464",
+    "vibrant": "#488c48",
+    "muted": "#57565b"
+  },
+  "is_sahra_pick": false,
+  "is_reserve_gem": true,
+  "added": "2027-01-01",
+  "is_new": false
+}

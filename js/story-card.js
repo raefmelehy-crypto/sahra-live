@@ -250,14 +250,18 @@ export async function generateStoryCardBlob({
       return {
         item,
         status: e.status || "unseen",
-        rating: e.status === "seen" ? clampRating(e.rating ?? 7.5) : null,
+        rating: e.status === "seen" && e.rating != null ? clampRating(e.rating) : null,
       };
     });
   } else {
     const rated = catalog
       .filter((t) => entries[t.slug]?.status === "seen")
-      .map((t) => ({ item: t, status: "seen", rating: clampRating(entries[t.slug].rating ?? 7.5) }))
-      .sort((a, b) => b.rating - a.rating)
+      .map((t) => ({
+        item: t,
+        status: "seen",
+        rating: entries[t.slug].rating != null ? clampRating(entries[t.slug].rating) : null,
+      }))
+      .sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1))
       .slice(0, 5);
     showcase = rated.length
       ? rated
@@ -320,6 +324,9 @@ export async function generateStoryCardBlob({
     if (entry.rating != null) {
       ctx.fillStyle = "#ecc97f";
       ctx.fillText(`★ ${formatScoreAr(entry.rating)}`, x + 12 + badgeW / 2, y + 39);
+    } else if (entry.status === "seen") {
+      ctx.fillStyle = "#ecc97f";
+      ctx.fillText("✓ شفته", x + 12 + badgeW / 2, y + 39);
     } else if (entry.status === "interested") {
       ctx.fillStyle = "#8cf0c0";
       ctx.fillText("يشدّني", x + 12 + badgeW / 2, y + 39);
